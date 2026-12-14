@@ -9,7 +9,9 @@ KUPA = KOK / "data" / "kupa"
 HAM.mkdir(parents=True, exist_ok=True)
 KUPA.mkdir(parents=True, exist_ok=True)
 LIGLER = ["E0", "I1", "D1", "F1", "SP1", "T1"]
-SEZONLAR = ["2122", "2223", "2324", "2425", "2526", "2627"]
+_BUGUN = dt.date.today()
+_YIL = (_BUGUN.year if _BUGUN.month >= 7 else _BUGUN.year - 1) % 100
+SEZONLAR = [f"{y:02d}{y + 1:02d}" for y in range(_YIL - 5, _YIL + 1)]
 KUPALAR = ["uefa.champions", "uefa.europa", "uefa.europa.conf"]
 ESPN = "https://site.api.espn.com/apis/site/v2/sports/soccer"
 ALANLAR = ["id", "tarih", "durum", "tarafsiz", "ev", "dep", "evgol", "depgol", "evkorner", "depkorner",
@@ -35,7 +37,10 @@ def ligleri_indir(bugun):
             yol = HAM / f"{lig}_{sezon}.csv"
             if sezon != guncel and yol.exists():
                 continue
-            yol.write_bytes(indir(f"https://www.football-data.co.uk/mmz4281/{sezon}/{lig}.csv"))
+            try:
+                yol.write_bytes(indir(f"https://www.football-data.co.uk/mmz4281/{sezon}/{lig}.csv"))
+            except Exception as hata:  # eski kopya korunur
+                print(f"indirilemedi {lig} {sezon}: {hata}")
             time.sleep(1)
     (HAM / "fixtures.csv").write_bytes(indir("https://www.football-data.co.uk/fixtures.csv"))
 

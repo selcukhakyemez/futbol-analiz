@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Futbol analiz</title>
+<style>
+:root{--bg:#f4f6f5;--kart:#fff;--yazi:#17211c;--soluk:#5d6b64;--cizgi:#dde3e0;--vurgu:#0f7a4d;--b:#a9b4ae;--d:#3866b0}
+@media(prefers-color-scheme:dark){:root{--bg:#101512;--kart:#19201c;--yazi:#e8eeea;--soluk:#9aaaa1;--cizgi:#2c3731;--vurgu:#3fbf85;--b:#56635c;--d:#6f9be0}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--yazi);font:15px/1.45 system-ui,sans-serif}
+main{max-width:760px;margin:auto;padding:16px}h1{font-size:22px;margin:4px 0}
+.soluk{color:var(--soluk);font-size:13px}
+nav{display:flex;gap:6px;overflow-x:auto;padding:8px 0}
+button,select{font:inherit;color:inherit;background:var(--kart);border:1px solid var(--cizgi);border-radius:8px;padding:6px 12px;white-space:nowrap}
+button[aria-pressed=true]{background:var(--vurgu);border-color:var(--vurgu);color:#fff}
+article{background:var(--kart);border:1px solid var(--cizgi);border-radius:12px;padding:12px;margin:10px 0}
+h2{font-size:16px;margin:4px 0}
+.cubuk{display:flex;height:8px;border-radius:4px;overflow:hidden;margin:8px 0 4px}
+.uc{display:grid;grid-template-columns:1fr 1fr 1fr;gap:4px;text-align:center}
+.uc b{display:block;font-size:18px}
+table{width:100%;border-collapse:collapse;font-size:13px;margin:8px 0}
+td,th{padding:4px;border-bottom:1px solid var(--cizgi);text-align:center}td:first-child,th:first-child{text-align:left}
+summary{cursor:pointer;color:var(--vurgu);margin-top:6px}
+.guclu{color:var(--vurgu);font-weight:700}
+</style>
+</head>
+<body>
+<main>
+<h1>Futbol analiz</h1>
+<div class="soluk" id="bilgi">Yükleniyor…</div>
+<nav id="gunler"></nav>
+<select id="lig" aria-label="Yarışma seç"></select>
+<div id="liste"></div>
+<article id="karne"></article>
+<p class="soluk">Tahminler olasılıktır, kazanç garantisi vermez. Geçmiş sınamada modelin maç sonucu isabeti %53, bahis oranlarının %55 oldu. Korner tahmini basit ortalamadan çok az iyidir.</p>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const el=(etiket,metin,sinif)=>{const e=document.createElement(etiket);if(metin!=null)e.textContent=metin;if(sinif)e.className=sinif;return e};
+const yuzde=p=>"%"+Math.round(p*100);
+const TZ="Europe/Istanbul";
+const gunu=z=>new Date(z).toLocaleDateString("sv-SE",{timeZone:TZ});
+const gunAdi=g=>new Date(g+"T12:00:00Z").toLocaleDateString("tr-TR",{weekday:"short",day:"numeric",month:"short"});
+let veri,secilenGun,secilenLig="";
+
+function tablo(basliklar,satirlar){
+  const t=el("table"),h=t.insertRow();basliklar.forEach(b=>h.append(el("th",b)));
+  satirlar.forEach(s=>{const r=t.insertRow();s.forEach(x=>{const h=r.insertCell();if(x instanceof Node)h.append(x);else h.textContent=x})});
+  return t;
+}
+function kart(m){
+  const a=el("article");
+  a.append(el("div",new Date(m.zaman).toLocaleTimeString("tr-TR",{timeZone:TZ,hour:"2-digit",minute:"2-digit"})+" · "+m.yarisma,"soluk"));
+  a.append(el("h2",m.ev+" – "+m.dep));
+  const p=m.piyasa||m.model,cubuk=el("div",null,"cubuk"),uc=el("div",null,"uc");
+  ["var(--vurgu)","var(--b)","var(--d)"].forEach((r,i)=>{const s=el("span");s.style.cssText="width:"+p[i]*100+"%;background:"+r;cubuk.append(s)});
+  ["Ev (1)","Beraberlik (X)","Deplasman (2)"].forEach((ad,i)=>{
+    const d=el("div");d.append(el("span",ad,"soluk"),el("b",yuzde(p[i])),el("span",m.oran?"oran "+m.oran[i].toFixed(2):"adil oran "+(1/p[i]).toFixed(2),"soluk"));uc.append(d)});
+  a.append(cubuk,uc,el("div",m.piyasa?"Kaynak: bahis oranları (kâr payı çıkarılmış)":"Oran bulunamadı, kaynak: model","soluk"),el("p",m.yorum));
+  const d=el("details");d.append(el("summary","Ayrıntılı analiz"));
+  d.append(tablo(["Maç sonucu","1","X","2"],[["Model",...m.model.map(yuzde)],["Piyasa",...(m.piyasa?m.piyasa.map(yuzde):["–","–","–"])]]));
+  const ust=(x)=>el("span",yuzde(x),Math.abs(x-.5)>.15?"guclu":"");
+  d.append(tablo(["Gol","Olasılık"],[["2,5 üst (model)",ust(m.ust25)],["2,5 üst (piyasa)",m.ust25_piyasa==null?"–":ust(m.ust25_piyasa)],["Karşılıklı gol",ust(m.kg)],["Olası skorlar",m.skorlar.map(s=>s[0]+" ("+yuzde(s[1])+")").join(", ")]]));
+  const adlar={gol:"Gol",korner:"Korner",sut:"Şut",isabet:"İsabetli şut",sari:"Sarı kart"};
+  d.append(tablo(["Beklenen",m.ev,m.dep,"Toplam üst"],Object.entries(adlar).map(([k,ad])=>
+    [ad,m.beklenen[k][0],m.beklenen[k][1],m.ust[k]?m.ust[k][0].toLocaleString("tr-TR")+": "+yuzde(m.ust[k][1]):"–"])));
+  const o=(z,k)=>z.ort[k]?z.ort[k][0]+" / "+z.ort[k][1]:"–";
+  d.append(tablo(["Son 10 maç (yaptığı / yediği)",m.ev,m.dep],[["Son 5 (G/B/M, sağdaki en yeni)",m.ev_ozet.form||"–",m.dep_ozet.form||"–"],...Object.entries(adlar).map(([k,ad])=>[ad,o(m.ev_ozet,k),o(m.dep_ozet,k)])]));
+  if(m.aralarinda.length){d.append(el("strong","Aralarındaki son maçlar"));m.aralarinda.forEach(s=>d.append(el("div",s,"soluk")))}
+  a.append(d);return a;
+}
+function ciz(){
+  const gunler=[...new Set(veri.maclar.map(m=>gunu(m.zaman)))];
+  if(!gunler.includes(secilenGun))secilenGun=gunler[0];
+  $("gunler").replaceChildren(...gunler.map(g=>{const b=el("button",gunAdi(g));b.setAttribute("aria-pressed",g===secilenGun);b.onclick=()=>{secilenGun=g;ciz()};return b}));
+  const maclar=veri.maclar.filter(m=>gunu(m.zaman)===secilenGun&&(!secilenLig||m.yarisma===secilenLig));
+  $("liste").replaceChildren(...(maclar.length?maclar.map(kart):[el("p","Bu seçimde maç yok.","soluk")]));
+}
+function karne(){
+  const k=veri.karne,a=$("karne");a.append(el("h2","Tahmin karnesi"));
+  if(!k.toplam){a.append(el("p","Henüz sonuçlanan tahmin yok. Maçlar oynandıkça burada birikecek.","soluk"));return}
+  a.append(el("p",k.toplam+" maçın "+k.isabet+" tanesinde favori tuttu ("+yuzde(k.isabet/k.toplam)+")."));
+  a.append(tablo(["Maç","Favori","Skor"],k.son.map(g=>{const i=g.p.indexOf(Math.max(...g.p));return[g.ev+" – "+g.dep,["1","X","2"][i]+" "+yuzde(g.p[i]),g.skor.join("-")]})));
+}
+fetch("veri.json",{cache:"no-store"}).then(r=>r.json()).then(v=>{
+  veri=v;
+  $("bilgi").textContent="Son güncelleme: "+new Date(v.guncelleme).toLocaleString("tr-TR",{timeZone:TZ,dateStyle:"medium",timeStyle:"short"});
+  const s=$("lig");[["","Tüm yarışmalar"],...[...new Set(v.maclar.map(m=>m.yarisma))].sort().map(x=>[x,x])].forEach(([d,m])=>{const o=el("option",m);o.value=d;s.append(o)});
+  s.onchange=()=>{secilenLig=s.value;ciz()};ciz();karne();
+}).catch(()=>{$("bilgi").textContent="Veriler yüklenemedi. Biraz sonra sayfayı yenileyin."});
+</script>
+</body>
+</html>
