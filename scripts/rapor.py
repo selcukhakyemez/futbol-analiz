@@ -173,7 +173,7 @@ def main():
                    "ust": {k: [c, round(modeller[k].ust(sum(beklenen[k]), c), 3)] for k, c in CIZGILER.items()},
                    "ev_ozet": takim_ozeti(maclar, ev), "dep_ozet": takim_ozeti(maclar, dep),
                    "aralarinda": aralarinda(maclar, ev, dep),
-                   "az_veri": [a for a, t in ((ev_adi, ev), (dep_adi, dep)) if sayac[t] < 15]}
+                   "az_veri": [a for a, t in ((ev_adi, ev), (dep_adi, dep)) if sayac[t] < 20]}
             mac["yorum"] = yorumla(mac)
             liste.append(mac)
             gecmis[kimlik] = {"zaman": o["date"], "ev": ev_adi, "dep": dep_adi, "yarisma": YARISMA_ADI[yarisma],
