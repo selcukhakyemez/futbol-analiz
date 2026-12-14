@@ -1,3 +1,4 @@
+# Sonuc: https://selcukhakyemez.github.io/futbol-analiz/
 name: Gunluk guncelleme
 on:
   workflow_dispatch:
