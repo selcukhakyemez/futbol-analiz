@@ -42,27 +42,29 @@ except Exception as hata:
 
 rapor += ["", "## ESPN", ""]
 ESPN = "https://site.api.espn.com/apis/site/v2/sports/soccer"
-DENEMELER = [(lig, aralik)
-             for lig in ["uefa.champions", "uefa.europa", "uefa.europa.conf", "tur.1"]
-             for aralik in ["20211101-20211110", "20261201-20261213", "20261214-20261220"]]
-for lig, aralik in DENEMELER:
-    try:
-        maclar = json.loads(indir(f"{ESPN}/{lig}/scoreboard?dates={aralik}&limit=200")).get("events", [])
-        satir = f"- {lig} {aralik}: {len(maclar)} mac"
-        biten = [m for m in maclar if m.get("status", {}).get("type", {}).get("completed")]
-        if biten:
-            ozet = json.loads(indir(f"{ESPN}/{lig}/summary?event={biten[0]['id']}"))
-            takim = (ozet.get("boxscore", {}).get("teams") or [{}])[0]
-            istatistik = {s.get("name"): s.get("displayValue") for s in takim.get("statistics", [])}
-            secim = {k: istatistik.get(k) for k in ["wonCorners", "totalShots", "shotsOnTarget", "yellowCards"]}
-            satir += f"; ornek istatistik {secim}; oran bilgisi {'var' if ozet.get('pickcenter') or ozet.get('odds') else 'yok'}"
-        elif maclar:
-            oranli = sum(bool(m.get("competitions", [{}])[0].get("odds")) for m in maclar)
-            satir += f"; oran bilgisi olan {oranli}"
-        rapor.append(satir)
-    except Exception as hata:
-        rapor.append(f"- {lig} {aralik}: HATA {hata}")
-    time.sleep(1)
+
+
+def mesaj(hata):
+    govde = hata.read().decode(errors="replace")[:200] if hasattr(hata, "read") else ""
+    return f"HATA {hata} {govde}"
+
+
+for lig in ["uefa.champions", "uefa.europa", "uefa.europa.conf", "tur.1"]:
+    for sorgu in ["", "?dates=20261210", "?dates=20211103", "?dates=202111", "?dates=2025"]:
+        try:
+            maclar = json.loads(indir(f"{ESPN}/{lig}/scoreboard{sorgu}")).get("events", [])
+            satir = f"- {lig} {sorgu or '(bugun)'}: {len(maclar)} mac"
+            biten = [m for m in maclar if m.get("status", {}).get("type", {}).get("completed")]
+            if biten:
+                ozet = json.loads(indir(f"{ESPN}/{lig}/summary?event={biten[0]['id']}"))
+                takim = (ozet.get("boxscore", {}).get("teams") or [{}])[0]
+                ist = {s.get("name"): s.get("displayValue") for s in takim.get("statistics", [])}
+                secim = {k: ist.get(k) for k in ["wonCorners", "totalShots", "shotsOnTarget", "yellowCards"]}
+                satir += f"; istatistik {secim}; oran {'var' if ozet.get('pickcenter') or ozet.get('odds') else 'yok'}"
+            rapor.append(satir)
+        except Exception as hata:
+            rapor.append(f"- {lig} {sorgu or '(bugun)'}: {mesaj(hata)}")
+        time.sleep(1)
 
 (KOK / "data" / "test_raporu.md").write_text("\n".join(rapor) + "\n", encoding="utf-8")
 print("\n".join(rapor))
