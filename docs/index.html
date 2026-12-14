@@ -141,13 +141,13 @@ function dun(){
     return a})));
 }
 function ciz(){
-  guclu();
   const gunler=[...new Set(veri.maclar.map(m=>gunu(m.zaman)))];
   if(!gunler.includes(secilenGun))secilenGun=gunler[0];
   $("gunler").replaceChildren(...gunler.map(g=>{const b=el("button",gunAdi(g));b.setAttribute("aria-pressed",g===secilenGun);b.onclick=()=>{secilenGun=g;ciz()};return b}));
   const maclar=veri.maclar.filter(m=>gunu(m.zaman)===secilenGun&&(!secilenLig||m.yarisma===secilenLig));
   const parcalar=[];
   [...new Set(maclar.map(m=>m.yarisma))].forEach(y=>parcalar.push(el("h2",y),kutu("izgara",...maclar.filter(m=>m.yarisma===y).map(kart))));
+  guclu();
   $("liste").replaceChildren(...(parcalar.length?parcalar:[el("p","Bu seçimde maç yok.","soluk")]));
 }
 function karne(){
