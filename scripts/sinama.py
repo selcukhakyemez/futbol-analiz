@@ -9,7 +9,7 @@ maclar = maclari_oku()
 def tahminler(bas, son, olcut, yariomur, ceza):
     cikti, gun = [], bas
     while gun < son:
-        hafta = [m for m in maclar if gun <= m["tarih"] < gun + dt.timedelta(7) and not np.isnan(m[olcut]).any()]
+        hafta = [m for m in maclar if gun <= m["tarih"] < gun + dt.timedelta(7) and not np.isnan(m[olcut]).any() and m["yarisma"] in ANA_LIGLER + KUPALAR]
         if hafta:
             model = Model(maclar, gun, olcut, yariomur, ceza)
             cikti += [(m, model.beklenen(m["yarisma"], m["ev"], m["dep"], m["tarafsiz"]), model) for m in hafta]
@@ -71,8 +71,8 @@ def ozet(secim):
     return satir
 
 
-gruplar = {"tum": lambda m: True, "ligler": lambda m: m["yarisma"] in LIGLER, "kupalar": lambda m: m["yarisma"] in KUPALAR}
-gruplar.update({lig: (lambda l: lambda m: m["yarisma"] == l)(lig) for lig in LIGLER})
+gruplar = {"tum": lambda m: True, "ligler": lambda m: m["yarisma"] in ANA_LIGLER, "kupalar": lambda m: m["yarisma"] in KUPALAR}
+gruplar.update({lig: (lambda l: lambda m: m["yarisma"] == l)(lig) for lig in ANA_LIGLER})
 for ad, secim in gruplar.items():
     print(ad, ozet(secim))
 

@@ -60,15 +60,18 @@ footer{color:var(--soluk);font-size:12px;margin-top:24px}
   <div id="bilgi">Yükleniyor…</div>
   <div class="sekme" role="tablist">
     <button role="tab" data-s="maclar" aria-selected="true">Maçlar</button>
+    <button role="tab" data-s="dun" aria-selected="false">Dün</button>
     <button role="tab" data-s="karne" aria-selected="false">Tahmin karnesi</button>
   </div>
 </div></header>
 <main class="sar">
   <section id="maclar">
     <nav id="gunler"></nav>
+    <div id="guclu"></div>
     <select id="lig" aria-label="Yarışma seç"></select>
     <div id="liste"></div>
   </section>
+  <section id="dun" hidden></section>
   <section id="karne" hidden></section>
   <footer>Tahminler olasılıktır, kazanç garantisi vermez. Geçmiş sınamada (Temmuz 2024'ten bu yana) en iyi üç seçim ortalama %62 tuttu; ilk sıradaki %66. Sayfa sistemin söylediği yüzdenin yaklaşık 3 puan altında gerçekleşti. Oranlar yabancı bahis sitelerinin ortalamasıdır, İddaa oranı değildir. "Adil oran" bir bahis sitesi oranı değil, olasılığın karşılığıdır.</footer>
 </main>
@@ -115,7 +118,30 @@ function kart(m){
   if(m.aralarinda.length){d.append(el("div","Aralarındaki son maçlar","baslik"));m.aralarinda.forEach(s=>d.append(el("div",s,"soluk")))}
   a.append(d);return a;
 }
+function guclu(){
+  const tum=veri.maclar.filter(m=>gunu(m.zaman)===secilenGun&&!m.az_veri.length&&(!secilenLig||m.yarisma===secilenLig))
+    .flatMap(m=>(m.secimler||[]).map(s=>({m,s}))).sort((a,b)=>b.s.p-a.s.p).slice(0,3);
+  if(!tum.length){$("guclu").replaceChildren();return}
+  const a=el("article");
+  tum.forEach(({m,s},i)=>a.append(kutu("secim",el("span",i+1,"sira"),kutu("",el("div",s.ad),el("small",m.ev+" – "+m.dep)),
+    el("span",yuzde(s.p),"yuzde"),kutu("oran",el("span",s.oran.toFixed(2)),el("small",s.gercek_oran?"oran":"adil oran")))));
+  $("guclu").replaceChildren(el("h2","Günün en güçlü 3 seçimi"),a);
+}
+function dun(){
+  const d=veri.dun,s=$("dun");if(!d)return;
+  s.append(el("h2",gunAdi(d.tarih)+" sonuçları"));
+  const sayi=(ad,[t,n])=>{const a=el("article");a.append(el("span",ad,"soluk"),el("b",n?yuzde(t/n):"–"),el("span",n?n+" tahminden "+t+" tanesi tuttu":"Sonuç yok","soluk"));return a};
+  if(!d.maclar.length){s.append(el("p","Dün takip edilen liglerde biten maç yok.","soluk"));return}
+  s.append(kutu("ozet",sayi("Maç sonucu favorisi",d.favori),sayi("En iyi 3 seçim",d.secim)));
+  if(d.maclar.some(m=>m.sonradan))s.append(el("p","\"Sonradan\" işaretli maçların tahmini maçtan sonra, yalnızca önceki günlerin verisiyle hesaplandı. Karneye sayılmaz.","soluk"));
+  s.append(kutu("izgara",...d.maclar.map(m=>{
+    const a=el("article");
+    a.append(kutu("saat",el("span",m.yarisma),el("span",m.sonradan?"Sonradan":"Maç öncesi tahmin")),el("h3",m.ev+" "+m.skor.join("-")+" "+m.dep));
+    m.secimler.forEach(x=>a.append(el("div",(x.tuttu==null?"? ":x.tuttu?"✓ ":"✗ ")+x.ad+" ("+yuzde(x.p)+")",x.tuttu==null?"soluk":x.tuttu?"evet":"hayir")));
+    return a})));
+}
 function ciz(){
+  guclu();
   const gunler=[...new Set(veri.maclar.map(m=>gunu(m.zaman)))];
   if(!gunler.includes(secilenGun))secilenGun=gunler[0];
   $("gunler").replaceChildren(...gunler.map(g=>{const b=el("button",gunAdi(g));b.setAttribute("aria-pressed",g===secilenGun);b.onclick=()=>{secilenGun=g;ciz()};return b}));
@@ -142,7 +168,7 @@ fetch("veri.json",{cache:"no-store"}).then(r=>r.json()).then(v=>{
   veri=v;
   $("bilgi").textContent=v.maclar.length+" maç · Son güncelleme "+new Date(v.guncelleme).toLocaleString("tr-TR",{timeZone:TZ,dateStyle:"medium",timeStyle:"short"});
   const s=$("lig");[["","Tüm yarışmalar"],...[...new Set(v.maclar.map(m=>m.yarisma))].sort().map(x=>[x,x])].forEach(([d,m])=>{const o=el("option",m);o.value=d;s.append(o)});
-  s.onchange=()=>{secilenLig=s.value;ciz()};ciz();karne();
+  s.onchange=()=>{secilenLig=s.value;ciz()};ciz();dun();karne();
 }).catch(()=>{$("bilgi").textContent="Veriler yüklenemedi. Biraz sonra sayfayı yenileyin."});
 </script>
 </body>

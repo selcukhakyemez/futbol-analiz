@@ -8,7 +8,8 @@ HAM = KOK / "data" / "ham"
 KUPA = KOK / "data" / "kupa"
 HAM.mkdir(parents=True, exist_ok=True)
 KUPA.mkdir(parents=True, exist_ok=True)
-LIGLER = ["E0", "I1", "D1", "F1", "SP1", "T1"]
+LIGLER = ["E0", "I1", "D1", "F1", "SP1", "T1",
+          "E1", "I2", "D2", "F2", "SP2", "N1", "P1", "B1", "SC0", "G1"]
 _BUGUN = dt.date.today()
 _YIL = (_BUGUN.year if _BUGUN.month >= 7 else _BUGUN.year - 1) % 100
 SEZONLAR = [f"{y:02d}{y + 1:02d}" for y in range(_YIL - 5, _YIL + 1)]

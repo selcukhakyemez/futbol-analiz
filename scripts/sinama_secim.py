@@ -6,7 +6,7 @@ maclar = maclari_oku()
 sayac = collections.defaultdict(lambda: [0, 0, 0.0])
 gun = dt.date(2024, 7, 1)
 while gun < dt.date.today():
-    hafta = [m for m in maclar if gun <= m["tarih"] < gun + dt.timedelta(7)]
+    hafta = [m for m in maclar if gun <= m["tarih"] < gun + dt.timedelta(7) and m["yarisma"] in ANA_LIGLER + KUPALAR]
     if hafta:
         md = {o: Model(maclar, gun, o, 365, 5.0) for o in OLCUTLER}
         for m in hafta:

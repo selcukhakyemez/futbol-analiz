@@ -7,7 +7,10 @@ import numpy as np
 from scipy import optimize, sparse, stats
 
 KOK = pathlib.Path(__file__).resolve().parent.parent
-LIGLER = ["E0", "I1", "D1", "F1", "SP1", "T1"]
+ANA_LIGLER = ["E0", "I1", "D1", "F1", "SP1", "T1"]
+# Yeni yukselen ve kupaya gelen takimlarin gecmisi icin
+EK_LIGLER = ["E1", "I2", "D2", "F2", "SP2", "N1", "P1", "B1", "SC0", "G1"]
+LIGLER = ANA_LIGLER + EK_LIGLER
 KUPALAR = ["uefa.champions", "uefa.europa", "uefa.europa.conf"]
 OLCUTLER = ["gol", "korner", "sut", "isabet", "sari"]
 FD = {"gol": ("FTHG", "FTAG"), "korner": ("HC", "AC"), "sut": ("HS", "AS"),

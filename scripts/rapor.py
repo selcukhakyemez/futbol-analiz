@@ -5,6 +5,9 @@ from model import *
 from veri_indir import ESPN, indir, ondalik
 
 LIG_ESPN = {"E0": "eng.1", "I1": "ita.1", "D1": "ger.1", "F1": "fra.1", "SP1": "esp.1", "T1": "tur.1"}
+# Yalnizca takim adlarini eslestirmek icin
+EK_ESPN = {"E1": "eng.2", "I2": "ita.2", "D2": "ger.2", "F2": "fra.2", "SP2": "esp.2", "N1": "ned.1",
+           "P1": "por.1", "B1": "bel.1", "SC0": "sco.1", "G1": "gre.1"}
 YARISMA_ADI = {"E0": "İngiltere Premier Lig", "I1": "İtalya Serie A", "D1": "Almanya Bundesliga",
                "F1": "Fransa Ligue 1", "SP1": "İspanya La Liga", "T1": "Süper Lig",
                "uefa.champions": "Şampiyonlar Ligi", "uefa.europa": "Avrupa Ligi",
@@ -31,7 +34,7 @@ def ad_eslestir(maclar):
     """ESPN ve football-data takim adlarini ayni gun ve ayni skordan eslestirir."""
     oylar = collections.defaultdict(collections.Counter)
     ilk = dt.date(BUGUN.year if BUGUN.month >= 7 else BUGUN.year - 1, 7, 1)
-    for lig, espn in LIG_ESPN.items():
+    for lig, espn in {**LIG_ESPN, **EK_ESPN}.items():
         dizin = collections.defaultdict(list)
         for m in maclar:
             if m["yarisma"] == lig and m["tarih"] >= ilk - dt.timedelta(365):
@@ -152,15 +155,115 @@ def mac_istatistigi(espn, kimlik):
     try:
         takim = json.loads(indir(f"{ESPN}/{espn}/summary?event={kimlik}"))["boxscore"]["teams"]
         ist = [{s.get("name"): s.get("displayValue") for s in t.get("statistics", [])} for t in takim]
-        for ad, alan in (("totalShots", "sut"), ("shotsOnTarget", "isabet"), ("yellowCards", "sari")):
+        for ad, alan in (("totalShots", "sut"), ("shotsOnTarget", "isabet"), ("yellowCards", "sari"), ("wonCorners", "korner")):
             sonuc[alan] = [sayi(x.get(ad)) for x in ist]
     except Exception as hata:
         print(f"istatistik alinamadi {kimlik}: {hata}")
     return sonuc
 
 
+def eksikleri_tamamla(maclar, adlar):
+    """CSV dosyasina henuz girmemis son lig maclarini ESPN'den ekler."""
+    eklenen = 0
+    for lig, espn in LIG_ESPN.items():
+        var = [(m["tarih"], m["ev"], m["dep"]) for m in maclar if m["yarisma"] == lig]
+        gorulen = {}
+        for fark in range(-14, 0):
+            for o in olaylar(espn, f"{BUGUN + dt.timedelta(fark):%Y%m%d}"):
+                gorulen[o["id"]] = o
+        for kimlik, o in gorulen.items():
+            if o["status"]["type"]["name"] != "STATUS_FULL_TIME":
+                continue
+            ev_t, dep_t = takimlar(o)
+            ev = adlar.get(ev_t["team"]["displayName"], ev_t["team"]["displayName"])
+            dep = adlar.get(dep_t["team"]["displayName"], dep_t["team"]["displayName"])
+            tarih = dt.date.fromisoformat(o["date"][:10])
+            if any(e == ev and d == dep and abs((t - tarih).days) <= 2 for t, e, d in var):
+                continue
+            ist = mac_istatistigi(espn, kimlik)
+            yok = (np.nan, np.nan)
+            maclar.append({"yarisma": lig, "tarih": tarih, "ev": ev, "dep": dep, "tarafsiz": False,
+                           "gol": (float(ev_t["score"]), float(dep_t["score"])),
+                           **{k: tuple(ist.get(k, yok)) for k in ("korner", "sut", "isabet", "sari")},
+                           "oran": (np.nan,) * 3, "kapanis": (np.nan,) * 3, "oran25": yok})
+            eklenen += 1
+    maclar.sort(key=lambda m: m["tarih"])
+    return eklenen
+
+
 def yuvarla(x):
     return [round(float(v), 3) for v in x]
+
+
+def tahmin(o, yarisma, espn, modeller, maclar, adlar, sayac, oranlar):
+    ev_t, dep_t = takimlar(o)
+    kimlik = o["id"]
+    ev_adi, dep_adi = ev_t["team"]["displayName"], dep_t["team"]["displayName"]
+    ev, dep = adlar.get(ev_adi, ev_adi), adlar.get(dep_adi, dep_adi)
+    tarafsiz = bool(o["competitions"][0].get("neutralSite"))
+    oran, oran25 = oranlar.get((yarisma, ev, dep), ((np.nan,) * 3, (np.nan,) * 2))
+    if np.isnan(oran).any():
+        oran = espn_orani(espn, kimlik)
+    beklenen = {k: md.beklenen(yarisma, ev, dep, tarafsiz) for k, md in modeller.items()}
+    tablo = skor_tablosu(*beklenen["gol"])
+    sonuclar = mac_sonucu(tablo)
+    skorlar = sorted(((float(tablo[i, j]), f"{i}-{j}") for i in range(6) for j in range(6)), reverse=True)[:3]
+    q, q25 = piyasa(oran), piyasa(oran25)
+    mac = {"id": kimlik, "zaman": o["date"], "yarisma": YARISMA_ADI[yarisma],
+           "ev": TURKCE.get(ev_adi, ev_adi), "dep": TURKCE.get(dep_adi, dep_adi),
+           "model": yuvarla(sonuclar[:3]), "piyasa": yuvarla(q) if q is not None else None,
+           "oran": [round(float(v), 2) for v in oran] if q is not None else None,
+           "ust25": round(sonuclar[3], 3), "ust25_piyasa": round(float(q25[0]), 3) if q25 is not None else None,
+           "kg": round(sonuclar[4], 3), "skorlar": [[s, round(p, 3)] for p, s in skorlar],
+           "beklenen": {k: [round(v, 1) for v in b] for k, b in beklenen.items()},
+           "ust": {k: [c, round(modeller[k].ust(sum(beklenen[k]), c), 3)] for k, c in TUM_CIZGILER.items()},
+           "ev_ozet": takim_ozeti(maclar, ev), "dep_ozet": takim_ozeti(maclar, dep),
+           "aralarinda": aralarinda(maclar, ev, dep),
+           "az_veri": [a for a, t in ((ev_adi, ev), (dep_adi, dep)) if sayac[t] < 20]}
+    mac["secimler"] = secimler(mac, oran, oran25, {k: v[1] for k, v in mac["ust"].items()})
+    mac["yorum"] = yorumla(mac)
+    return mac
+
+
+def dunun_kontrolu(maclar, adlar, oranlar, gecmis):
+    """Dun (Turkiye saati) oynanan maclar. Kayitli tahmin yoksa yalnizca dunden onceki veriyle hesaplanir."""
+    tr = dt.timezone(dt.timedelta(hours=3))
+    dun = SIMDI.astimezone(tr).date() - dt.timedelta(1)
+    onceki = [m for m in maclar if m["tarih"] < dun]
+    modeller = {k: Model(onceki, dun, k, yariomur=365, ceza=5.0) for k in OLCUTLER}
+    sayac = collections.Counter(t for m in onceki for t in (m["ev"], m["dep"]))
+    csv_oran = {(m["yarisma"], m["ev"], m["dep"]): (m["oran"], m["oran25"]) for m in maclar if m["tarih"] >= dun - dt.timedelta(1)}
+    liste = []
+    for yarisma, espn in [*LIG_ESPN.items(), *[(k, k) for k in KUPALAR]]:
+        gorulen = {}
+        for fark in (-1, 0, 1):
+            for o in olaylar(espn, f"{dun + dt.timedelta(fark):%Y%m%d}"):
+                gorulen[o["id"]] = o
+        for kimlik, o in gorulen.items():
+            baslama = dt.datetime.fromisoformat(o["date"].replace("Z", "+00:00"))
+            if o["status"]["type"]["name"] != "STATUS_FULL_TIME" or baslama.astimezone(tr).date() != dun:
+                continue
+            ev_t, dep_t = takimlar(o)
+            skor = [int(ev_t["score"]), int(dep_t["score"])]
+            kayit = gecmis.get(kimlik)
+            if kayit and kayit.get("secimler"):
+                p, secim, sonradan = kayit["p"], [dict(x) for x in kayit["secimler"]], False
+            else:
+                mac = tahmin(o, yarisma, espn, modeller, onceki, adlar, sayac, {**oranlar, **csv_oran})
+                p, secim, sonradan = mac["piyasa"] or mac["model"], mac["secimler"], True
+            deger = {"gol": skor, **mac_istatistigi(espn, kimlik)}
+            for x in secim:
+                sonuc = tuttu(x["pazar"], x["taraf"], deger)
+                x["tuttu"] = None if sonuc is None else bool(sonuc)
+            gercek = 0 if skor[0] > skor[1] else 1 if skor[0] == skor[1] else 2
+            ev_adi, dep_adi = ev_t["team"]["displayName"], dep_t["team"]["displayName"]
+            liste.append({"zaman": o["date"], "yarisma": YARISMA_ADI[yarisma], "ev": TURKCE.get(ev_adi, ev_adi),
+                          "dep": TURKCE.get(dep_adi, dep_adi), "skor": skor, "p": p, "secimler": secim,
+                          "favori_tuttu": int(np.argmax(p)) == gercek, "sonradan": sonradan})
+    liste.sort(key=lambda m: m["zaman"])
+    degerli = [x for g in liste for x in g["secimler"] if x["tuttu"] is not None]
+    return {"tarih": dun.isoformat(), "maclar": liste, "favori": [sum(g["favori_tuttu"] for g in liste), len(liste)],
+            "secim": [sum(x["tuttu"] for x in degerli), len(degerli)]}
 
 
 def main():
@@ -170,6 +273,7 @@ def main():
     for m in maclar:
         if m["yarisma"] in KUPALAR:
             m["ev"], m["dep"] = adlar.get(m["ev"], m["ev"]), adlar.get(m["dep"], m["dep"])
+    print("ESPN'den tamamlanan mac:", eksikleri_tamamla(maclar, adlar))
     modeller = {o: Model(maclar, BUGUN + dt.timedelta(1), o, yariomur=365, ceza=5.0) for o in OLCUTLER}
     sayac = collections.Counter(t for m in maclar for t in (m["ev"], m["dep"]))
     oranlar = lig_oranlari()
@@ -197,30 +301,7 @@ def main():
             baslama = dt.datetime.fromisoformat(o["date"].replace("Z", "+00:00"))
             if durum.get("state") != "pre" or not SIMDI < baslama < SIMDI + dt.timedelta(8):
                 continue
-            ev_adi, dep_adi = ev_t["team"]["displayName"], dep_t["team"]["displayName"]
-            ev, dep = adlar.get(ev_adi, ev_adi), adlar.get(dep_adi, dep_adi)
-            tarafsiz = bool(o["competitions"][0].get("neutralSite"))
-            oran, oran25 = oranlar.get((yarisma, ev, dep), ((np.nan,) * 3, (np.nan,) * 2))
-            if np.isnan(oran).any():
-                oran = espn_orani(espn, kimlik)
-            beklenen = {k: md.beklenen(yarisma, ev, dep, tarafsiz) for k, md in modeller.items()}
-            sonuclar = mac_sonucu(skor_tablosu(*beklenen["gol"]))
-            tablo = skor_tablosu(*beklenen["gol"])
-            skorlar = sorted(((float(tablo[i, j]), f"{i}-{j}") for i in range(6) for j in range(6)), reverse=True)[:3]
-            q, q25 = piyasa(oran), piyasa(oran25)
-            mac = {"id": kimlik, "zaman": o["date"], "yarisma": YARISMA_ADI[yarisma],
-                   "ev": TURKCE.get(ev_adi, ev_adi), "dep": TURKCE.get(dep_adi, dep_adi),
-                   "model": yuvarla(sonuclar[:3]), "piyasa": yuvarla(q) if q is not None else None,
-                   "oran": [round(float(v), 2) for v in oran] if q is not None else None,
-                   "ust25": round(sonuclar[3], 3), "ust25_piyasa": round(float(q25[0]), 3) if q25 is not None else None,
-                   "kg": round(sonuclar[4], 3), "skorlar": [[s, round(p, 3)] for p, s in skorlar],
-                   "beklenen": {k: [round(v, 1) for v in b] for k, b in beklenen.items()},
-                   "ust": {k: [c, round(modeller[k].ust(sum(beklenen[k]), c), 3)] for k, c in TUM_CIZGILER.items()},
-                   "ev_ozet": takim_ozeti(maclar, ev), "dep_ozet": takim_ozeti(maclar, dep),
-                   "aralarinda": aralarinda(maclar, ev, dep),
-                   "az_veri": [a for a, t in ((ev_adi, ev), (dep_adi, dep)) if sayac[t] < 20]}
-            mac["secimler"] = secimler(mac, oran, oran25, {k: v[1] for k, v in mac["ust"].items()})
-            mac["yorum"] = yorumla(mac)
+            mac = tahmin(o, yarisma, espn, modeller, maclar, adlar, sayac, oranlar)
             liste.append(mac)
             gecmis[kimlik] = {"zaman": o["date"], "ev": mac["ev"], "dep": mac["dep"], "secimler": mac["secimler"], "yarisma": YARISMA_ADI[yarisma],
                               "p": mac["piyasa"] or mac["model"], "ust25": mac["ust25"]}
@@ -234,6 +315,7 @@ def main():
     (KOK / "docs").mkdir(exist_ok=True)
     (KOK / "docs" / "veri.json").write_text(json.dumps(
         {"guncelleme": SIMDI.isoformat(timespec="minutes"), "maclar": liste,
+         "dun": dunun_kontrolu(maclar, adlar, oranlar, gecmis),
          "karne": {"toplam": len(biten), "isabet": isabet, "son": biten[:30],
                    "secim_toplam": len(degerli), "secim_isabet": sum(x["tuttu"] for x in degerli)}},
         ensure_ascii=False, allow_nan=False), encoding="utf-8")
