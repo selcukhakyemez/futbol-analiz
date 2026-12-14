@@ -3,40 +3,79 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0c2b21">
 <title>Futbol analiz</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Inter:wght@400;500;600;700&display=swap">
 <style>
-:root{--bg:#f4f6f5;--kart:#fff;--yazi:#17211c;--soluk:#5d6b64;--cizgi:#dde3e0;--vurgu:#0f7a4d;--b:#a9b4ae;--d:#3866b0}
-@media(prefers-color-scheme:dark){:root{--bg:#101512;--kart:#19201c;--yazi:#e8eeea;--soluk:#9aaaa1;--cizgi:#2c3731;--vurgu:#3fbf85;--b:#56635c;--d:#6f9be0}}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--yazi);font:15px/1.45 system-ui,sans-serif}
-main{max-width:760px;margin:auto;padding:16px}h1{font-size:22px;margin:4px 0}
-.soluk{color:var(--soluk);font-size:13px}
-nav{display:flex;gap:6px;overflow-x:auto;padding:8px 0}
-button,select{font:inherit;color:inherit;background:var(--kart);border:1px solid var(--cizgi);border-radius:8px;padding:6px 12px;white-space:nowrap}
-button[aria-pressed=true]{background:var(--vurgu);border-color:var(--vurgu);color:#fff}
-article{background:var(--kart);border:1px solid var(--cizgi);border-radius:12px;padding:12px;margin:10px 0}
-h2{font-size:16px;margin:4px 0}
-.cubuk{display:flex;height:8px;border-radius:4px;overflow:hidden;margin:8px 0 4px}
-.uc{display:grid;grid-template-columns:1fr 1fr 1fr;gap:4px;text-align:center}
-.uc b{display:block;font-size:18px}
-table{width:100%;border-collapse:collapse;font-size:13px;margin:8px 0}
-td,th{padding:4px;border-bottom:1px solid var(--cizgi);text-align:center}td:first-child,th:first-child{text-align:left}
-summary{cursor:pointer;color:var(--vurgu);margin-top:6px}
-.guclu{color:var(--vurgu);font-weight:700}
+:root{--zemin:#eef1ef;--kart:#fff;--yazi:#101a15;--soluk:#64736b;--cizgi:#e1e7e3;--ic:#f5f7f6;--vurgu:#0d8a55;--ust:#0c2b21;--x:#aab5af;--dep:#2f62b5;--sari:#b7791f}
+@media(prefers-color-scheme:dark){:root{--zemin:#0b100e;--kart:#141b18;--yazi:#e9efec;--soluk:#93a39b;--cizgi:#25302b;--ic:#1a2320;--vurgu:#35c585;--ust:#0f241d;--x:#55645d;--dep:#6c9ae6;--sari:#e0a94a}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--zemin);color:var(--yazi);font:14px/1.45 Inter,system-ui,sans-serif;font-variant-numeric:tabular-nums}
+header{background:var(--ust);color:#fff;padding:18px 16px 0}
+.sar{max-width:980px;margin:auto}
+h1{font:700 30px/1 "Barlow Condensed",sans-serif;letter-spacing:.04em;text-transform:uppercase;margin:0}
+h1 span{color:#4fe0a0}
+#bilgi{opacity:.7;font-size:12px;margin-top:4px}
+.sekme{display:flex;gap:4px;margin-top:14px}
+.sekme button{background:none;border:0;border-bottom:3px solid transparent;color:#fff;opacity:.65;font:600 14px Inter,sans-serif;padding:8px 14px;cursor:pointer}
+.sekme button[aria-selected=true]{opacity:1;border-color:#4fe0a0}
+main{padding:12px 16px 32px}
+nav{display:flex;gap:6px;overflow-x:auto;padding-bottom:8px}
+nav button,select{font:500 13px Inter,sans-serif;color:var(--yazi);background:var(--kart);border:1px solid var(--cizgi);border-radius:999px;padding:8px 14px;white-space:nowrap;cursor:pointer}
+nav button[aria-pressed=true]{background:var(--vurgu);border-color:var(--vurgu);color:#fff}
+h2{font:700 17px "Barlow Condensed",sans-serif;letter-spacing:.06em;text-transform:uppercase;margin:20px 2px 8px;color:var(--soluk)}
+.izgara{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,440px),1fr));gap:10px;align-items:start}
+article{background:var(--kart);border:1px solid var(--cizgi);border-radius:14px;padding:14px;min-width:0}
+.saat{display:flex;justify-content:space-between;color:var(--soluk);font-size:12px}
+.uyari{color:var(--sari);font-weight:600}
+h3{font:700 21px/1.15 "Barlow Condensed",sans-serif;margin:6px 0 10px}
+.uc{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px}
+.uc div{background:var(--ic);border-radius:10px;padding:7px 4px;text-align:center;border:1px solid transparent}
+.uc div.fav{border-color:var(--vurgu)}
+.uc b{display:block;font-size:17px}
+.soluk,small{color:var(--soluk);font-size:11px}
+.cubuk{display:flex;height:4px;border-radius:4px;overflow:hidden;margin-top:8px;gap:2px}
+.baslik{font-weight:700;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--soluk);margin:14px 0 4px}
+.secim{display:grid;grid-template-columns:22px 1fr 44px 62px;gap:8px;align-items:center;padding:7px 0;border-top:1px solid var(--cizgi)}
+.sira{width:22px;height:22px;border-radius:6px;background:var(--ic);display:grid;place-items:center;font-weight:700;font-size:12px}
+.secim:first-of-type .sira{background:var(--vurgu);color:#fff}
+.iz{height:4px;border-radius:4px;background:var(--ic);margin-top:4px;overflow:hidden}.iz i{display:block;height:100%;background:var(--vurgu)}
+.yuzde{font-weight:700;text-align:right}
+.oran{text-align:right;font-weight:600;line-height:1.1}.oran small{display:block;font-weight:400}
+.yorum{color:var(--soluk);margin:10px 0 0;font-size:13px}
+summary{cursor:pointer;color:var(--vurgu);font-weight:600;margin-top:10px}
+table{width:100%;border-collapse:collapse;font-size:12px;margin-top:4px}
+td,th{padding:6px 4px;border-bottom:1px solid var(--cizgi);text-align:center}td:first-child,th:first-child{text-align:left}
+th{color:var(--soluk);font-weight:600}
+.ozet{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:10px}
+.ozet article b{display:block;font:700 34px "Barlow Condensed",sans-serif}
+.evet{color:var(--vurgu);font-weight:700}.hayir{color:#c4453c;font-weight:700}
+footer{color:var(--soluk);font-size:12px;margin-top:24px}
+[hidden]{display:none}
 </style>
 </head>
 <body>
-<main>
-<h1>Futbol analiz</h1>
-<div class="soluk" id="bilgi">Yükleniyor…</div>
-<nav id="gunler"></nav>
-<select id="lig" aria-label="Yarışma seç"></select>
-<div id="liste"></div>
-<article id="karne"></article>
-<p class="soluk">Tahminler olasılıktır, kazanç garantisi vermez. Geçmiş sınamada modelin maç sonucu isabeti %53, bahis oranlarının %55 oldu. Korner tahmini basit ortalamadan çok az iyidir.</p>
+<header><div class="sar">
+  <h1>Futbol <span>Analiz</span></h1>
+  <div id="bilgi">Yükleniyor…</div>
+  <div class="sekme" role="tablist">
+    <button role="tab" data-s="maclar" aria-selected="true">Maçlar</button>
+    <button role="tab" data-s="karne" aria-selected="false">Tahmin karnesi</button>
+  </div>
+</div></header>
+<main class="sar">
+  <section id="maclar">
+    <nav id="gunler"></nav>
+    <select id="lig" aria-label="Yarışma seç"></select>
+    <div id="liste"></div>
+  </section>
+  <section id="karne" hidden></section>
+  <footer>Tahminler olasılıktır, kazanç garantisi vermez. Geçmiş sınamada (Temmuz 2024'ten bu yana) en iyi üç seçim ortalama %62 tuttu; ilk sıradaki %66. Sayfa sistemin söylediği yüzdenin yaklaşık 3 puan altında gerçekleşti. Oranlar yabancı bahis sitelerinin ortalamasıdır, İddaa oranı değildir. "Adil oran" bir bahis sitesi oranı değil, olasılığın karşılığıdır.</footer>
 </main>
 <script>
 const $=id=>document.getElementById(id);
 const el=(etiket,metin,sinif)=>{const e=document.createElement(etiket);if(metin!=null)e.textContent=metin;if(sinif)e.className=sinif;return e};
+const kutu=(sinif,...c)=>{const d=el("div",null,sinif);d.append(...c);return d};
 const yuzde=p=>"%"+Math.round(p*100);
 const TZ="Europe/Istanbul";
 const gunu=z=>new Date(z).toLocaleDateString("sv-SE",{timeZone:TZ});
@@ -45,28 +84,35 @@ let veri,secilenGun,secilenLig="";
 
 function tablo(basliklar,satirlar){
   const t=el("table"),h=t.insertRow();basliklar.forEach(b=>h.append(el("th",b)));
-  satirlar.forEach(s=>{const r=t.insertRow();s.forEach(x=>{const h=r.insertCell();if(x instanceof Node)h.append(x);else h.textContent=x})});
+  satirlar.forEach(s=>{const r=t.insertRow();s.forEach(x=>{const c=r.insertCell();if(x instanceof Node)c.append(x);else c.textContent=x})});
   return t;
 }
 function kart(m){
   const a=el("article");
-  a.append(el("div",new Date(m.zaman).toLocaleTimeString("tr-TR",{timeZone:TZ,hour:"2-digit",minute:"2-digit"})+" · "+m.yarisma,"soluk"));
-  a.append(el("h2",m.ev+" – "+m.dep));
-  const p=m.piyasa||m.model,cubuk=el("div",null,"cubuk"),uc=el("div",null,"uc");
-  ["var(--vurgu)","var(--b)","var(--d)"].forEach((r,i)=>{const s=el("span");s.style.cssText="width:"+p[i]*100+"%;background:"+r;cubuk.append(s)});
-  ["Ev (1)","Beraberlik (X)","Deplasman (2)"].forEach((ad,i)=>{
-    const d=el("div");d.append(el("span",ad,"soluk"),el("b",yuzde(p[i])),el("span",m.oran?"oran "+m.oran[i].toFixed(2):"adil oran "+(1/p[i]).toFixed(2),"soluk"));uc.append(d)});
-  a.append(cubuk,uc,el("div",m.piyasa?"Kaynak: bahis oranları (kâr payı çıkarılmış)":"Oran bulunamadı, kaynak: model","soluk"),el("p",m.yorum));
+  const saat=kutu("saat",el("span",new Date(m.zaman).toLocaleTimeString("tr-TR",{timeZone:TZ,hour:"2-digit",minute:"2-digit"})));
+  if(m.az_veri.length)saat.append(el("span","Az veri, dikkat","uyari"));
+  a.append(saat,el("h3",m.ev+" – "+m.dep));
+  const p=m.piyasa||m.model,en=p.indexOf(Math.max(...p)),uc=kutu("uc"),cubuk=kutu("cubuk");
+  ["1","X","2"].forEach((ad,i)=>{
+    const d=kutu(i===en?"fav":"",el("span",ad,"soluk"),el("b",yuzde(p[i])),el("small",m.oran?"oran "+m.oran[i].toFixed(2):"adil "+(1/p[i]).toFixed(2)));uc.append(d)});
+  ["var(--vurgu)","var(--x)","var(--dep)"].forEach((r,i)=>{const s=el("span");s.style.cssText="width:"+p[i]*100+"%;background:"+r;cubuk.append(s)});
+  a.append(uc,cubuk,el("div","En iyi 3 seçim","baslik"));
+  (m.secimler||[]).forEach((s,i)=>{
+    const iz=kutu("iz");const dolu=el("i");dolu.style.width=s.p*100+"%";iz.append(dolu);
+    a.append(kutu("secim",el("span",i+1,"sira"),kutu("",el("div",s.ad),iz),el("span",yuzde(s.p),"yuzde"),
+      kutu("oran",el("span",s.oran.toFixed(2)),el("small",s.gercek_oran?"oran":"adil oran"))));
+  });
+  a.append(el("p",m.yorum,"yorum"));
   const d=el("details");d.append(el("summary","Ayrıntılı analiz"));
-  d.append(tablo(["Maç sonucu","1","X","2"],[["Model",...m.model.map(yuzde)],["Piyasa",...(m.piyasa?m.piyasa.map(yuzde):["–","–","–"])]]));
-  const ust=(x)=>el("span",yuzde(x),Math.abs(x-.5)>.15?"guclu":"");
-  d.append(tablo(["Gol","Olasılık"],[["2,5 üst (model)",ust(m.ust25)],["2,5 üst (piyasa)",m.ust25_piyasa==null?"–":ust(m.ust25_piyasa)],["Karşılıklı gol",ust(m.kg)],["Olası skorlar",m.skorlar.map(s=>s[0]+" ("+yuzde(s[1])+")").join(", ")]]));
+  d.append(el("div","Maç sonucu","baslik"),tablo(["Kaynak","1","X","2"],[["Model",...m.model.map(yuzde)],["Piyasa",...(m.piyasa?m.piyasa.map(yuzde):["–","–","–"])]]));
+  d.append(el("div","Gol","baslik"),tablo(["Pazar","Olasılık"],[["2,5 üst (model)",yuzde(m.ust25)],["2,5 üst (piyasa)",m.ust25_piyasa==null?"–":yuzde(m.ust25_piyasa)],["Karşılıklı gol",yuzde(m.kg)],["Olası skorlar",m.skorlar.map(s=>s[0]+" ("+yuzde(s[1])+")").join(", ")]]));
   const adlar={gol:"Gol",korner:"Korner",sut:"Şut",isabet:"İsabetli şut",sari:"Sarı kart"};
-  d.append(tablo(["Beklenen",m.ev,m.dep,"Toplam üst"],Object.entries(adlar).map(([k,ad])=>
+  d.append(el("div","Maç beklentisi","baslik"),tablo(["",m.ev,m.dep,"Toplam üst"],Object.entries(adlar).map(([k,ad])=>
     [ad,m.beklenen[k][0],m.beklenen[k][1],m.ust[k]?m.ust[k][0].toLocaleString("tr-TR")+": "+yuzde(m.ust[k][1]):"–"])));
+  d.append(el("small","Korner tahmini zayıf olduğu için en iyi 3 seçime alınmaz."));
   const o=(z,k)=>z.ort[k]?z.ort[k][0]+" / "+z.ort[k][1]:"–";
-  d.append(tablo(["Son 10 maç (yaptığı / yediği)",m.ev,m.dep],[["Son 5 (G/B/M, sağdaki en yeni)",m.ev_ozet.form||"–",m.dep_ozet.form||"–"],...Object.entries(adlar).map(([k,ad])=>[ad,o(m.ev_ozet,k),o(m.dep_ozet,k)])]));
-  if(m.aralarinda.length){d.append(el("strong","Aralarındaki son maçlar"));m.aralarinda.forEach(s=>d.append(el("div",s,"soluk")))}
+  d.append(el("div","Son 10 maç (yaptığı / yediği)","baslik"),tablo(["",m.ev,m.dep],[["Son 5 (G/B/M, sağdaki en yeni)",m.ev_ozet.form||"–",m.dep_ozet.form||"–"],...Object.entries(adlar).map(([k,ad])=>[ad,o(m.ev_ozet,k),o(m.dep_ozet,k)])]));
+  if(m.aralarinda.length){d.append(el("div","Aralarındaki son maçlar","baslik"));m.aralarinda.forEach(s=>d.append(el("div",s,"soluk")))}
   a.append(d);return a;
 }
 function ciz(){
@@ -74,17 +120,27 @@ function ciz(){
   if(!gunler.includes(secilenGun))secilenGun=gunler[0];
   $("gunler").replaceChildren(...gunler.map(g=>{const b=el("button",gunAdi(g));b.setAttribute("aria-pressed",g===secilenGun);b.onclick=()=>{secilenGun=g;ciz()};return b}));
   const maclar=veri.maclar.filter(m=>gunu(m.zaman)===secilenGun&&(!secilenLig||m.yarisma===secilenLig));
-  $("liste").replaceChildren(...(maclar.length?maclar.map(kart):[el("p","Bu seçimde maç yok.","soluk")]));
+  const parcalar=[];
+  [...new Set(maclar.map(m=>m.yarisma))].forEach(y=>parcalar.push(el("h2",y),kutu("izgara",...maclar.filter(m=>m.yarisma===y).map(kart))));
+  $("liste").replaceChildren(...(parcalar.length?parcalar:[el("p","Bu seçimde maç yok.","soluk")]));
 }
 function karne(){
-  const k=veri.karne,a=$("karne");a.append(el("h2","Tahmin karnesi"));
-  if(!k.toplam){a.append(el("p","Henüz sonuçlanan tahmin yok. Maçlar oynandıkça burada birikecek.","soluk"));return}
-  a.append(el("p",k.toplam+" maçın "+k.isabet+" tanesinde favori tuttu ("+yuzde(k.isabet/k.toplam)+")."));
-  a.append(tablo(["Maç","Favori","Skor"],k.son.map(g=>{const i=g.p.indexOf(Math.max(...g.p));return[g.ev+" – "+g.dep,["1","X","2"][i]+" "+yuzde(g.p[i]),g.skor.join("-")]})));
+  const k=veri.karne,s=$("karne");
+  const sayi=(ad,d,n)=>{const a=el("article");a.append(el("span",ad,"soluk"),el("b",n?yuzde(d/n):"–"),el("span",n?n+" tahminden "+d+" tanesi tuttu":"Henüz sonuç yok","soluk"));return a};
+  s.append(kutu("ozet",sayi("Maç sonucu favorisi",k.isabet,k.toplam),sayi("En iyi 3 seçim",k.secim_isabet||0,k.secim_toplam||0)));
+  if(!k.toplam){s.append(el("p","Maçlar oynandıkça sonuçlar burada birikecek.","soluk"));return}
+  const a=el("article");
+  a.append(tablo(["Maç","Skor","Seçimler"],k.son.map(g=>{
+    const h=el("div");(g.secimler||[]).forEach(x=>h.append(el("div",(x.tuttu==null?"? ":x.tuttu?"✓ ":"✗ ")+x.ad,x.tuttu==null?"soluk":x.tuttu?"evet":"hayir")));
+    return[g.ev+" – "+g.dep,g.skor.join("-"),h]})));
+  s.append(a);
 }
+document.querySelectorAll("[data-s]").forEach(b=>b.onclick=()=>{
+  document.querySelectorAll("[data-s]").forEach(x=>{x.setAttribute("aria-selected",x===b);$(x.dataset.s).hidden=x!==b});
+});
 fetch("veri.json",{cache:"no-store"}).then(r=>r.json()).then(v=>{
   veri=v;
-  $("bilgi").textContent="Son güncelleme: "+new Date(v.guncelleme).toLocaleString("tr-TR",{timeZone:TZ,dateStyle:"medium",timeStyle:"short"});
+  $("bilgi").textContent=v.maclar.length+" maç · Son güncelleme "+new Date(v.guncelleme).toLocaleString("tr-TR",{timeZone:TZ,dateStyle:"medium",timeStyle:"short"});
   const s=$("lig");[["","Tüm yarışmalar"],...[...new Set(v.maclar.map(m=>m.yarisma))].sort().map(x=>[x,x])].forEach(([d,m])=>{const o=el("option",m);o.value=d;s.append(o)});
   s.onchange=()=>{secilenLig=s.value;ciz()};ciz();karne();
 }).catch(()=>{$("bilgi").textContent="Veriler yüklenemedi. Biraz sonra sayfayı yenileyin."});

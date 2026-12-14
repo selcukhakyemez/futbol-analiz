@@ -158,3 +158,33 @@ def piyasa(oranlar):
         return None
     p = 1 / np.array(oranlar)
     return p / p.sum()
+
+
+CIZGILER = {"sut": 24.5, "isabet": 8.5, "sari": 3.5}
+SECIM_ADI = {"gol25": ("2,5 gol üstü", "2,5 gol altı"), "kg": ("Karşılıklı gol var", "Karşılıklı gol yok"),
+             "sut": ("24,5 şut üstü", "24,5 şut altı"), "isabet": ("8,5 isabetli şut üstü", "8,5 isabetli şut altı"),
+             "sari": ("3,5 sarı kart üstü", "3,5 sarı kart altı")}
+
+
+def en_iyi_uc(sonuc_p, ust25, kg, ust):
+    """Her pazardan olasi tarafi alir, en yuksek uc olasiligi dondurur.
+    Korner sinamada cok zayif kaldigi icin listeye girmez."""
+    i = int(np.argmax(sonuc_p))
+    adaylar = [("ms", i, float(sonuc_p[i]))]
+    for pazar, p in [("gol25", ust25), ("kg", kg), *[(k, ust[k]) for k in CIZGILER if k in ust]]:
+        adaylar.append((pazar, 0 if p >= 0.5 else 1, float(max(p, 1 - p))))
+    return sorted(adaylar, key=lambda a: -a[2])[:3]
+
+
+def tuttu(pazar, taraf, deger):
+    """deger: {"gol": (ev, dep), "sut": (...), ...}. Veri yoksa None."""
+    if pazar in ("ms", "gol25", "kg"):
+        a, b = deger["gol"]
+        if pazar == "ms":
+            return taraf == (0 if a > b else 1 if a == b else 2)
+        ust_mu = a + b > 2.5 if pazar == "gol25" else a > 0 and b > 0
+    else:
+        if pazar not in deger or np.isnan(deger[pazar]).any():
+            return None
+        ust_mu = sum(deger[pazar]) > CIZGILER[pazar]
+    return ust_mu == (taraf == 0)

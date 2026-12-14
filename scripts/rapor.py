@@ -9,7 +9,7 @@ YARISMA_ADI = {"E0": "İngiltere Premier Lig", "I1": "İtalya Serie A", "D1": "A
                "F1": "Fransa Ligue 1", "SP1": "İspanya La Liga", "T1": "Süper Lig",
                "uefa.champions": "Şampiyonlar Ligi", "uefa.europa": "Avrupa Ligi",
                "uefa.europa.conf": "Konferans Ligi"}
-CIZGILER = {"korner": 9.5, "sut": 24.5, "isabet": 8.5, "sari": 3.5}
+TUM_CIZGILER = {"korner": 9.5, **CIZGILER}
 SIMDI = dt.datetime.now(dt.timezone.utc)
 BUGUN = SIMDI.date()
 
@@ -121,6 +121,44 @@ def yorumla(mac):
     return " ".join(c)
 
 
+TURKCE = {"Besiktas": "Beşiktaş", "Fenerbahce": "Fenerbahçe", "Goztepe": "Göztepe", "Caykur Rizespor": "Çaykur Rizespor",
+          "Eyupspor": "Eyüpspor", "Genclerbirligi": "Gençlerbirliği", "Kasimpasa": "Kasımpaşa",
+          "Istanbul Basaksehir": "Başakşehir", "Gaziantep FK": "Gaziantep FK", "Erzurum BB": "Erzurumspor"}
+
+
+def secimler(mac, oran, oran25, ust):
+    """En iyi uc secim: olasilik ve oran. Gercek oran yoksa 1/olasilik (adil oran)."""
+    p = mac["piyasa"] or mac["model"]
+    p25 = mac["ust25_piyasa"] if mac["ust25_piyasa"] is not None else mac["ust25"]
+    liste = []
+    for pazar, taraf, olasilik in en_iyi_uc(p, p25, mac["kg"], ust):
+        gercek = None
+        if pazar == "ms":
+            ad = [f"{mac['ev']} kazanır", "Beraberlik", f"{mac['dep']} kazanır"][taraf]
+            gercek = oran[taraf] if mac["piyasa"] else None
+        else:
+            ad = SECIM_ADI[pazar][taraf]
+            if pazar == "gol25" and mac["ust25_piyasa"] is not None:
+                gercek = oran25[taraf]
+        gercek = None if gercek is None or np.isnan(gercek) else float(gercek)
+        liste.append({"pazar": pazar, "taraf": taraf, "ad": ad, "p": round(olasilik, 3),
+                      "oran": round(gercek or 1 / olasilik, 2), "gercek_oran": gercek is not None})
+    return liste
+
+
+def mac_istatistigi(espn, kimlik):
+    """Biten macin sut, isabetli sut ve sari kart sayilari (secimleri degerlendirmek icin)."""
+    sonuc = {}
+    try:
+        takim = json.loads(indir(f"{ESPN}/{espn}/summary?event={kimlik}"))["boxscore"]["teams"]
+        ist = [{s.get("name"): s.get("displayValue") for s in t.get("statistics", [])} for t in takim]
+        for ad, alan in (("totalShots", "sut"), ("shotsOnTarget", "isabet"), ("yellowCards", "sari")):
+            sonuc[alan] = [sayi(x.get(ad)) for x in ist]
+    except Exception as hata:
+        print(f"istatistik alinamadi {kimlik}: {hata}")
+    return sonuc
+
+
 def yuvarla(x):
     return [round(float(v), 3) for v in x]
 
@@ -149,7 +187,13 @@ def main():
             ev_t, dep_t = takimlar(o)
             durum = o["status"]["type"]
             if durum.get("completed") and kimlik in gecmis and durum["name"] == "STATUS_FULL_TIME":
-                gecmis[kimlik]["skor"] = [int(ev_t["score"]), int(dep_t["score"])]
+                kayit = gecmis[kimlik]
+                if "skor" not in kayit:
+                    kayit["skor"] = [int(ev_t["score"]), int(dep_t["score"])]
+                    deger = {"gol": kayit["skor"], **mac_istatistigi(espn, kimlik)}
+                    for x in kayit.get("secimler", []):
+                        r = tuttu(x["pazar"], x["taraf"], deger)
+                        x["tuttu"] = None if r is None else bool(r)
             baslama = dt.datetime.fromisoformat(o["date"].replace("Z", "+00:00"))
             if durum.get("state") != "pre" or not SIMDI < baslama < SIMDI + dt.timedelta(8):
                 continue
@@ -164,30 +208,34 @@ def main():
             tablo = skor_tablosu(*beklenen["gol"])
             skorlar = sorted(((float(tablo[i, j]), f"{i}-{j}") for i in range(6) for j in range(6)), reverse=True)[:3]
             q, q25 = piyasa(oran), piyasa(oran25)
-            mac = {"id": kimlik, "zaman": o["date"], "yarisma": YARISMA_ADI[yarisma], "ev": ev_adi, "dep": dep_adi,
+            mac = {"id": kimlik, "zaman": o["date"], "yarisma": YARISMA_ADI[yarisma],
+                   "ev": TURKCE.get(ev_adi, ev_adi), "dep": TURKCE.get(dep_adi, dep_adi),
                    "model": yuvarla(sonuclar[:3]), "piyasa": yuvarla(q) if q is not None else None,
                    "oran": [round(float(v), 2) for v in oran] if q is not None else None,
                    "ust25": round(sonuclar[3], 3), "ust25_piyasa": round(float(q25[0]), 3) if q25 is not None else None,
                    "kg": round(sonuclar[4], 3), "skorlar": [[s, round(p, 3)] for p, s in skorlar],
                    "beklenen": {k: [round(v, 1) for v in b] for k, b in beklenen.items()},
-                   "ust": {k: [c, round(modeller[k].ust(sum(beklenen[k]), c), 3)] for k, c in CIZGILER.items()},
+                   "ust": {k: [c, round(modeller[k].ust(sum(beklenen[k]), c), 3)] for k, c in TUM_CIZGILER.items()},
                    "ev_ozet": takim_ozeti(maclar, ev), "dep_ozet": takim_ozeti(maclar, dep),
                    "aralarinda": aralarinda(maclar, ev, dep),
                    "az_veri": [a for a, t in ((ev_adi, ev), (dep_adi, dep)) if sayac[t] < 20]}
+            mac["secimler"] = secimler(mac, oran, oran25, {k: v[1] for k, v in mac["ust"].items()})
             mac["yorum"] = yorumla(mac)
             liste.append(mac)
-            gecmis[kimlik] = {"zaman": o["date"], "ev": ev_adi, "dep": dep_adi, "yarisma": YARISMA_ADI[yarisma],
+            gecmis[kimlik] = {"zaman": o["date"], "ev": mac["ev"], "dep": mac["dep"], "secimler": mac["secimler"], "yarisma": YARISMA_ADI[yarisma],
                               "p": mac["piyasa"] or mac["model"], "ust25": mac["ust25"]}
 
     biten = [g for g in gecmis.values() if "skor" in g]
     biten.sort(key=lambda g: g["zaman"], reverse=True)
     isabet = sum(int(np.argmax(g["p"])) == (0 if g["skor"][0] > g["skor"][1] else 1 if g["skor"][0] == g["skor"][1] else 2)
                  for g in biten)
+    degerli = [x for g in biten for x in g.get("secimler", []) if x.get("tuttu") is not None]
     liste.sort(key=lambda m: (m["zaman"], m["yarisma"]))
     (KOK / "docs").mkdir(exist_ok=True)
     (KOK / "docs" / "veri.json").write_text(json.dumps(
         {"guncelleme": SIMDI.isoformat(timespec="minutes"), "maclar": liste,
-         "karne": {"toplam": len(biten), "isabet": isabet, "son": biten[:30]}},
+         "karne": {"toplam": len(biten), "isabet": isabet, "son": biten[:30],
+                   "secim_toplam": len(degerli), "secim_isabet": sum(x["tuttu"] for x in degerli)}},
         ensure_ascii=False, allow_nan=False), encoding="utf-8")
     gecmis_yolu.write_text(json.dumps(gecmis, ensure_ascii=False), encoding="utf-8")
     print(f"{len(liste)} mac yazildi, {len(adlar)} takim adi, {len(biten)} sonuclanan tahmin")
