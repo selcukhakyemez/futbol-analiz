@@ -1,21 +1,21 @@
-name: Veri testi
+name: Veri indir
 on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ["scripts/veri_testi.py", ".github/workflows/veri-testi.yml"]
+    paths: ["scripts/veri_indir.py", ".github/workflows/veri-indir.yml"]
 permissions:
   contents: write
 jobs:
-  test:
+  indir:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
-      - run: python3 scripts/veri_testi.py
+      - run: python3 scripts/veri_indir.py
       - run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add data
-          git diff --cached --quiet || git commit -m "Veri testi sonuclari"
+          git diff --cached --quiet || git commit -m "Veriler guncellendi"
           git push
