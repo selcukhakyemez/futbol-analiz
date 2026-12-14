@@ -68,6 +68,7 @@ footer{color:var(--soluk);font-size:12px;margin-top:24px}
   <section id="maclar">
     <nav id="gunler"></nav>
     <select id="lig" aria-label="Yarışma seç"></select>
+    <div id="sirada"></div>
     <div id="guclu"></div>
     <div id="liste"></div>
   </section>
@@ -106,6 +107,7 @@ function kart(m){
       kutu("oran",el("span",s.oran.toFixed(2)),el("small",s.gercek_oran?"oran":"adil oran"))));
   });
   a.append(el("p",m.yorum,"yorum"));
+  if(m.eksikler)a.append(el("div","Eksik/şüpheli oyuncu: "+m.ev+" "+m.eksikler[0].length+", "+m.dep+" "+m.eksikler[1].length,"uyari"));
   const d=el("details");d.append(el("summary","Ayrıntılı analiz"));
   d.append(el("div","Maç sonucu","baslik"),tablo(["Kaynak","1","X","2"],[["Model",...m.model.map(yuzde)],["Piyasa",...(m.piyasa?m.piyasa.map(yuzde):["–","–","–"])]]));
   d.append(el("div","Gol","baslik"),tablo(["Pazar","Olasılık"],[["2,5 üst (model)",yuzde(m.ust25)],["2,5 üst (piyasa)",m.ust25_piyasa==null?"–":yuzde(m.ust25_piyasa)],["Karşılıklı gol",yuzde(m.kg)],["Olası skorlar",m.skorlar.map(s=>s[0]+" ("+yuzde(s[1])+")").join(", ")]]));
@@ -116,7 +118,30 @@ function kart(m){
   const o=(z,k)=>z.ort[k]?z.ort[k][0]+" / "+z.ort[k][1]:"–";
   d.append(el("div","Son 10 maç (yaptığı / yediği)","baslik"),tablo(["",m.ev,m.dep],[["Son 5 (G/B/M, sağdaki en yeni)",m.ev_ozet.form||"–",m.dep_ozet.form||"–"],...Object.entries(adlar).map(([k,ad])=>[ad,o(m.ev_ozet,k),o(m.dep_ozet,k)])]));
   if(m.aralarinda.length){d.append(el("div","Aralarındaki son maçlar","baslik"));m.aralarinda.forEach(s=>d.append(el("div",s,"soluk")))}
+  d.append(eksikler(m));
   a.append(d);return a;
+}
+const IST={possessionPct:"Topla oynama %",totalShots:"Toplam şut",shotsOnTarget:"İsabetli şut",shotPct:"Şut isabet oranı",blockedShots:"Engellenen şut",wonCorners:"Korner",foulsCommitted:"Faul",offsides:"Ofsayt",yellowCards:"Sarı kart",redCards:"Kırmızı kart",saves:"Kurtarış",totalPasses:"Toplam pas",accuratePasses:"İsabetli pas",passPct:"Pas isabet oranı",totalCrosses:"Toplam orta",accurateCrosses:"İsabetli orta",crossPct:"Orta isabet oranı",totalLongBalls:"Uzun top",accurateLongBalls:"İsabetli uzun top",longballPct:"Uzun top isabet oranı",totalTackles:"Top kapma girişimi",effectiveTackles:"Başarılı top kapma",tacklePct:"Top kapma başarı oranı",interceptions:"Pas arası",totalClearance:"Uzaklaştırma",effectiveClearance:"Başarılı uzaklaştırma",penaltyKickGoals:"Penaltı golü",penaltyKickShots:"Penaltı atışı",throwIns:"Taç"};
+const ORAN=["shotPct","passPct","crossPct","longballPct","tacklePct"];
+function istatistik(m){
+  const satir=Object.entries(IST).filter(([k])=>m.ist&&m.ist[k]).map(([k,ad])=>[ad,...m.ist[k].map(v=>ORAN.includes(k)&&v<=1?Math.round(v*100)+"%":v)]);
+  if(!satir.length)return el("small","Bu maç için istatistik yok.");
+  const d=el("details");d.append(el("summary","Tüm maç istatistikleri"),tablo(["",m.ev,m.dep],satir));return d;
+}
+function eksikler(m){
+  const d=el("div");if(!m.eksikler)return d;
+  d.append(el("div","Sakat, cezalı ve şüpheli oyuncular","baslik"));
+  [m.ev,m.dep].forEach((t,i)=>{
+    d.append(el("strong",t));
+    if(!m.eksikler[i].length)d.append(el("div","Bildirilen eksik yok","soluk"));
+    m.eksikler[i].forEach(k=>d.append(el("div",k.ad+" · "+k.durum+(k.sans!=null?" (oynama şansı %"+k.sans+")":"")+" · bu sezon "+k.dakika+" dk","soluk")));
+  });
+  d.append(el("small","Bilgi amaçlıdır. Oranlar bu haberleri büyük ölçüde yansıtır, model ise hesaba katmaz."));
+  return d;
+}
+function sirada(){
+  const s=Object.entries(veri.sirada||{}).map(([ad,z])=>el("div",ad+": sıradaki maç "+new Date(z).toLocaleDateString("tr-TR",{timeZone:TZ,day:"numeric",month:"long",year:"numeric"}),"soluk"));
+  $("sirada").replaceChildren(...s);
 }
 function guclu(){
   const tum=veri.maclar.filter(m=>gunu(m.zaman)===secilenGun&&!m.az_veri.length&&(!secilenLig||m.yarisma===secilenLig))
@@ -138,6 +163,7 @@ function dun(){
     const a=el("article");
     a.append(kutu("saat",el("span",m.yarisma),el("span",m.sonradan?"Sonradan":"Maç öncesi tahmin")),el("h3",m.ev+" "+m.skor.join("-")+" "+m.dep));
     m.secimler.forEach(x=>a.append(el("div",(x.tuttu==null?"? ":x.tuttu?"✓ ":"✗ ")+x.ad+" ("+yuzde(x.p)+")",x.tuttu==null?"soluk":x.tuttu?"evet":"hayir")));
+    a.append(istatistik(m));
     return a})));
 }
 function ciz(){
@@ -168,7 +194,7 @@ fetch("veri.json",{cache:"no-store"}).then(r=>r.json()).then(v=>{
   veri=v;
   $("bilgi").textContent=v.maclar.length+" maç · Son güncelleme "+new Date(v.guncelleme).toLocaleString("tr-TR",{timeZone:TZ,dateStyle:"medium",timeStyle:"short"});
   const s=$("lig");[["","Tüm yarışmalar"],...[...new Set(v.maclar.map(m=>m.yarisma))].sort().map(x=>[x,x])].forEach(([d,m])=>{const o=el("option",m);o.value=d;s.append(o)});
-  s.onchange=()=>{secilenLig=s.value;ciz()};ciz();dun();karne();
+  s.onchange=()=>{secilenLig=s.value;ciz()};sirada();ciz();dun();karne();
 }).catch(()=>{$("bilgi").textContent="Veriler yüklenemedi. Biraz sonra sayfayı yenileyin."});
 </script>
 </body>
