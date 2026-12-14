@@ -124,7 +124,7 @@ function kart(m){
 const IST={possessionPct:"Topla oynama %",totalShots:"Toplam şut",shotsOnTarget:"İsabetli şut",shotPct:"Şut isabet oranı",blockedShots:"Engellenen şut",wonCorners:"Korner",foulsCommitted:"Faul",offsides:"Ofsayt",yellowCards:"Sarı kart",redCards:"Kırmızı kart",saves:"Kurtarış",totalPasses:"Toplam pas",accuratePasses:"İsabetli pas",passPct:"Pas isabet oranı",totalCrosses:"Toplam orta",accurateCrosses:"İsabetli orta",crossPct:"Orta isabet oranı",totalLongBalls:"Uzun top",accurateLongBalls:"İsabetli uzun top",longballPct:"Uzun top isabet oranı",totalTackles:"Top kapma girişimi",effectiveTackles:"Başarılı top kapma",tacklePct:"Top kapma başarı oranı",interceptions:"Pas arası",totalClearance:"Uzaklaştırma",effectiveClearance:"Başarılı uzaklaştırma",penaltyKickGoals:"Penaltı golü",penaltyKickShots:"Penaltı atışı",throwIns:"Taç"};
 const ORAN=["shotPct","passPct","crossPct","longballPct","tacklePct"];
 function istatistik(m){
-  const satir=Object.entries(IST).filter(([k])=>m.ist&&m.ist[k]).map(([k,ad])=>[ad,...m.ist[k].map(v=>ORAN.includes(k)&&v<=1?Math.round(v*100)+"%":v)]);
+  const satir=Object.entries(IST).filter(([k])=>m.ist&&m.ist[k]&&!(["crossPct","longballPct"].includes(k)&&m.ist[k].every(v=>!Number(v)))).map(([k,ad])=>[ad,...m.ist[k].map(v=>ORAN.includes(k)&&v<=1?Math.round(v*100)+"%":v)]);
   if(!satir.length)return el("small","Bu maç için istatistik yok.");
   const d=el("details");d.append(el("summary","Tüm maç istatistikleri"),tablo(["",m.ev,m.dep],satir));return d;
 }
