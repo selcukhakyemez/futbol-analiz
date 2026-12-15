@@ -28,8 +28,6 @@ jobs:
         with:
           ref: main
       - run: pip install --quiet numpy scipy
-      - if: github.event.inputs.kapi_test == 'teshis'
-        run: cd scripts && python3 teshis.py
       - id: kapi
         env:
           EVENT_SCHEDULE: ${{ github.event.schedule }}
