@@ -27,6 +27,7 @@ h2{font:700 17px "Barlow Condensed",sans-serif;letter-spacing:.06em;text-transfo
 .izgara{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,440px),1fr));gap:10px;align-items:start}
 article{background:var(--kart);border:1px solid var(--cizgi);border-radius:14px;padding:14px;min-width:0}
 .saat{display:flex;justify-content:space-between;color:var(--soluk);font-size:12px}
+.canli{color:#fff;background:#c4453c;border-radius:999px;padding:1px 10px;font-weight:600}
 .uyari{color:var(--sari);font-weight:600}
 h3{font:700 21px/1.15 "Barlow Condensed",sans-serif;margin:6px 0 10px}
 .uc{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px}
@@ -93,7 +94,9 @@ function tablo(basliklar,satirlar){
 }
 function kart(m){
   const a=el("article");
+  const basladi=m.durum||(new Date(m.zaman)<new Date()?"basladi":"");
   const saat=kutu("saat",el("span",new Date(m.zaman).toLocaleTimeString("tr-TR",{timeZone:TZ,hour:"2-digit",minute:"2-digit"})));
+  if(basladi)saat.append(el("span",basladi==="bitti"?"Maç bitti"+(m.skor?" · "+m.skor.join("-"):""):"Maç başladı"+(m.skor?" · "+m.skor.join("-"):""),"canli"));
   if(m.az_veri.length)saat.append(el("span","Az veri, dikkat","uyari"));
   a.append(saat,el("h3",m.ev+" – "+m.dep));
   const p=m.piyasa||m.model,en=p.indexOf(Math.max(...p)),uc=kutu("uc"),cubuk=kutu("cubuk");
@@ -133,6 +136,8 @@ function tarz(m){
   const d=el("div"),t=m.tarz;if(!t)return d;
   const [e,k]=t.takimlar;
   d.append(el("div","Takım tarzı karşılaştırması","baslik"),el("p",e.metin,"yorum"),el("p",k.metin,"yorum"));
+  (t.karsilastirma||[]).forEach(c=>d.append(el("p","• "+c,"yorum")));
+  d.append(el("small","Takım tarifleri, takımın kendi liginin takımlarıyla kıyaslanarak yazılır."));
   if(!e.mac&&!k.mac)return d;
   const v=x=>x==null?"–":x.toLocaleString("tr-TR");
   const huc=(a,b)=>{const s=el("span",v(a),a!=null&&b!=null&&a>b?"evet":"");return s};
