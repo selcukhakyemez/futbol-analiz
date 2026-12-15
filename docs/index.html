@@ -199,7 +199,7 @@ function ciz(){
 }
 function kupon(){
   const s=$("kupon"),K=veri.kuponlar||[];
-  s.append(el("h2","Örnek kuponlar (bugün ve sonraki 3 gün)"),
+  s.append(el("h2","Örnek kuponlar ("+(veri.kupon_tarihi?gunAdi(veri.kupon_tarihi)+" sabahı oluşturuldu":"bugün ve sonraki 3 gün")+")"),
     el("p",(K[0]?K[0].havuz:0)+" maç kupona girmeye uygun: yeterli geçmiş verisi olan takımların maçları. Az verili maçlar kupona alınmaz. Üç kupon aynı maçlardan farklı seçimler içerebilir.","soluk"),
     el("p","Sistemin kendi verilerinden çıkardığı örnek analizlerdir, bahis önerisi değildir. Her maçtan tek seçim alınır, seçimler birbirinden bağımsız sayılır. Kupon ihtimali, seçimlerin olasılıklarının çarpımıdır; maç sayısı arttıkça hızla düşer.","soluk"));
   K.forEach(k=>{
@@ -209,13 +209,28 @@ function kupon(){
       kutu("",el("span",k.gercek_oran?"Toplam oran":"Toplam adil oran","soluk"),el("b",k.oran.toLocaleString("tr-TR"))),
       kutu("",el("span","Maç sayısı","soluk"),el("b",k.secimler.length))));
     k.secimler.forEach((x,i)=>{
+      const isaret=x.tuttu==null?"":x.tuttu?"✓ ":"✗ ";
       const g=new Date(x.zaman).toLocaleString("tr-TR",{timeZone:TZ,day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"});
-      a.append(kutu("secim",el("span",i+1,"sira"),kutu("",el("div",x.ad),el("small",x.ev+" – "+x.dep+" · "+g)),el("span",yuzde(x.p),"yuzde"),
+      a.append(kutu("secim",el("span",i+1,"sira"),kutu("",el("div",isaret+x.ad,x.tuttu==null?"":x.tuttu?"evet":"hayir"),el("small",x.ev+" – "+x.dep+" · "+g+(x.skor?" · skor "+x.skor.join("-"):""))),el("span",yuzde(x.p),"yuzde"),
         kutu("oran",el("span",x.oran.toFixed(2)),el("small",x.gercek_oran?"oran":"adil oran"))));
       a.append(el("p",x.neden,"yorum"));
     });
     s.append(a);
   });
+  const kk=veri.kupon_karne;
+  if(kk){
+    const ad=Object.keys(kk.ozet);
+    s.append(el("h2","Kupon başarı karnesi"));
+    const a=el("article");
+    if(!ad.length)a.append(el("p","Kuponlar her sabah kaydedilir; maçlar bitince sonuçlar burada birikir.","soluk"));
+    else{
+      a.append(tablo(["Kupon","Biten","Kazanan","Seçim isabeti","Sistemin dediği"],ad.map(n=>{const o=kk.ozet[n];
+        return[n,o.kupon,o.kupon?o.kazanan+" ("+yuzde(o.kazanan/o.kupon)+")":"–",o.secim?o.tutan+"/"+o.secim+" ("+yuzde(o.tutan/o.secim)+")":"–",o.p==null?"–":yuzde(o.p)]})));
+      a.append(el("div","Son kuponlar","baslik"));
+      a.append(tablo(["Gün","Kupon","Tutan","Durum"],kk.gecmis.map(g=>[gunAdi(g.tarih),g.ad,g.tutan+"/"+g.toplam,g.durum==="kazandi"?el("span","Kazandı","evet"):g.durum==="kaybetti"?el("span","Kaybetti","hayir"):"Bekliyor"])));
+    }
+    s.append(a);
+  }
   s.append(el("p","Geçmiş sınamada modelin maç sonucu ve alt/üst seçimleri bahis oranlarını geçemedi. Kuponda seçim sayısı arttıkça tutma ihtimali düşer. \"Adil oran\" bir bahis sitesinin oranı değildir; gerçek oranlar daha düşük olur. Yalnızca kaybetmeyi göze alabileceğiniz tutarla ve yasal platformlarda oynayın.","soluk"));
 }
 function karne(){

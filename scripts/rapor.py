@@ -529,8 +529,81 @@ def kuponlari_yap(liste):
                          "gercek_oran": all(a[5] for _, a in secilen),
                          "secimler": [{"zaman": m["zaman"], "yarisma": m["yarisma"], "ev": m["ev"], "dep": m["dep"],
                                        "ad": a[2], "p": round(a[3], 3), "oran": round(float(a[4]), 2), "gercek_oran": a[5],
+                                       "id": m["id"], "espn": m.get("espn"), "pazar": a[0], "taraf": a[1],
                                        "neden": neden(m, a[0], a[1])} for m, a in secilen]})
     return kuponlar
+
+
+def mac_sonucu_al(espn, kimlik):
+    """Biten (90 dakikada biten) macin skoru ve istatistikleri; bitmediyse None."""
+    try:
+        ozet = json.loads(indir(f"{ESPN}/{espn}/summary?event={kimlik}"))
+        yarisma = ozet["header"]["competitions"][0]
+        if yarisma["status"]["type"].get("name") != "STATUS_FULL_TIME":
+            return None
+        t = {c["homeAway"]: c for c in yarisma["competitors"]}
+        return {"gol": [int(t["home"]["score"]), int(t["away"]["score"])], **mac_istatistigi(espn, kimlik)}
+    except Exception as hata:
+        print(f"kupon sonucu alinamadi {kimlik}: {hata}")
+        return None
+
+
+def kupon_durumu(kupon):
+    sonuclar = [x.get("tuttu") for x in kupon["secimler"]]
+    if any(t is False for t in sonuclar):
+        return "kaybetti"
+    return "kazandi" if sonuclar and all(t is True for t in sonuclar) else "bekliyor"
+
+
+def kuponlari_kaydet(liste):
+    """Gunun kuponlarini sabah ilk calismada dondurur (data/kuponlar.json) ve biten maclari degerlendirir."""
+    yol = KOK / "data" / "kuponlar.json"
+    kayit = json.loads(yol.read_text(encoding="utf-8")) if yol.exists() else {}
+    gun = BUGUN_TR.isoformat()
+    if gun not in kayit:
+        yeni = kuponlari_yap(liste)
+        if any(k["secimler"] for k in yeni):  # hic mac yokken bos kayit dondurulmaz
+            kayit[gun] = yeni
+    onbellek = {}
+    for tarih, kuponlar in kayit.items():
+        for k in kuponlar:
+            for x in k["secimler"]:
+                if x.get("tuttu") is not None or not x.get("espn"):
+                    continue
+                baslama = dt.datetime.fromisoformat(x["zaman"].replace("Z", "+00:00"))
+                if not dt.timedelta(hours=2, minutes=30) < SIMDI - baslama < dt.timedelta(days=6):
+                    continue
+                if x["id"] not in onbellek:
+                    onbellek[x["id"]] = mac_sonucu_al(x["espn"], x["id"])
+                deger = onbellek[x["id"]]
+                if deger:
+                    x["skor"] = deger["gol"]
+                    t = tuttu(x["pazar"], x["taraf"], deger)
+                    if t is not None:
+                        x["tuttu"] = bool(t)
+    yol.write_text(json.dumps(kayit, ensure_ascii=False), encoding="utf-8")
+    ozet, gecmis_liste = {}, []
+    for tarih in sorted(kayit, reverse=True):
+        for k in kayit[tarih]:
+            if not k["secimler"]:
+                continue
+            durum = kupon_durumu(k)
+            o = ozet.setdefault(k["ad"], {"kupon": 0, "kazanan": 0, "secim": 0, "tutan": 0, "p": 0.0})
+            if durum != "bekliyor":
+                o["kupon"] += 1
+                o["kazanan"] += durum == "kazandi"
+            for x in k["secimler"]:
+                if x.get("tuttu") is not None:
+                    o["secim"] += 1
+                    o["tutan"] += x["tuttu"]
+                    o["p"] += x["p"]
+            gecmis_liste.append({"tarih": tarih, "ad": k["ad"], "durum": durum, "olasilik": k["olasilik"], "oran": k["oran"],
+                                 "tutan": sum(x.get("tuttu") is True for x in k["secimler"]), "toplam": len(k["secimler"]),
+                                 "gercek_oran": k["gercek_oran"]})
+    for o in ozet.values():
+        o["p"] = round(o["p"] / o["secim"], 3) if o["secim"] else None
+    return {"tarih": gun if gun in kayit else None, "bugun": kayit.get(gun, kuponlari_yap(liste)),
+            "karne": {"ozet": ozet, "gecmis": gecmis_liste[:30]}}
 
 
 def main():
@@ -586,6 +659,7 @@ def main():
                 adi = [adlar.get(t["team"]["displayName"], t["team"]["displayName"]) for t in (ev_t, dep_t)]
                 mac["eksikler"] = [sakatlar.get(a, []) for a in adi]
             mac["tarz"] = tarz_karsilastir(mac, ev_t["team"]["displayName"], dep_t["team"]["displayName"], tarzlar)
+            mac["espn"] = espn
             liste.append(mac)
             kilitli[kimlik] = mac
             gecmis[kimlik] = {"zaman": o["date"], "ev": mac["ev"], "dep": mac["dep"], "secimler": mac["secimler"], "yarisma": YARISMA_ADI[yarisma],
@@ -598,11 +672,13 @@ def main():
                  for g in biten)
     degerli = [x for g in biten for x in g.get("secimler", []) if x.get("tuttu") is not None]
     liste.sort(key=lambda m: (m["zaman"], m["yarisma"]))
+    kupon_kaydi = kuponlari_kaydet(liste)
     (KOK / "docs").mkdir(exist_ok=True)
     (KOK / "docs" / "veri.json").write_text(json.dumps(
         {"guncelleme": SIMDI.isoformat(timespec="minutes"), "maclar": liste,
          "dun": dunun_kontrolu(maclar, adlar, oranlar, gecmis, arsiv),
-         "sirada": siradaki_maclar(liste), "kuponlar": kuponlari_yap(liste),
+         "sirada": siradaki_maclar(liste), "kuponlar": kupon_kaydi["bugun"], "kupon_tarihi": kupon_kaydi["tarih"],
+         "kupon_karne": kupon_kaydi["karne"],
          "karne": {"toplam": len(biten), "isabet": isabet, "son": biten[:30],
                    "secim_toplam": len(degerli), "secim_isabet": sum(x["tuttu"] for x in degerli)}},
         ensure_ascii=False, allow_nan=False), encoding="utf-8")
