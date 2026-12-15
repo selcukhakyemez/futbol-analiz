@@ -211,7 +211,7 @@ def istatistik_arsivi():
     arsiv = json.loads(yol.read_text(encoding="utf-8")) if yol.exists() else {}
     ilk = dt.date(BUGUN.year if BUGUN.month >= 7 else BUGUN.year - 1, 7, 1)
     yeni = []
-    for lig, espn in [*LIG_ESPN.items(), *[(k, k) for k in KUPALAR]]:
+    for lig, espn in [*LIG_ESPN.items(), *EK_ESPN.items(), *[(k, k) for k in KUPALAR]]:
         ay = ilk
         while ay <= BUGUN:
             try:
@@ -225,6 +225,8 @@ def istatistik_arsivi():
         for (lig, espn, o), ist in zip(yeni, havuz.map(lambda x: tam_istatistik(x[1], x[2]["id"]), yeni)):
             if ist:
                 ev, dep = takimlar(o)
+                if lig in EK_ESPN:  # ek liglerden yalnizca takim tarzinda kullanilan olculer saklanir
+                    ist = {k: v for k, v in ist.items() if k in TARZ_ALANLARI}
                 arsiv[o["id"]] = {"zaman": o["date"], "lig": lig, "ev": ev["team"]["displayName"],
                                   "dep": dep["team"]["displayName"],
                                   "skor": [int(ev["score"]), int(dep["score"])], "ist": ist}
@@ -233,6 +235,8 @@ def istatistik_arsivi():
     return arsiv
 
 
+TARZ_ALANLARI = {"possessionPct", "totalPasses", "accuratePasses", "totalShots", "shotsOnTarget", "wonCorners",
+                 "foulsCommitted", "yellowCards", "totalTackles"}
 TARZ = [("top", "Topla oynama %"), ("pas", "Pas sayısı"), ("pasisabet", "Pas isabeti %"), ("sut", "Şut"),
         ("isabet", "İsabetli şut"), ("korner", "Korner"), ("rsut", "Rakibe verdiği şut"),
         ("risabet", "Rakibe verdiği isabetli şut"), ("faul", "Faul"), ("sari", "Sarı kart"), ("kapma", "Top kapma girişimi")]
