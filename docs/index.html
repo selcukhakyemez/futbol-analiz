@@ -61,6 +61,7 @@ footer{color:var(--soluk);font-size:12px;margin-top:24px}
   <div id="bilgi">Yükleniyor…</div>
   <div class="sekme" role="tablist">
     <button role="tab" data-s="maclar" aria-selected="true">Maçlar</button>
+    <button role="tab" data-s="kupon" aria-selected="false">Kuponlar</button>
     <button role="tab" data-s="dun" aria-selected="false">Dün</button>
     <button role="tab" data-s="karne" aria-selected="false">Tahmin karnesi</button>
   </div>
@@ -74,6 +75,7 @@ footer{color:var(--soluk);font-size:12px;margin-top:24px}
     <div id="liste"></div>
   </section>
   <section id="dun" hidden></section>
+  <section id="kupon" hidden></section>
   <section id="karne" hidden></section>
   <footer>Tahminler olasılıktır, kazanç garantisi vermez. Geçmiş sınamada (Temmuz 2024'ten bu yana) en iyi üç seçim ortalama %62 tuttu; ilk sıradaki %66. Sayfa sistemin söylediği yüzdenin yaklaşık 3 puan altında gerçekleşti. Oranlar yabancı bahis sitelerinin ortalamasıdır, İddaa oranı değildir. "Adil oran" bir bahis sitesi oranı değil, olasılığın karşılığıdır.</footer>
 </main>
@@ -195,6 +197,27 @@ function ciz(){
   guclu();
   $("liste").replaceChildren(...(parcalar.length?parcalar:[el("p","Bu seçimde maç yok.","soluk")]));
 }
+function kupon(){
+  const s=$("kupon"),K=veri.kuponlar||[];
+  s.append(el("h2","Örnek kuponlar (bugün ve sonraki 3 gün)"),
+    el("p",(K[0]?K[0].havuz:0)+" maç kupona girmeye uygun: yeterli geçmiş verisi olan takımların maçları. Az verili maçlar kupona alınmaz. Üç kupon aynı maçlardan farklı seçimler içerebilir.","soluk"),
+    el("p","Sistemin kendi verilerinden çıkardığı örnek analizlerdir, bahis önerisi değildir. Her maçtan tek seçim alınır, seçimler birbirinden bağımsız sayılır. Kupon ihtimali, seçimlerin olasılıklarının çarpımıdır; maç sayısı arttıkça hızla düşer.","soluk"));
+  K.forEach(k=>{
+    const a=el("article");a.append(el("h3",k.ad),el("p",k.aciklama,"soluk"));
+    if(!k.secimler.length){a.append(el("p","Bu risk düzeyine uyan seçim bulunamadı.","soluk"));s.append(a);return}
+    a.append(kutu("uc",kutu("fav",el("span","Kupon ihtimali","soluk"),el("b",(k.olasilik*100).toFixed(1).replace(".",",")+"%")),
+      kutu("",el("span",k.gercek_oran?"Toplam oran":"Toplam adil oran","soluk"),el("b",k.oran.toLocaleString("tr-TR"))),
+      kutu("",el("span","Maç sayısı","soluk"),el("b",k.secimler.length))));
+    k.secimler.forEach((x,i)=>{
+      const g=new Date(x.zaman).toLocaleString("tr-TR",{timeZone:TZ,day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"});
+      a.append(kutu("secim",el("span",i+1,"sira"),kutu("",el("div",x.ad),el("small",x.ev+" – "+x.dep+" · "+g)),el("span",yuzde(x.p),"yuzde"),
+        kutu("oran",el("span",x.oran.toFixed(2)),el("small",x.gercek_oran?"oran":"adil oran"))));
+      a.append(el("p",x.neden,"yorum"));
+    });
+    s.append(a);
+  });
+  s.append(el("p","Geçmiş sınamada modelin maç sonucu ve alt/üst seçimleri bahis oranlarını geçemedi. Kuponda seçim sayısı arttıkça tutma ihtimali düşer. \"Adil oran\" bir bahis sitesinin oranı değildir; gerçek oranlar daha düşük olur. Yalnızca kaybetmeyi göze alabileceğiniz tutarla ve yasal platformlarda oynayın.","soluk"));
+}
 function karne(){
   const k=veri.karne,s=$("karne");
   const sayi=(ad,d,n)=>{const a=el("article");a.append(el("span",ad,"soluk"),el("b",n?yuzde(d/n):"–"),el("span",n?n+" tahminden "+d+" tanesi tuttu":"Henüz sonuç yok","soluk"));return a};
@@ -213,7 +236,7 @@ fetch("veri.json",{cache:"no-store"}).then(r=>r.json()).then(v=>{
   veri=v;
   $("bilgi").textContent=v.maclar.length+" maç · Son güncelleme "+new Date(v.guncelleme).toLocaleString("tr-TR",{timeZone:TZ,dateStyle:"medium",timeStyle:"short"});
   const s=$("lig");[["","Tüm yarışmalar"],...[...new Set(v.maclar.map(m=>m.yarisma))].sort().map(x=>[x,x])].forEach(([d,m])=>{const o=el("option",m);o.value=d;s.append(o)});
-  s.onchange=()=>{secilenLig=s.value;ciz()};sirada();ciz();dun();karne();
+  s.onchange=()=>{secilenLig=s.value;ciz()};sirada();ciz();kupon();dun();karne();
 }).catch(()=>{$("bilgi").textContent="Veriler yüklenemedi. Biraz sonra sayfayı yenileyin."});
 </script>
 </body>

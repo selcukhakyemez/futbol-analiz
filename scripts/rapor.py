@@ -408,6 +408,7 @@ def tahmin(o, yarisma, espn, modeller, maclar, adlar, sayac, oranlar):
            "ev": TURKCE.get(ev_adi, ev_adi), "dep": TURKCE.get(dep_adi, dep_adi),
            "model": yuvarla(sonuclar[:3]), "piyasa": yuvarla(q) if q is not None else None,
            "oran": [round(float(v), 2) for v in oran] if q is not None else None,
+           "oran25": [round(float(v), 2) for v in oran25] if q25 is not None else None,
            "ust25": round(sonuclar[3], 3), "ust25_piyasa": round(float(q25[0]), 3) if q25 is not None else None,
            "kg": round(sonuclar[4], 3), "skorlar": [[s, round(p, 3)] for p, s in skorlar],
            "beklenen": {k: [round(v, 1) for v in b] for k, b in beklenen.items()},
@@ -460,6 +461,76 @@ def dunun_kontrolu(maclar, adlar, oranlar, gecmis, arsiv):
     degerli = [x for g in liste for x in g["secimler"] if x["tuttu"] is not None]
     return {"tarih": dun.isoformat(), "maclar": liste, "favori": [sum(g["favori_tuttu"] for g in liste), len(liste)],
             "secim": [sum(x["tuttu"] for x in degerli), len(degerli)]}
+
+
+def adaylar(mac):
+    """Bir macin kupona girebilecek butun secenekleri: maç sonucu, 2,5 gol, karsilikli gol, sut, isabetli sut, sari kart."""
+    p = mac["piyasa"] or mac["model"]
+    liste = []
+    for i, ad in enumerate([f"{mac['ev']} kazanır", "Beraberlik", f"{mac['dep']} kazanır"]):
+        gercek = mac["oran"] is not None
+        liste.append(("ms", i, ad, float(p[i]), mac["oran"][i] if gercek else 1 / p[i], gercek))
+    p25 = mac["ust25_piyasa"] if mac["ust25_piyasa"] is not None else mac["ust25"]
+    for pazar, ust in [("gol25", p25), ("kg", mac["kg"]), *[(k, mac["ust"][k][1]) for k in CIZGILER if k in mac["ust"]]]:
+        for taraf, olasilik in ((0, ust), (1, 1 - ust)):
+            gercek = pazar == "gol25" and mac.get("oran25") is not None and mac["ust25_piyasa"] is not None
+            oran = mac["oran25"][taraf] if gercek else 1 / olasilik
+            liste.append((pazar, taraf, SECIM_ADI[pazar][taraf], float(olasilik), oran, gercek))
+    return liste
+
+
+def neden(mac, pazar, taraf):
+    """Secimin gerekcesini maçin kendi verilerinden yazar."""
+    b, ev, dep = mac["beklenen"], mac["ev"], mac["dep"]
+    form = f"Son 5 maç: {ev} {mac['ev_ozet']['form'] or '–'}, {dep} {mac['dep_ozet']['form'] or '–'}."
+    if pazar == "ms":
+        kaynak = "oranlar" if mac["piyasa"] else "model"
+        return f"Olasılık {kaynak}tan, modelin hesabı %{round(100 * mac['model'][taraf])}. {form}"
+    ad = {"gol25": "gol", "kg": "gol", "sut": "şut", "isabet": "isabetli şut", "sari": "sarı kart"}[pazar]
+    toplam = sum(b[{"kg": "gol"}.get(pazar, pazar if pazar != "gol25" else "gol")])
+    cizgi = {"gol25": "2,5", "sut": "24,5", "isabet": "8,5", "sari": "3,5"}.get(pazar)
+    if pazar == "kg":
+        return (f"Beklenen goller {ev} {b['gol'][0]:.1f}, {dep} {b['gol'][1]:.1f}. " + form)
+    return f"Maç için beklenen toplam {ad} {toplam:.1f} (çizgi {cizgi}). " + form
+
+
+def kupon_sec(adaylar_listesi, kullanilan, sirala, kosul, en_cok=5):
+    """Kosula uyan secenekleri sirala'ya gore dizer, her maçtan en fazla birini alir."""
+    secilen, maclar, pazarlar = [], set(), collections.Counter()
+    for mac, a in sorted(((m, a) for m, aa in adaylar_listesi for a in aa if kosul(a)), key=lambda x: sirala(x[1])):
+        if mac["id"] in maclar or mac["id"] in kullanilan or pazarlar[a[0]] >= 2:  # ayni pazardan en fazla 2 secim
+            continue
+        maclar.add(mac["id"])
+        pazarlar[a[0]] += 1
+        secilen.append((mac, a))
+        if len(secilen) == en_cok:
+            break
+    return secilen
+
+
+def kuponlari_yap(liste):
+    """Bugun ve sonraki 3 gunun baslamamis maçlarindan uc ornek kupon."""
+    son_gun = BUGUN_TR + dt.timedelta(3)
+    uygun = [m for m in liste if not m.get("durum") and dt.datetime.fromisoformat(m["zaman"].replace("Z", "+00:00")) > SIMDI
+             and dt.datetime.fromisoformat(m["zaman"].replace("Z", "+00:00")).astimezone(TR).date() <= son_gun and not m["az_veri"]]
+    tum = [(m, adaylar(m)) for m in uygun]
+    planlar = [("Az riskli", "Her maçtan olasılığı en yüksek seçim.", lambda a: -a[3], lambda a: a[3] >= 0.62),
+               ("Orta riskli", "Olasılığı makul, oranı biraz daha yüksek seçimler.", lambda a: -a[3], lambda a: 0.52 <= a[3] < 0.66 and a[4] >= 1.45),
+               ("Riskli", "Olasılığı düşük ama oranı yüksek seçimler.", lambda a: -a[3], lambda a: a[0] in ("ms", "gol25", "kg") and 0.28 <= a[3] < 0.50 and a[4] >= 2.0)]
+    kullanilan, kuponlar = set(), []
+    for ad, aciklama, sirala, kosul in planlar:
+        secilen = kupon_sec(tum, kullanilan, sirala, kosul)
+        if not secilen:
+            kuponlar.append({"ad": ad, "aciklama": aciklama, "havuz": len(uygun), "secimler": []})
+            continue
+        kuponlar.append({"ad": ad, "aciklama": aciklama, "havuz": len(uygun),
+                         "olasilik": round(float(np.prod([a[3] for _, a in secilen])), 4),
+                         "oran": round(float(np.prod([a[4] for _, a in secilen])), 2),
+                         "gercek_oran": all(a[5] for _, a in secilen),
+                         "secimler": [{"zaman": m["zaman"], "yarisma": m["yarisma"], "ev": m["ev"], "dep": m["dep"],
+                                       "ad": a[2], "p": round(a[3], 3), "oran": round(float(a[4]), 2), "gercek_oran": a[5],
+                                       "neden": neden(m, a[0], a[1])} for m, a in secilen]})
+    return kuponlar
 
 
 def main():
@@ -531,7 +602,7 @@ def main():
     (KOK / "docs" / "veri.json").write_text(json.dumps(
         {"guncelleme": SIMDI.isoformat(timespec="minutes"), "maclar": liste,
          "dun": dunun_kontrolu(maclar, adlar, oranlar, gecmis, arsiv),
-         "sirada": siradaki_maclar(liste),
+         "sirada": siradaki_maclar(liste), "kuponlar": kuponlari_yap(liste),
          "karne": {"toplam": len(biten), "isabet": isabet, "son": biten[:30],
                    "secim_toplam": len(degerli), "secim_isabet": sum(x["tuttu"] for x in degerli)}},
         ensure_ascii=False, allow_nan=False), encoding="utf-8")
