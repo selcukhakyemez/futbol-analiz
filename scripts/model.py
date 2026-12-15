@@ -28,7 +28,8 @@ ADLAR = {"AC Milan": "Milan", "AFC Bournemouth": "Bournemouth", "AS Monaco": "Mo
          "Real Sociedad": "Sociedad", "SC Freiburg": "Freiburg", "Stade Rennais": "Rennes",
          "TSG Hoffenheim": "Hoffenheim", "Tottenham Hotspur": "Tottenham", "VfB Stuttgart": "Stuttgart",
          "VfL Wolfsburg": "Wolfsburg", "West Ham United": "West Ham", "1. FC Heidenheim 1846": "Heidenheim",
-         "1. FC Union Berlin": "Union Berlin"}
+         "1. FC Union Berlin": "Union Berlin", "FC Lugano": "Lugano", "FC Thun": "Thun",
+         "KuPS Kuopio": "KuPS", "Universitatea Craiova": "U Craiova"}
 
 
 def sayi(x):
@@ -67,7 +68,7 @@ def yeni_lig_oku(lig):
             m["hakem"] = ""
             m["oran"] = tuple(sayi(s.get(k)) for k in ("AvgH", "AvgD", "AvgA"))
             if np.isnan(m["oran"]).any():
-                m["oran"] = tuple(sayi(s.get(k)) for k in ("PH", "PD", "PA"))
+                m["oran"] = tuple(sayi(s.get(k)) for k in ("AvgCH", "AvgCD", "AvgCA"))
             m["kapanis"] = tuple(sayi(s.get(k)) for k in ("AvgCH", "AvgCD", "AvgCA"))
             m["oran25"] = (np.nan, np.nan)
             cikti.append(m)
