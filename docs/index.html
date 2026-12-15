@@ -108,7 +108,8 @@ function kart(m){
   });
   a.append(el("p",m.yorum,"yorum"));
   if(m.eksikler)a.append(el("div","Eksik/şüpheli oyuncu: "+m.ev+" "+m.eksikler[0].length+", "+m.dep+" "+m.eksikler[1].length,"uyari"));
-  const d=el("details");d.append(el("summary","Ayrıntılı analiz"));
+  const d=el("details");d.append(el("summary","Ayrıntılı analiz ve takım tarzı"));
+  d.append(tarz(m));
   d.append(el("div","Maç sonucu","baslik"),tablo(["Kaynak","1","X","2"],[["Model",...m.model.map(yuzde)],["Piyasa",...(m.piyasa?m.piyasa.map(yuzde):["–","–","–"])]]));
   d.append(el("div","Gol","baslik"),tablo(["Pazar","Olasılık"],[["2,5 üst (model)",yuzde(m.ust25)],["2,5 üst (piyasa)",m.ust25_piyasa==null?"–":yuzde(m.ust25_piyasa)],["Karşılıklı gol",yuzde(m.kg)],["Olası skorlar",m.skorlar.map(s=>s[0]+" ("+yuzde(s[1])+")").join(", ")]]));
   const adlar={gol:"Gol",korner:"Korner",sut:"Şut",isabet:"İsabetli şut",sari:"Sarı kart"};
@@ -127,6 +128,19 @@ function istatistik(m){
   const satir=Object.entries(IST).filter(([k])=>m.ist&&m.ist[k]&&!(["crossPct","longballPct"].includes(k)&&m.ist[k].every(v=>!Number(v)))).map(([k,ad])=>[ad,...m.ist[k].map(v=>ORAN.includes(k)&&v<=1?Math.round(v*100)+"%":v)]);
   if(!satir.length)return el("small","Bu maç için istatistik yok.");
   const d=el("details");d.append(el("summary","Tüm maç istatistikleri"),tablo(["",m.ev,m.dep],satir));return d;
+}
+function tarz(m){
+  const d=el("div"),t=m.tarz;if(!t)return d;
+  const [e,k]=t.takimlar;
+  d.append(el("div","Takım tarzı karşılaştırması","baslik"),el("p",e.metin,"yorum"),el("p",k.metin,"yorum"));
+  if(!e.mac&&!k.mac)return d;
+  const v=x=>x==null?"–":x.toLocaleString("tr-TR");
+  const huc=(a,b)=>{const s=el("span",v(a),a!=null&&b!=null&&a>b?"evet":"");return s};
+  d.append(el("small","Son "+e.mac+" ve "+k.mac+" maçın ortalaması (bu sezon). Yeşil: iki takımdan yüksek olan."),
+    tablo(["",m.ev,m.dep],t.olculer.map(([a,ad])=>[ad,huc(e.son[a],k.son[a]),huc(k.son[a],e.son[a])])));
+  d.append(el("small",m.ev+" iç sahada ("+e.yer_mac+" maç), "+m.dep+" deplasmanda ("+k.yer_mac+" maç)"),
+    tablo(["",m.ev+" evinde",m.dep+" dışarıda"],t.olculer.map(([a,ad])=>[ad,v(e.yer[a]),v(k.yer[a])])));
+  return d;
 }
 function eksikler(m){
   const d=el("div");if(!m.eksikler)return d;

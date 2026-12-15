@@ -1,8 +1,9 @@
 """Onumuzdeki maclari bulur, tahminleri hesaplar ve docs/veri.json dosyasini yazar."""
 import collections, csv, datetime as dt, json
+from concurrent.futures import ThreadPoolExecutor
 import numpy as np
 from model import *
-from veri_indir import ESPN, indir, ondalik
+from veri_indir import ESPN, ay_maclari, indir, ondalik
 
 LIG_ESPN = {"E0": "eng.1", "I1": "ita.1", "D1": "ger.1", "F1": "fra.1", "SP1": "esp.1", "T1": "tur.1"}
 # Yalnizca takim adlarini eslestirmek icin
@@ -205,23 +206,100 @@ def tam_istatistik(espn, kimlik):
 
 
 def istatistik_arsivi():
-    """Son 7 gunde biten maclarin butun istatistiklerini data/istatistik.json dosyasinda biriktirir."""
+    """Bu sezon biten maclarin butun istatistiklerini data/istatistik.json dosyasinda biriktirir."""
     yol = KOK / "data" / "istatistik.json"
     arsiv = json.loads(yol.read_text(encoding="utf-8")) if yol.exists() else {}
+    ilk = dt.date(BUGUN.year if BUGUN.month >= 7 else BUGUN.year - 1, 7, 1)
+    yeni = []
     for lig, espn in [*LIG_ESPN.items(), *[(k, k) for k in KUPALAR]]:
-        for fark in range(-7, 1):
-            for o in olaylar(espn, f"{BUGUN + dt.timedelta(fark):%Y%m%d}"):
-                if o["id"] in arsiv or not o["status"]["type"].get("completed"):
-                    continue
-                ist = tam_istatistik(espn, o["id"])
-                if ist:
-                    ev, dep = takimlar(o)
-                    arsiv[o["id"]] = {"zaman": o["date"], "lig": lig, "ev": ev["team"]["displayName"],
-                                      "dep": dep["team"]["displayName"],
-                                      "skor": [int(ev["score"]), int(dep["score"])], "ist": ist}
+        ay = ilk
+        while ay <= BUGUN:
+            try:
+                maclar = ay_maclari(espn, ay)
+            except Exception as hata:
+                print(f"ay alinamadi {espn} {ay:%Y%m}: {hata}")
+                maclar = []
+            yeni += [(lig, espn, o) for o in maclar if o["id"] not in arsiv and o["status"]["type"].get("completed")]
+            ay = (ay + dt.timedelta(days=32)).replace(day=1)
+    with ThreadPoolExecutor(4) as havuz:
+        for (lig, espn, o), ist in zip(yeni, havuz.map(lambda x: tam_istatistik(x[1], x[2]["id"]), yeni)):
+            if ist:
+                ev, dep = takimlar(o)
+                arsiv[o["id"]] = {"zaman": o["date"], "lig": lig, "ev": ev["team"]["displayName"],
+                                  "dep": dep["team"]["displayName"],
+                                  "skor": [int(ev["score"]), int(dep["score"])], "ist": ist}
     yol.write_text(json.dumps(arsiv, ensure_ascii=False), encoding="utf-8")
-    print("istatistik arsivi:", len(arsiv), "mac;", sorted({k for m in arsiv.values() for k in m["ist"]}))
+    print("istatistik arsivi:", len(arsiv), "mac,", len(yeni), "yeni istek")
     return arsiv
+
+
+TARZ = [("top", "Topla oynama %"), ("pas", "Pas sayısı"), ("pasisabet", "Pas isabeti %"), ("sut", "Şut"),
+        ("isabet", "İsabetli şut"), ("korner", "Korner"), ("rsut", "Rakibe verdiği şut"),
+        ("risabet", "Rakibe verdiği isabetli şut"), ("faul", "Faul"), ("sari", "Sarı kart"), ("kapma", "Top kapma girişimi")]
+
+
+def mac_degerleri(m, i):
+    """Arsivdeki bir macta i tarafinin (0 ev, 1 deplasman) tarz olculeri."""
+    def al(ad, taraf=i):
+        return sayi(m["ist"].get(ad, [None, None])[taraf])
+    pas = al("totalPasses")
+    return {"top": al("possessionPct"), "pas": pas, "pasisabet": 100 * al("accuratePasses") / pas if pas > 0 else np.nan,
+            "sut": al("totalShots"), "isabet": al("shotsOnTarget"), "korner": al("wonCorners"),
+            "rsut": al("totalShots", 1 - i), "risabet": al("shotsOnTarget", 1 - i), "faul": al("foulsCommitted"),
+            "sari": al("yellowCards"), "kapma": al("totalTackles")}
+
+
+def ortalama(satirlar):
+    sonuc = {}
+    for k, _ in TARZ:
+        v = [x[k] for x in satirlar if not np.isnan(x[k])]
+        sonuc[k] = round(float(np.mean(v)), 1) if v else None
+    return sonuc
+
+
+def takim_tarzlari(arsiv):
+    """Her takimin son 10 mac ortalamasi ile ic saha ve deplasman ortalamalari."""
+    maclar = collections.defaultdict(list)
+    for m in sorted(arsiv.values(), key=lambda m: m["zaman"]):
+        for i, taraf in enumerate(("ev", "dep")):
+            d = mac_degerleri(m, i)
+            if d["top"] > 0:  # istatistigi bos gelen maclar sayilmaz
+                maclar[m[taraf]].append((i, d))
+    return {t: {"mac": min(len(v), 10), "son": ortalama([d for _, d in v[-10:]]),
+                "yer": [ortalama([d for i, d in v if i == yer]) for yer in (0, 1)],
+                "yer_mac": [sum(i == yer for i, _ in v) for yer in (0, 1)]} for t, v in maclar.items()}
+
+
+def tarz_cumlesi(tarz, hepsi):
+    """Takimi diger takimlarla kiyaslayip (ust ve alt ucte bir) kisa tarif eder."""
+    def dilim(k):
+        x = tarz["son"][k]
+        digerleri = [t["son"][k] for t in hepsi.values() if t["mac"] >= 5 and t["son"][k] is not None]
+        if x is None or not digerleri:
+            return 0
+        oran = sum(d < x for d in digerleri) / len(digerleri)
+        return 1 if oran >= 0.67 else -1 if oran <= 0.33 else 0
+    c = [{1: "topa sahip olmayı seviyor", -1: "topu çoğunlukla rakibe bırakıyor", 0: "topla oynamada dengeli"}[dilim("top")]]
+    for k, yuksek, dusuk in (("sut", "çok şut üretiyor", "az şut üretiyor"),
+                             ("rsut", "rakibe çok şut veriyor", "rakibe az şut veriyor"),
+                             ("faul", "sık faul yapıyor", "az faul yapıyor")):
+        d = dilim(k)
+        if d:
+            c.append(yuksek if d > 0 else dusuk)
+    return ", ".join(c)
+
+
+def tarz_karsilastir(mac, ev_adi, dep_adi, tarzlar):
+    ikisi = []
+    for yer, (ad, gosterilen) in enumerate(((ev_adi, mac["ev"]), (dep_adi, mac["dep"]))):
+        t = tarzlar.get(ad)
+        if not t:
+            ikisi.append({"mac": 0, "yer_mac": 0, "son": {}, "yer": {}, "metin": f"{gosterilen}: bu sezon için veri yok."})
+            continue
+        metin = (f"{gosterilen}: {tarz_cumlesi(t, tarzlar)}." if t["mac"] >= 5
+                 else f"{gosterilen}: tarzını söylemek için maç sayısı az ({t['mac']}).")
+        ikisi.append({"mac": t["mac"], "yer_mac": t["yer_mac"][yer], "son": t["son"], "yer": t["yer"][yer], "metin": metin})
+    return {"olculer": TARZ, "takimlar": ikisi}
 
 
 FPL_ADLARI = {"Man Utd": "Man United", "Spurs": "Tottenham"}
@@ -358,6 +436,7 @@ def main():
 
     sakatlar = eksik_oyuncular()
     arsiv = istatistik_arsivi()
+    tarzlar = takim_tarzlari(arsiv)
     liste = []
     for yarisma, espn in [*LIG_ESPN.items(), *[(k, k) for k in KUPALAR]]:
         gorulen = {}
@@ -382,6 +461,7 @@ def main():
             if yarisma == "E0" and sakatlar:
                 adi = [adlar.get(t["team"]["displayName"], t["team"]["displayName"]) for t in (ev_t, dep_t)]
                 mac["eksikler"] = [sakatlar.get(a, []) for a in adi]
+            mac["tarz"] = tarz_karsilastir(mac, ev_t["team"]["displayName"], dep_t["team"]["displayName"], tarzlar)
             liste.append(mac)
             gecmis[kimlik] = {"zaman": o["date"], "ev": mac["ev"], "dep": mac["dep"], "secimler": mac["secimler"], "yarisma": YARISMA_ADI[yarisma],
                               "p": mac["piyasa"] or mac["model"], "ust25": mac["ust25"],
