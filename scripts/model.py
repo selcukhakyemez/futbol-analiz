@@ -49,6 +49,7 @@ def maclari_oku():
                          "ev": s["HomeTeam"].strip(), "dep": s["AwayTeam"].strip(), "tarafsiz": False}
                     for olcut, (a, b) in FD.items():
                         m[olcut] = (sayi(s.get(a)), sayi(s.get(b)))
+                    m["iy"] = (sayi(s.get("HTHG")), sayi(s.get("HTAG")))
                     m["oran"] = tuple(sayi(s.get(k)) for k in ("AvgH", "AvgD", "AvgA"))
                     m["kapanis"] = tuple(sayi(s.get(k)) for k in ("AvgCH", "AvgCD", "AvgCA"))
                     m["oran25"] = tuple(sayi(s.get(k)) for k in ("Avg>2.5", "Avg<2.5"))
@@ -66,6 +67,7 @@ def maclari_oku():
                 m["oran"] = tuple(sayi(s[k]) for k in ("oran1", "oranx", "oran2"))
                 m["kapanis"] = m["oran"]
                 m["oran25"] = (np.nan, np.nan)
+                m["iy"] = (np.nan, np.nan)
                 maclar.append(m)
     maclar.sort(key=lambda m: m["tarih"])
     return maclar
@@ -179,8 +181,32 @@ def en_iyi_uc(sonuc_p, ust25, kg, ust):
     return sorted(adaylar, key=lambda a: -a[2])[:3]
 
 
+def _parca(pazar, k, deger):
+    """Tek parcanin tuttugu (True/False) ya da bilinmedigi (None)."""
+    a, b = deger["gol"]
+    if pazar in ("ms", "cs"):
+        return MS_SECIMLERI[k][1](a, b)
+    if pazar == "gol":
+        return GOL_SECIMLERI[k][1](a, b)
+    if pazar == "ms_tam":
+        return {"1": a > b, "X": a == b, "2": a < b}[k]
+    if pazar == "iy":
+        iy = deger.get("iy")
+        if iy is None or np.isnan(iy).any():
+            return None
+        h, g = iy
+        return {"1": h > g, "X": h == g, "2": h < g, "05u": h + g > 0, "05a": h + g == 0}[k]
+    return None
+
+
 def tuttu(pazar, taraf, deger):
-    """deger: {"gol": (ev, dep), "sut": (...), ...}. Veri yoksa None."""
+    """deger: {"gol": (ev, dep), "sut": (...), "iy": (ev, dep), ...}. Veri yoksa None.
+    pazar == "kombine": taraf = [(parca_pazari, parca_secimi), ...]; hepsi tutmali."""
+    if pazar == "kombine":
+        sonuc = [_parca(p, k, deger) for p, k in taraf]
+        if any(x is False for x in sonuc):
+            return False
+        return True if all(x is True for x in sonuc) else None
     if pazar in ("ms", "gol25", "kg"):
         a, b = deger["gol"]
         if pazar == "ms":
@@ -191,3 +217,73 @@ def tuttu(pazar, taraf, deger):
             return None
         ust_mu = sum(deger[pazar]) > CIZGILER[pazar]
     return ust_mu == (taraf == 0)
+
+
+
+# ---- Ayni macta birlesik secenekler ve ilk yari ----
+MS_SECIMLERI = {"1": ("ev", lambda i, j: i > j), "2": ("dep", lambda i, j: i < j),
+                "1X": ("ev ya da beraberlik", lambda i, j: i >= j), "X2": ("deplasman ya da beraberlik", lambda i, j: i <= j),
+                "12": ("beraberlik olmaz", lambda i, j: i != j)}
+GOL_SECIMLERI = {"2.5u": ("2,5 gol üstü", lambda i, j: i + j > 2), "2.5a": ("2,5 gol altı", lambda i, j: i + j <= 2),
+                 "1.5u": ("1,5 gol üstü", lambda i, j: i + j > 1),
+                 "kgv": ("karşılıklı gol var", lambda i, j: i > 0 and j > 0), "kgy": ("karşılıklı gol yok", lambda i, j: i == 0 or j == 0)}
+
+
+def kombineler(tablo):
+    """Ayni macin skor tablosundan maç sonucu + gol birlesimlerinin ortak olasiligi.
+    Dondurur: [(parcalar, olasilik)], parcalar = [(pazar, taraf), ...] ve `tuttu` ile degerlendirilir."""
+    i, j = np.indices(tablo.shape)
+    maske = lambda f: np.vectorize(f)(i, j)
+    ms = {k: maske(f) for k, (_, f) in MS_SECIMLERI.items()}
+    gol = {k: maske(f) for k, (_, f) in GOL_SECIMLERI.items()}
+    sonuc = []
+    for k, m in ms.items():
+        if k in ("1X", "X2", "12"):
+            sonuc.append(([("cs", k)], float(tablo[m].sum())))
+        for g, gm in gol.items():
+            sonuc.append(([("cs" if k in ("1X", "X2", "12") else "ms", k), ("gol", g)], float(tablo[m & gm].sum())))
+    return sonuc
+
+
+def kombine_adi(parcalar, ev, dep):
+    """Bir birlesik secenegin okunabilir adi."""
+    ad = []
+    for pazar, k in parcalar:
+        if pazar in ("ms", "cs"):
+            ad.append({"1": f"{ev} kazanır", "2": f"{dep} kazanır", "1X": f"{ev} yenilmez", "X2": f"{dep} yenilmez",
+                       "12": "Beraberlik olmaz"}[k])
+        elif pazar == "gol":
+            ad.append(GOL_SECIMLERI[k][0].capitalize() if False else GOL_SECIMLERI[k][0])
+        elif pazar == "iy":
+            ad.append({"1": f"İlk yarı {ev} önde", "X": "İlk yarı berabere", "2": f"İlk yarı {dep} önde",
+                       "05u": "İlk yarıda gol var", "05a": "İlk yarı golsüz"}[k])
+        elif pazar == "ms_tam":
+            ad.append({"1": f"maç sonu {ev}", "X": "maç sonu beraberlik", "2": f"maç sonu {dep}"}[k])
+    return " ve ".join(ad)
+
+
+def yari_tablolari(ev_b, dep_b, pay_ev, pay_dep, n=7):
+    """Ilk yari skorlari ve ilk yari/maç sonu sonuclari (iki yarida gol sayilari bagimsiz Poisson)."""
+    h1 = np.outer(stats.poisson.pmf(range(n), ev_b * pay_ev), stats.poisson.pmf(range(n), dep_b * pay_dep))
+    iy = {"1": float(np.tril(h1, -1).sum()), "X": float(np.trace(h1)), "2": float(np.triu(h1, 1).sum()),
+          "05u": float(1 - h1[0, 0]), "05a": float(h1[0, 0])}
+    h2e = stats.poisson.pmf(range(n), ev_b * (1 - pay_ev))
+    h2d = stats.poisson.pmf(range(n), dep_b * (1 - pay_dep))
+    ht_ft = {}
+    for a in range(n):
+        for b in range(n):
+            if h1[a, b] < 1e-6:
+                continue
+            ilk = "1" if a > b else "X" if a == b else "2"
+            for c in range(n):
+                for d in range(n):
+                    son = "1" if a + c > b + d else "X" if a + c == b + d else "2"
+                    ht_ft[(ilk, son)] = ht_ft.get((ilk, son), 0.0) + h1[a, b] * h2e[c] * h2d[d]
+    toplam = sum(ht_ft.values())
+    return iy, {k: v / toplam for k, v in ht_ft.items()}
+
+
+def iy_paylari(maclar):
+    """Liglerde ilk yarida atilan gollerin payi (ev sahibi, deplasman)."""
+    v = [m for m in maclar if m["yarisma"] in LIGLER and not np.isnan(m["iy"]).any() and not np.isnan(m["gol"]).any()]
+    return (sum(m["iy"][0] for m in v) / sum(m["gol"][0] for m in v), sum(m["iy"][1] for m in v) / sum(m["gol"][1] for m in v))
