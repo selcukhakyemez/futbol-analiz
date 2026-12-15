@@ -10,7 +10,9 @@ KOK = pathlib.Path(__file__).resolve().parent.parent
 ANA_LIGLER = ["E0", "I1", "D1", "F1", "SP1", "T1"]
 # Yeni yukselen ve kupaya gelen takimlarin gecmisi icin
 EK_LIGLER = ["E1", "I2", "D2", "F2", "SP2", "N1", "P1", "B1", "SC0", "G1"]
-LIGLER = ANA_LIGLER + EK_LIGLER
+# Yalnizca gol ve oran iceren ulke ligleri (kupaya katilan takimlarin gecmisi icin)
+YENI_LIGLER = ["DNK", "NOR", "SWE", "SWZ", "AUT", "POL", "ROU", "FIN", "IRL"]
+LIGLER = ANA_LIGLER + EK_LIGLER + YENI_LIGLER
 KUPALAR = ["uefa.champions", "uefa.europa", "uefa.europa.conf"]
 OLCUTLER = ["gol", "korner", "sut", "isabet", "sari"]
 FD = {"gol": ("FTHG", "FTAG"), "korner": ("HC", "AC"), "sut": ("HS", "AS"),
@@ -36,9 +38,48 @@ def sayi(x):
         return np.nan
 
 
+def yeni_lig_oku(lig):
+    """football-data 'new' dosyalari: Home, Away, HG, AG, tarih gun/ay/yil; yalnizca gol ve oran var."""
+    yol = KOK / "data" / "ham" / f"{lig}_yeni.csv"
+    if not yol.exists():
+        return []
+    bugun = dt.date.today()
+    ilk = dt.date((bugun.year if bugun.month >= 7 else bugun.year - 1) - 5, 7, 1)
+    cikti = []
+    with yol.open(encoding="utf-8-sig", errors="replace") as f:
+        for s in csv.DictReader(f):
+            ev, dep = (s.get("Home") or s.get("HomeTeam") or "").strip(), (s.get("Away") or s.get("AwayTeam") or "").strip()
+            hg, ag = sayi(s.get("HG", s.get("FTHG"))), sayi(s.get("AG", s.get("FTAG")))
+            if not ev or not dep or np.isnan(hg) or np.isnan(ag):
+                continue
+            try:
+                parca = s["Date"].split("/")
+                tarih = dt.date(int(parca[2]) + (2000 if len(parca[2]) == 2 else 0), int(parca[1]), int(parca[0]))
+            except (KeyError, ValueError, IndexError):
+                continue
+            if tarih < ilk:
+                continue
+            m = {"yarisma": lig, "tarih": tarih, "ev": ev, "dep": dep, "tarafsiz": False}
+            for olcut in OLCUTLER:
+                m[olcut] = (np.nan, np.nan)
+            m["gol"] = (hg, ag)
+            m["iy"] = (np.nan, np.nan)
+            m["hakem"] = ""
+            m["oran"] = tuple(sayi(s.get(k)) for k in ("AvgH", "AvgD", "AvgA"))
+            if np.isnan(m["oran"]).any():
+                m["oran"] = tuple(sayi(s.get(k)) for k in ("PH", "PD", "PA"))
+            m["kapanis"] = tuple(sayi(s.get(k)) for k in ("AvgCH", "AvgCD", "AvgCA"))
+            m["oran25"] = (np.nan, np.nan)
+            cikti.append(m)
+    return cikti
+
+
 def maclari_oku():
     maclar = []
     for lig in LIGLER:
+        if lig in YENI_LIGLER:
+            maclar += yeni_lig_oku(lig)
+            continue
         for yol in sorted((KOK / "data" / "ham").glob(f"{lig}_*.csv")):
             with yol.open(encoding="utf-8-sig", errors="replace") as f:
                 for s in csv.DictReader(f):

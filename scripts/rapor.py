@@ -8,7 +8,9 @@ from veri_indir import ESPN, ay_maclari, indir, ondalik
 LIG_ESPN = {"E0": "eng.1", "I1": "ita.1", "D1": "ger.1", "F1": "fra.1", "SP1": "esp.1", "T1": "tur.1"}
 # Yalnizca takim adlarini eslestirmek icin
 EK_ESPN = {"E1": "eng.2", "I2": "ita.2", "D2": "ger.2", "F2": "fra.2", "SP2": "esp.2", "N1": "ned.1",
-           "P1": "por.1", "B1": "bel.1", "SC0": "sco.1", "G1": "gre.1"}
+           "P1": "por.1", "B1": "bel.1", "SC0": "sco.1", "G1": "gre.1",
+           "DNK": "den.1", "NOR": "nor.1", "SWE": "swe.1", "SWZ": "sui.1", "AUT": "aut.1",
+           "POL": "pol.1", "ROU": "rou.1", "FIN": "fin.1", "IRL": "irl.1"}
 YARISMA_ADI = {"E0": "İngiltere Premier Lig", "I1": "İtalya Serie A", "D1": "Almanya Bundesliga",
                "F1": "Fransa Ligue 1", "SP1": "İspanya La Liga", "T1": "Süper Lig",
                "uefa.champions": "Şampiyonlar Ligi", "uefa.europa": "Avrupa Ligi",
@@ -215,7 +217,7 @@ def istatistik_arsivi():
     arsiv = json.loads(yol.read_text(encoding="utf-8")) if yol.exists() else {}
     ilk = dt.date(BUGUN.year if BUGUN.month >= 7 else BUGUN.year - 1, 7, 1)
     yeni = []
-    for lig, espn in [*LIG_ESPN.items(), *EK_ESPN.items(), *[(k, k) for k in KUPALAR]]:
+    for lig, espn in [*LIG_ESPN.items(), *[(k, v) for k, v in EK_ESPN.items() if k not in YENI_LIGLER], *[(k, k) for k in KUPALAR]]:
         ay = ilk
         while ay <= BUGUN:
             try:

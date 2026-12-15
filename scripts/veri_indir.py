@@ -10,6 +10,8 @@ HAM.mkdir(parents=True, exist_ok=True)
 KUPA.mkdir(parents=True, exist_ok=True)
 LIGLER = ["E0", "I1", "D1", "F1", "SP1", "T1",
           "E1", "I2", "D2", "F2", "SP2", "N1", "P1", "B1", "SC0", "G1"]
+# Yalnizca skor ve oran iceren ulke dosyalari (tek dosyada butun sezonlar)
+YENI_LIGLER = ["DNK", "NOR", "SWE", "SWZ", "AUT", "POL", "ROU", "FIN", "IRL"]
 _BUGUN = dt.date.today()
 _YIL = (_BUGUN.year if _BUGUN.month >= 7 else _BUGUN.year - 1) % 100
 SEZONLAR = [f"{y:02d}{y + 1:02d}" for y in range(_YIL - 5, _YIL + 1)]
@@ -43,6 +45,14 @@ def ligleri_indir(bugun):
             except Exception as hata:  # eski kopya korunur
                 print(f"indirilemedi {lig} {sezon}: {hata}")
             time.sleep(1)
+    for lig in YENI_LIGLER:
+        try:
+            veri = indir(f"https://www.football-data.co.uk/new/{lig}.csv")
+            if len(veri) > 1000:
+                (HAM / f"{lig}_yeni.csv").write_bytes(veri)
+        except Exception as hata:  # eski kopya korunur
+            print(f"indirilemedi {lig}: {hata}")
+        time.sleep(1)
     (HAM / "fixtures.csv").write_bytes(indir("https://www.football-data.co.uk/fixtures.csv"))
 
 
