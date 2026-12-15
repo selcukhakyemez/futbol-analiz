@@ -206,6 +206,8 @@ function ciz(){
   guclu();
   $("liste").replaceChildren(...(parcalar.length?parcalar:[el("p","Bu seçimde maç yok.","soluk")]));
 }
+const BANT=[[1.25,"Çok düşük"],[1.5,"Düşük"],[2,"Orta"],[3,"Yüksek"],[1e9,"Çok yüksek"]];
+const bant=o=>BANT.find(b=>o<b[0])[1];
 function kupon(){
   const s=$("kupon"),K=veri.kuponlar||[];
   s.append(el("h2","Örnek kuponlar ("+(veri.kupon_tarihi?gunAdi(veri.kupon_tarihi)+" sabahı oluşturuldu":"bugün ve sonraki 3 gün")+")"),
@@ -216,16 +218,22 @@ function kupon(){
     if(!k.secimler.length){a.append(el("p","Bu risk düzeyine uyan seçim bulunamadı.","soluk"));s.append(a);return}
     a.append(kutu("uc",kutu("fav",el("span","Kupon ihtimali","soluk"),el("b",(k.olasilik*100).toFixed(1).replace(".",",")+"%")),
       kutu("",el("span",k.gercek_oran?"Toplam oran":"Toplam adil oran","soluk"),el("b",k.oran.toLocaleString("tr-TR"))),
-      kutu("",el("span","Maç sayısı","soluk"),el("b",k.secimler.length))));
+      kutu("",el("span","Maç sayısı","soluk"),el("b",k.secimler.length)),
+      kutu("",el("span","Seçim oran aralığı","soluk"),el("b",Math.min(...k.secimler.map(x=>x.oran)).toFixed(2)+" – "+Math.max(...k.secimler.map(x=>x.oran)).toFixed(2)))));
     k.secimler.forEach((x,i)=>{
       const isaret=x.tuttu==null?"":x.tuttu?"✓ ":"✗ ";
       const g=new Date(x.zaman).toLocaleString("tr-TR",{timeZone:TZ,day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"});
       a.append(kutu("secim",el("span",i+1,"sira"),kutu("",el("div",isaret+x.ad,x.tuttu==null?"":x.tuttu?"evet":"hayir"),el("small",x.ev+" – "+x.dep+" · "+g+(x.skor?" · skor "+x.skor.join("-"):""))),el("span",yuzde(x.p),"yuzde"),
-        kutu("oran",el("span",x.oran.toFixed(2)),el("small",x.gercek_oran?"oran":"adil oran"))));
+        kutu("oran",el("span",x.oran.toFixed(2)),el("small",(x.gercek_oran?"oran":"adil oran")+" · "+bant(x.oran).toLowerCase()))));
       a.append(el("p",x.neden,"yorum"));
     });
     s.append(a);
   });
+  const ba=el("article");
+  ba.append(el("h3","Oran bandı ne anlama geliyor?"),el("p","Geçmiş 6 sezonda (16 lig, yaklaşık 30.000 maç) piyasa oranına göre seçimlerin gerçekte tutma oranı ve 100 birim yatırımın getirisi:","soluk"),
+    tablo(["Oran bandı","Oran aralığı","Gerçekte tutma","100 birimde getiri"],[["Çok düşük","1,00–1,25","%84,6","−0,7"],["Düşük","1,25–1,50","%72,9","+0,2"],["Orta","1,50–2,00","%55,5","−3,1"],["Yüksek","2,00–3,00","%38,3","−6,3"],["Çok yüksek","3,00 ve üstü","%23,1","−10,2"]]),
+    el("p","Oran yükseldikçe tutma ihtimali hızla düşer ve bahis sitesinin payı daha çok kaybettirir. Hiçbir bant geçmişte sürekli kazandırmadı; \"garanti\" seçim yoktur. Aynı maçta iki şartı birleştirmek (örneğin favori kazanır ve 2,5 üst) oranı yükseltir, ihtimali düşürür.","soluk"));
+  s.append(ba);
   const kk=veri.kupon_karne;
   if(kk){
     const ad=Object.keys(kk.ozet);
