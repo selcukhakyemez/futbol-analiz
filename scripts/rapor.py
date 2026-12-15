@@ -14,6 +14,8 @@ YARISMA_ADI = {"E0": "İngiltere Premier Lig", "I1": "İtalya Serie A", "D1": "A
                "uefa.champions": "Şampiyonlar Ligi", "uefa.europa": "Avrupa Ligi",
                "uefa.europa.conf": "Konferans Ligi"}
 TUM_CIZGILER = {"korner": 9.5, **CIZGILER}
+IY_PAY = (0.45, 0.44)  # main() liglerden gunceller
+ad_ = {"1": "1", "X": "X", "2": "2"}
 SIMDI = dt.datetime.now(dt.timezone.utc)
 BUGUN = SIMDI.date()
 TR = dt.timezone(dt.timedelta(hours=3))
@@ -404,6 +406,9 @@ def tahmin(o, yarisma, espn, modeller, maclar, adlar, sayac, oranlar):
     sonuclar = mac_sonucu(tablo)
     skorlar = sorted(((float(tablo[i, j]), f"{i}-{j}") for i in range(6) for j in range(6)), reverse=True)[:3]
     q, q25 = piyasa(oran), piyasa(oran25)
+    gosterilen = (TURKCE.get(ev_adi, ev_adi), TURKCE.get(dep_adi, dep_adi))
+    kombine = sorted(((p, pc) for pc, p in kombineler(tablo) if 0.2 <= p <= 0.85 and len(pc) == 2), key=lambda x: -x[0])[:8]
+    iy, htft = yari_tablolari(*beklenen["gol"], *IY_PAY)
     mac = {"id": kimlik, "zaman": o["date"], "yarisma": YARISMA_ADI[yarisma],
            "ev": TURKCE.get(ev_adi, ev_adi), "dep": TURKCE.get(dep_adi, dep_adi),
            "model": yuvarla(sonuclar[:3]), "piyasa": yuvarla(q) if q is not None else None,
@@ -415,7 +420,11 @@ def tahmin(o, yarisma, espn, modeller, maclar, adlar, sayac, oranlar):
            "ust": {k: [c, round(modeller[k].ust(sum(beklenen[k]), c), 3)] for k, c in TUM_CIZGILER.items()},
            "ev_ozet": takim_ozeti(maclar, ev), "dep_ozet": takim_ozeti(maclar, dep),
            "aralarinda": aralarinda(maclar, ev, dep),
-           "az_veri": [a for a, t in ((ev_adi, ev), (dep_adi, dep)) if sayac[t] < 20]}
+           "az_veri": [a for a, t in ((ev_adi, ev), (dep_adi, dep)) if sayac[t] < 20],
+           "kombine": [{"ad": kombine_adi(pc, *gosterilen), "p": round(p, 3), "parcalar": pc} for p, pc in kombine],
+           "iy": {"ms": [round(iy[k], 3) for k in "1X2"], "gol05": round(iy["05u"], 3),
+                  "htft": [{"ad": f"İY {ad_[a]} / MS {ad_[c]}", "p": round(p, 3), "parcalar": [["iy", a], ["ms_tam", c]]}
+                           for (a, c), p in sorted(htft.items(), key=lambda x: -x[1])[:5]]}}
     mac["secimler"] = secimler(mac, oran, oran25, {k: v[1] for k, v in mac["ust"].items()})
     mac["yorum"] = yorumla(mac)
     return mac
@@ -476,12 +485,28 @@ def adaylar(mac):
             gercek = pazar == "gol25" and mac.get("oran25") is not None and mac["ust25_piyasa"] is not None
             oran = mac["oran25"][taraf] if gercek else 1 / olasilik
             liste.append((pazar, taraf, SECIM_ADI[pazar][taraf], float(olasilik), oran, gercek))
+    gosterilen = (mac["ev"], mac["dep"])
+    for k in mac.get("kombine", []):
+        liste.append(("kombine", k["parcalar"], k["ad"], k["p"], 1 / k["p"], False))
+    iy = mac.get("iy")
+    if iy:
+        tekler = [("1", iy["ms"][0]), ("X", iy["ms"][1]), ("2", iy["ms"][2]), ("05u", iy["gol05"]), ("05a", 1 - iy["gol05"])]
+        for k, p in tekler:
+            liste.append(("kombine", [["iy", k]], kombine_adi([("iy", k)], *gosterilen), p, 1 / p, False))
+        for k in iy["htft"]:
+            liste.append(("kombine", k["parcalar"], k["ad"], k["p"], 1 / k["p"], False))
     return liste
 
 
-def neden(mac, pazar, taraf):
+def neden(mac, pazar, taraf):  # kombine icin taraf = parca listesi
     """Secimin gerekcesini maçin kendi verilerinden yazar."""
     b, ev, dep = mac["beklenen"], mac["ev"], mac["dep"]
+    if pazar == "kombine":
+        if any(p == "iy" for p, _ in taraf):
+            return (f"Beklenen goller {ev} {b['gol'][0]:.1f}, {dep} {b['gol'][1]:.1f}; golların yaklaşık %45'i ilk yarıda atılıyor. "
+                    "İlk yarı olasılığı lig verisinden tahmin edilir, bahis oranı yoktur.")
+        return (f"Aynı maçın skor olasılıklarından hesaplandı. Beklenen goller {ev} {b['gol'][0]:.1f}, {dep} {b['gol'][1]:.1f}. "
+                f"Son 5 maç: {ev} {mac['ev_ozet']['form'] or '–'}, {dep} {mac['dep_ozet']['form'] or '–'}.")
     form = f"Son 5 maç: {ev} {mac['ev_ozet']['form'] or '–'}, {dep} {mac['dep_ozet']['form'] or '–'}."
     if pazar == "ms":
         kaynak = "oranlar" if mac["piyasa"] else "model"
@@ -542,7 +567,12 @@ def mac_sonucu_al(espn, kimlik):
         if yarisma["status"]["type"].get("name") != "STATUS_FULL_TIME":
             return None
         t = {c["homeAway"]: c for c in yarisma["competitors"]}
-        return {"gol": [int(t["home"]["score"]), int(t["away"]["score"])], **mac_istatistigi(espn, kimlik)}
+        sonuc = {"gol": [int(t["home"]["score"]), int(t["away"]["score"])], **mac_istatistigi(espn, kimlik)}
+        try:  # ilk yari: linescores[0] = ilk yarida atilan goller
+            sonuc["iy"] = [int(float(t[y]["linescores"][0]["displayValue"])) for y in ("home", "away")]
+        except Exception:
+            pass
+        return sonuc
     except Exception as hata:
         print(f"kupon sonucu alinamadi {kimlik}: {hata}")
         return None
@@ -608,6 +638,8 @@ def kuponlari_kaydet(liste):
 
 def main():
     maclar = maclari_oku()
+    global IY_PAY
+    IY_PAY = iy_paylari(maclar)
     adlar = {**ADLAR, **ad_eslestir(maclar)}
     # Kupa maclarindaki adlar da ayni sozlukle birlestirilir
     for m in maclar:

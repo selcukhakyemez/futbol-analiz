@@ -116,6 +116,15 @@ function kart(m){
   const d=el("details");d.append(el("summary","Ayrıntılı analiz ve takım tarzı"));
   d.append(tarz(m));
   d.append(el("div","Maç sonucu","baslik"),tablo(["Kaynak","1","X","2"],[["Model",...m.model.map(yuzde)],["Piyasa",...(m.piyasa?m.piyasa.map(yuzde):["–","–","–"])]]));
+  if(m.kombine&&m.kombine.length){
+    d.append(el("div","Aynı maçta birleşik seçenekler","baslik"),tablo(["Seçenek","İhtimal","Adil oran"],m.kombine.map(k=>[k.ad,yuzde(k.p),(1/k.p).toFixed(2)])));
+    d.append(el("small","İki koşulun birlikte gerçekleşme ihtimali, maçın skor olasılıklarından hesaplanır. Bahis sitelerinde bu seçeneklerin oranı farklıdır."));
+  }
+  if(m.iy){
+    d.append(el("div","İlk yarı","baslik"),tablo(["","İY 1","İY X","İY 2","İY gol var"],[["İhtimal",...m.iy.ms.map(yuzde),yuzde(m.iy.gol05)]]),
+      tablo(["İlk yarı / maç sonu","İhtimal"],m.iy.htft.map(k=>[k.ad,yuzde(k.p)])));
+    d.append(el("small","İlk yarı tahmini yalnızca lig verisinden hesaplanır, geçmiş sınamada isabetli çıktı ama oranlarla kıyaslanamadı."));
+  }
   d.append(el("div","Gol","baslik"),tablo(["Pazar","Olasılık"],[["2,5 üst (model)",yuzde(m.ust25)],["2,5 üst (piyasa)",m.ust25_piyasa==null?"–":yuzde(m.ust25_piyasa)],["Karşılıklı gol",yuzde(m.kg)],["Olası skorlar",m.skorlar.map(s=>s[0]+" ("+yuzde(s[1])+")").join(", ")]]));
   const adlar={gol:"Gol",korner:"Korner",sut:"Şut",isabet:"İsabetli şut",sari:"Sarı kart"};
   d.append(el("div","Maç beklentisi","baslik"),tablo(["",m.ev,m.dep,"Toplam üst"],Object.entries(adlar).map(([k,ad])=>
