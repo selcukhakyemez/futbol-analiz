@@ -51,4 +51,13 @@ jobs:
           path: docs
       - id: yayin
         if: steps.kapi.outputs.calis == 'evet'
+        continue-on-error: true
+        uses: actions/deploy-pages@v4
+      - name: Yayin 2. deneme
+        id: yayin2
+        if: steps.kapi.outputs.calis == 'evet' && steps.yayin.outcome == 'failure'
+        continue-on-error: true
+        run: sleep 45
+      - if: steps.kapi.outputs.calis == 'evet' && steps.yayin.outcome == 'failure'
+        id: yayin3
         uses: actions/deploy-pages@v4
