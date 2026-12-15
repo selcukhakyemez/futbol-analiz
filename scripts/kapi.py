@@ -1,0 +1,26 @@
+"""Sik guncelleme kapisi: takip edilen bir mac oynaniyorsa, 3 saat icinde basladiysa veya 40 dakika icinde
+baslayacaksa 'evet' yazar. Sonucu GITHUB_OUTPUT dosyasina birakir."""
+import datetime as dt, os
+from rapor import BUGUN, KUPALAR, LIG_ESPN, SIMDI, olaylar, takimlar  # noqa: F401
+
+
+def var_mi():
+    for espn in [*LIG_ESPN.values(), *KUPALAR]:
+        for gun in (BUGUN - dt.timedelta(1), BUGUN, BUGUN + dt.timedelta(1)):
+            for o in olaylar(espn, f"{gun:%Y%m%d}"):
+                baslama = dt.datetime.fromisoformat(o["date"].replace("Z", "+00:00"))
+                durum = o["status"]["type"].get("state")
+                if durum == "in" or (durum != "pre" and SIMDI - dt.timedelta(hours=3) < baslama <= SIMDI) \
+                        or (durum == "pre" and baslama - SIMDI < dt.timedelta(minutes=40)):
+                    return True
+    return False
+
+
+if __name__ == "__main__":
+    zorunlu = os.environ.get("EVENT_SCHEDULE") != "7,37 10-23 * * *" or os.environ.get("KAPI_TEST") == "1"
+    sonuc = "evet" if zorunlu or var_mi() else "hayir"
+    if os.environ.get("KAPI_TEST") == "1":
+        sonuc = "evet" if var_mi() else "hayir"
+    print("kapi:", sonuc)
+    with open(os.environ["GITHUB_OUTPUT"], "a") as f:
+        f.write(f"calis={sonuc}\n")

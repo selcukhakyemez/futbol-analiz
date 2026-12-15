@@ -2,9 +2,14 @@
 name: Gunluk guncelleme
 on:
   workflow_dispatch:
+    inputs:
+      kapi_test:
+        description: "Kapiyi dene (1)"
+        default: ""
   schedule:
     - cron: "17 5 * * *"   # Turkiye saatiyle 08:17
     - cron: "17 13 * * *"  # Turkiye saatiyle 16:17
+    - cron: "7,37 10-23 * * *"  # mac gunlerinde sik kontrol (kapi mac yoksa durdurur)
   push:
     branches: [main]
     paths: ["scripts/**", "docs/index.html", ".github/workflows/gunluk.yml"]
@@ -23,17 +28,27 @@ jobs:
         with:
           ref: main
       - run: pip install --quiet numpy scipy
-      - run: python3 scripts/veri_indir.py
-      - run: python3 scripts/rapor.py
-      - run: |
+      - id: kapi
+        env:
+          EVENT_SCHEDULE: ${{ github.event.schedule }}
+          KAPI_TEST: ${{ github.event.inputs.kapi_test }}
+        run: python3 scripts/kapi.py
+      - if: steps.kapi.outputs.calis == 'evet'
+        run: python3 scripts/veri_indir.py
+      - if: steps.kapi.outputs.calis == 'evet'
+        run: python3 scripts/rapor.py
+      - if: steps.kapi.outputs.calis == 'evet'
+        run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add data docs/veri.json
           git diff --cached --quiet || git commit -m "Gunluk veriler"
           git pull --rebase
           git push
-      - uses: actions/upload-pages-artifact@v3
+      - if: steps.kapi.outputs.calis == 'evet'
+        uses: actions/upload-pages-artifact@v3
         with:
           path: docs
       - id: yayin
+        if: steps.kapi.outputs.calis == 'evet'
         uses: actions/deploy-pages@v4
