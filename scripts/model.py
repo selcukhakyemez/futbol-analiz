@@ -50,6 +50,7 @@ def maclari_oku():
                     for olcut, (a, b) in FD.items():
                         m[olcut] = (sayi(s.get(a)), sayi(s.get(b)))
                     m["iy"] = (sayi(s.get("HTHG")), sayi(s.get("HTAG")))
+                    m["hakem"] = (s.get("Referee") or "").strip()
                     m["oran"] = tuple(sayi(s.get(k)) for k in ("AvgH", "AvgD", "AvgA"))
                     m["kapanis"] = tuple(sayi(s.get(k)) for k in ("AvgCH", "AvgCD", "AvgCA"))
                     m["oran25"] = tuple(sayi(s.get(k)) for k in ("Avg>2.5", "Avg<2.5"))
@@ -68,6 +69,7 @@ def maclari_oku():
                 m["kapanis"] = m["oran"]
                 m["oran25"] = (np.nan, np.nan)
                 m["iy"] = (np.nan, np.nan)
+                m["hakem"] = ""
                 maclar.append(m)
     maclar.sort(key=lambda m: m["tarih"])
     return maclar
