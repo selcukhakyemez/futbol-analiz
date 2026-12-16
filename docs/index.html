@@ -55,7 +55,20 @@ footer{color:var(--soluk);font-size:12px;margin-top:24px}
 [hidden]{display:none}
 .tamdugme{display:block;width:100%;margin-top:12px;background:var(--vurgu);color:#fff;border:0;border-radius:10px;padding:10px;font:600 13px Inter,sans-serif;cursor:pointer}
 .geri{background:none;border:1px solid var(--cizgi);color:var(--yazi);border-radius:999px;padding:8px 14px;font:600 13px Inter,sans-serif;cursor:pointer;margin:4px 0 10px}
-#detay article{max-width:760px;margin:auto}#detay h3{font-size:28px}
+main.tamekran{max-width:1500px;padding:8px 6px 28px}
+body.tamekran header .sar{max-width:1500px;padding:0 6px}
+#detay article{max-width:none;margin:0;padding:14px 12px;border-radius:12px;font-size:16px}
+#detay h3{font-size:34px}
+#detay .saat{font-size:14px}
+#detay .uc b{font-size:24px}#detay .uc small,#detay small,#detay .soluk{font-size:13px}
+#detay .secim{grid-template-columns:28px 1fr 56px 72px;font-size:16px}
+#detay .yuzde,#detay .oran{font-size:16px}
+#detay .baslik{font-size:13px;margin:18px 0 6px;break-after:avoid}
+#detay table{font-size:15px}#detay td,#detay th{padding:8px 6px}
+#detay .yorum{font-size:16px}
+#detay .icerik>*{break-inside:avoid}
+@media(min-width:820px){body.tamekran header .sar{padding:0 20px}main.tamekran{padding:12px 20px 32px}#detay article{padding:20px 24px}#detay .icerik{column-count:2;column-gap:32px}#detay table{break-inside:avoid}}
+@media(min-width:1300px){#detay .icerik{column-count:3}}
 </style>
 </head>
 <body>
@@ -117,7 +130,7 @@ function kart(m,tam){
   });
   a.append(el("p",m.yorum,"yorum"));
   if(m.eksikler)a.append(el("div","Eksik/şüpheli oyuncu: "+m.ev+" "+m.eksikler[0].length+", "+m.dep+" "+m.eksikler[1].length,"uyari"));
-  const d=tam?el("div"):el("details");
+  const d=tam?el("div","","icerik"):el("details");
   if(!tam){
     const b=el("button","Bu maçın tüm analizi · tek ekran →","tamdugme");b.onclick=()=>{yUk=scrollY;location.hash="mac="+encodeURIComponent(m.id)};
     a.append(b);d.append(el("summary","Ayrıntılı analiz burada da açılır"));
@@ -274,7 +287,7 @@ function goster(){
   const id=(location.hash.match(/mac=([^&]+)/)||[])[1];
   const m=veri&&id?veri.maclar.find(x=>String(x.id)===decodeURIComponent(id)):null;
   document.querySelectorAll("[data-s]").forEach(x=>{x.setAttribute("aria-selected",!m&&x.dataset.s===sekme);$(x.dataset.s).hidden=!!m||x.dataset.s!==sekme});
-  const d=$("detay");d.hidden=!m;
+  const d=$("detay");d.hidden=!m;document.querySelector("main").classList.toggle("tamekran",!!m);document.body.classList.toggle("tamekran",!!m);
   if(m){
     const g=el("button","← Maç listesine dön","geri");g.onclick=()=>{location.hash=""};
     d.replaceChildren(g,kart(m,true));scrollTo(0,0);
