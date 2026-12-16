@@ -331,3 +331,34 @@ def iy_paylari(maclar):
     """Liglerde ilk yarida atilan gollerin payi (ev sahibi, deplasman)."""
     v = [m for m in maclar if m["yarisma"] in LIGLER and not np.isnan(m["iy"]).any() and not np.isnan(m["gol"]).any()]
     return (sum(m["iy"][0] for m in v) / sum(m["gol"][0] for m in v), sum(m["iy"][1] for m in v) / sum(m["gol"][1] for m in v))
+
+
+_ORT_GOL = {}
+
+
+def piyasa_gol(q25):
+    """2,5 ustu piyasa olasiligindan ima edilen toplam gol (Poisson ters cozumu)."""
+    if q25 is None or not 0.05 < q25[0] < 0.95:
+        return None
+    from scipy import optimize
+    return optimize.brentq(lambda lam: stats.poisson.sf(2, lam) - q25[0], 0.3, 8)
+
+
+def sut_duzeltmesi(maclar, ev, dep, model_toplam, q25, c1=0.2, c2=0.3):
+    """Sinamada (2024-07'den bugune) sut ust/alt isabetini artiran duzeltme carpani:
+    piyasanin ima ettigi toplam gol ve iki takimin son 3 macindaki sut ortalamasi."""
+    if "g" not in _ORT_GOL:
+        gol = [sum(x["gol"]) for x in maclar if not np.isnan(x["gol"]).any()]
+        _ORT_GOL["g"] = float(np.mean(gol))
+    z1 = z2 = 0.0
+    pg = piyasa_gol(q25)
+    if pg is not None:
+        z1 = float(np.clip(np.log(pg / _ORT_GOL["g"]), -0.6, 0.6))
+    ort = []
+    for t in (ev, dep):
+        son = sorted((x for x in maclar if t in (x["ev"], x["dep"]) and not np.isnan(x["sut"]).any()), key=lambda x: x["tarih"])[-3:]
+        if len(son) == 3:
+            ort.append(np.mean([sum(x["sut"]) for x in son]))
+    if len(ort) == 2:
+        z2 = float(np.clip(np.log(max(np.mean(ort), 0.1) / model_toplam), -0.5, 0.5))
+    return float(np.exp(c1 * z1 + c2 * z2))
