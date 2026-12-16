@@ -53,6 +53,9 @@ th{color:var(--soluk);font-weight:600}
 .evet{color:var(--vurgu);font-weight:700}.hayir{color:#c4453c;font-weight:700}
 footer{color:var(--soluk);font-size:12px;margin-top:24px}
 [hidden]{display:none}
+.tamdugme{display:block;width:100%;margin-top:12px;background:var(--vurgu);color:#fff;border:0;border-radius:10px;padding:10px;font:600 13px Inter,sans-serif;cursor:pointer}
+.geri{background:none;border:1px solid var(--cizgi);color:var(--yazi);border-radius:999px;padding:8px 14px;font:600 13px Inter,sans-serif;cursor:pointer;margin:4px 0 10px}
+#detay article{max-width:760px;margin:auto}#detay h3{font-size:28px}
 </style>
 </head>
 <body>
@@ -74,6 +77,7 @@ footer{color:var(--soluk);font-size:12px;margin-top:24px}
     <div id="guclu"></div>
     <div id="liste"></div>
   </section>
+  <section id="detay" hidden></section>
   <section id="dun" hidden></section>
   <section id="kupon" hidden></section>
   <section id="karne" hidden></section>
@@ -87,14 +91,14 @@ const yuzde=p=>"%"+Math.round(p*100);
 const TZ="Europe/Istanbul";
 const gunu=z=>new Date(z).toLocaleDateString("sv-SE",{timeZone:TZ});
 const gunAdi=g=>new Date(g+"T12:00:00Z").toLocaleDateString("tr-TR",{weekday:"short",day:"numeric",month:"short"});
-let veri,secilenGun,secilenLig="";
+let veri,secilenGun,secilenLig="",yUk=0;
 
 function tablo(basliklar,satirlar){
   const t=el("table"),h=t.insertRow();basliklar.forEach(b=>h.append(el("th",b)));
   satirlar.forEach(s=>{const r=t.insertRow();s.forEach(x=>{const c=r.insertCell();if(x instanceof Node)c.append(x);else c.textContent=x})});
   return t;
 }
-function kart(m){
+function kart(m,tam){
   const a=el("article");
   const basladi=m.durum||(new Date(m.zaman)<new Date()?"basladi":"");
   const saat=kutu("saat",el("span",new Date(m.zaman).toLocaleTimeString("tr-TR",{timeZone:TZ,hour:"2-digit",minute:"2-digit"})));
@@ -113,7 +117,11 @@ function kart(m){
   });
   a.append(el("p",m.yorum,"yorum"));
   if(m.eksikler)a.append(el("div","Eksik/şüpheli oyuncu: "+m.ev+" "+m.eksikler[0].length+", "+m.dep+" "+m.eksikler[1].length,"uyari"));
-  const d=el("details");d.append(el("summary","Ayrıntılı analiz ve takım tarzı"));
+  const d=tam?el("div"):el("details");
+  if(!tam){
+    const b=el("button","Bu maçın tüm analizi · tek ekran →","tamdugme");b.onclick=()=>{yUk=scrollY;location.hash="mac="+encodeURIComponent(m.id)};
+    a.append(b);d.append(el("summary","Ayrıntılı analiz burada da açılır"));
+  }
   d.append(tarz(m));
   d.append(el("div","Maç sonucu","baslik"),tablo(["Kaynak","1","X","2"],[["Model",...m.model.map(yuzde)],["Piyasa",...(m.piyasa?m.piyasa.map(yuzde):["–","–","–"])]]));
   if(m.kombine&&m.kombine.length){
@@ -261,14 +269,26 @@ function karne(){
     return[g.ev+" – "+g.dep,g.skor.join("-"),h]})));
   s.append(a);
 }
+let sekme="maclar";
+function goster(){
+  const id=(location.hash.match(/mac=([^&]+)/)||[])[1];
+  const m=veri&&id?veri.maclar.find(x=>String(x.id)===decodeURIComponent(id)):null;
+  document.querySelectorAll("[data-s]").forEach(x=>{x.setAttribute("aria-selected",!m&&x.dataset.s===sekme);$(x.dataset.s).hidden=!!m||x.dataset.s!==sekme});
+  const d=$("detay");d.hidden=!m;
+  if(m){
+    const g=el("button","← Maç listesine dön","geri");g.onclick=()=>{location.hash=""};
+    d.replaceChildren(g,kart(m,true));scrollTo(0,0);
+  }else d.replaceChildren();
+}
+window.addEventListener("hashchange",()=>{const ac=!location.hash.includes("mac=");goster();if(ac)scrollTo(0,yUk)});
 document.querySelectorAll("[data-s]").forEach(b=>b.onclick=()=>{
-  document.querySelectorAll("[data-s]").forEach(x=>{x.setAttribute("aria-selected",x===b);$(x.dataset.s).hidden=x!==b});
+  sekme=b.dataset.s;if(location.hash)location.hash="";else goster();
 });
 fetch("veri.json",{cache:"no-store"}).then(r=>r.json()).then(v=>{
   veri=v;
   $("bilgi").textContent=v.maclar.length+" maç · Son güncelleme "+new Date(v.guncelleme).toLocaleString("tr-TR",{timeZone:TZ,dateStyle:"medium",timeStyle:"short"});
   const s=$("lig");[["","Tüm yarışmalar"],...[...new Set(v.maclar.map(m=>m.yarisma))].sort().map(x=>[x,x])].forEach(([d,m])=>{const o=el("option",m);o.value=d;s.append(o)});
-  s.onchange=()=>{secilenLig=s.value;ciz()};sirada();ciz();kupon();dun();karne();
+  s.onchange=()=>{secilenLig=s.value;ciz()};sirada();ciz();kupon();dun();karne();goster();
 }).catch(()=>{$("bilgi").textContent="Veriler yüklenemedi. Biraz sonra sayfayı yenileyin."});
 </script>
 </body>
