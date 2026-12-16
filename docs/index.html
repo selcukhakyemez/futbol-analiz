@@ -119,6 +119,7 @@ function kart(m,tam){
   const saat=kutu("saat",el("span",new Date(m.zaman).toLocaleTimeString("tr-TR",{timeZone:TZ,hour:"2-digit",minute:"2-digit"})));
   if(basladi)saat.append(el("span",basladi==="bitti"?"Maç bitti"+(m.skor?" · "+m.skor.join("-"):""):"Maç başladı"+(m.skor?" · "+m.skor.join("-"):""),"canli"));
   if(m.az_veri.length)saat.append(el("span","Az veri, dikkat","uyari"));
+  if(m.derbi)saat.append(el("span","Derbi · kart artar","uyari"));
   a.append(saat,el("h3",m.ev+" – "+m.dep));
   const p=m.piyasa||m.model,en=p.indexOf(Math.max(...p)),uc=kutu("uc"),cubuk=kutu("cubuk");
   ["1","X","2"].forEach((ad,i)=>{

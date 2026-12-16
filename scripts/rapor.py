@@ -419,10 +419,11 @@ def tahmin(o, yarisma, espn, modeller, maclar, adlar, sayac, oranlar):
            "ust25": round(sonuclar[3], 3), "ust25_piyasa": round(float(q25[0]), 3) if q25 is not None else None,
            "kg": round(sonuclar[4], 3), "skorlar": [[s, round(p, 3)] for p, s in skorlar],
            "beklenen": {k: [round(v, 1) for v in b] for k, b in beklenen.items()},
-           "ust": {k: [c, round(modeller[k].ust(sum(beklenen[k]) * (sut_duzeltmesi(maclar, ev, dep, sum(beklenen[k]), q25) if k == "sut" else 1.0), c), 3)]
+           "ust": {k: [c, round(modeller[k].ust(sum(beklenen[k]) * (sut_duzeltmesi(maclar, ev, dep, sum(beklenen[k]), q25) if k == "sut" else DERBI_SARI if (k == "sari" and frozenset((ev, dep)) in DERBI) else 1.0), c), 3)]
                    for k, c in TUM_CIZGILER.items()},
            "ev_ozet": takim_ozeti(maclar, ev), "dep_ozet": takim_ozeti(maclar, dep),
            "aralarinda": aralarinda(maclar, ev, dep),
+           "derbi": frozenset((ev, dep)) in DERBI,
            "az_veri": [a for a, t in ((ev_adi, ev), (dep_adi, dep)) if sayac[t] < 20],
            "kombine": [{"ad": kombine_adi(pc, *gosterilen), "p": round(p, 3), "parcalar": pc} for p, pc in kombine],
            "iy": {"ms": [round(iy[k], 3) for k in "1X2"], "gol05": round(iy["05u"], 3),

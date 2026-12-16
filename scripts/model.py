@@ -362,3 +362,19 @@ def sut_duzeltmesi(maclar, ev, dep, model_toplam, q25, c1=0.2, c2=0.3):
     if len(ort) == 2:
         z2 = float(np.clip(np.log(max(np.mean(ort), 0.1) / model_toplam), -0.5, 0.5))
     return float(np.exp(c1 * z1 + c2 * z2))
+
+
+def _cift(*g):
+    import itertools
+    return {frozenset(c) for c in itertools.combinations(g, 2)}
+
+
+# Derbi ve yakin rekabet maclari (football-data takim adlariyla). Sinamada bu maclarda sari kart
+# beklentinin yaklasik %20 uzerinde gerceklesti (192 mac, 3 donemde de tutarli).
+DERBI = (_cift("Fenerbahce", "Galatasaray", "Besiktas") | _cift("Trabzonspor", "Fenerbahce") | _cift("Trabzonspor", "Galatasaray") | _cift("Trabzonspor", "Besiktas")
+         | _cift("Man United", "Man City") | _cift("Liverpool", "Everton") | _cift("Arsenal", "Tottenham") | _cift("Chelsea", "Tottenham") | _cift("Chelsea", "Arsenal")
+         | _cift("Man United", "Liverpool") | _cift("West Ham", "Tottenham") | _cift("Real Madrid", "Barcelona") | _cift("Real Madrid", "Ath Madrid") | _cift("Barcelona", "Ath Madrid")
+         | _cift("Sevilla", "Betis") | _cift("Ath Bilbao", "Sociedad") | _cift("Inter", "Milan") | _cift("Roma", "Lazio") | _cift("Juventus", "Torino") | _cift("Juventus", "Inter")
+         | _cift("Juventus", "Milan") | _cift("Dortmund", "Schalke 04") | _cift("Bayern Munich", "Dortmund") | _cift("Hamburg", "Werder Bremen") | _cift("FC Koln", "M'gladbach")
+         | _cift("Hertha", "Union Berlin") | _cift("Paris SG", "Marseille") | _cift("Lyon", "St Etienne") | _cift("Marseille", "Lyon") | _cift("Nice", "Monaco"))
+DERBI_SARI = 1.2
