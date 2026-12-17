@@ -537,9 +537,10 @@ def kupon_sec(adaylar_listesi, kullanilan, sirala, kosul, en_cok=5):
     return secilen
 
 
-def kuponlari_yap(liste):
-    """Bugun ve sonraki 3 gunun baslamamis maçlarindan uc ornek kupon."""
-    son_gun = BUGUN_TR + dt.timedelta(3)
+def kuponlari_yap(liste, kapsam="3gun"):
+    """Baslamamis maclardan uc ornek kupon: kapsam "3gun" (bugun ve sonraki 3 gun) veya "bugun" (yalniz bugun)."""
+    son_gun = BUGUN_TR + dt.timedelta(0 if kapsam == "bugun" else 3)
+    ek = " · bugün" if kapsam == "bugun" else ""
     uygun = [m for m in liste if not m.get("durum") and dt.datetime.fromisoformat(m["zaman"].replace("Z", "+00:00")) > SIMDI
              and dt.datetime.fromisoformat(m["zaman"].replace("Z", "+00:00")).astimezone(TR).date() <= son_gun and not m["az_veri"]]
     tum = [(m, adaylar(m)) for m in uygun]
@@ -550,9 +551,9 @@ def kuponlari_yap(liste):
     for ad, aciklama, sirala, kosul in planlar:
         secilen = kupon_sec(tum, kullanilan, sirala, kosul)
         if not secilen:
-            kuponlar.append({"ad": ad, "aciklama": aciklama, "havuz": len(uygun), "secimler": []})
+            kuponlar.append({"ad": ad + ek, "kapsam": kapsam, "aciklama": aciklama, "havuz": len(uygun), "secimler": []})
             continue
-        kuponlar.append({"ad": ad, "aciklama": aciklama, "havuz": len(uygun),
+        kuponlar.append({"ad": ad + ek, "kapsam": kapsam, "aciklama": aciklama, "havuz": len(uygun),
                          "olasilik": round(float(np.prod([a[3] for _, a in secilen])), 4),
                          "oran": round(float(np.prod([a[4] for _, a in secilen])), 2),
                          "gercek_oran": all(a[5] for _, a in secilen),
@@ -595,9 +596,13 @@ def kuponlari_kaydet(liste):
     kayit = json.loads(yol.read_text(encoding="utf-8")) if yol.exists() else {}
     gun = BUGUN_TR.isoformat()
     if gun not in kayit:
-        yeni = kuponlari_yap(liste)
+        yeni = kuponlari_yap(liste) + kuponlari_yap(liste, "bugun")
         if any(k["secimler"] for k in yeni):  # hic mac yokken bos kayit dondurulmaz
             kayit[gun] = yeni
+    elif not any(k.get("kapsam") == "bugun" for k in kayit[gun]) and SIMDI.astimezone(TR).hour < 12:
+        ek = kuponlari_yap(liste, "bugun")  # bu ozellik sonradan eklendi: sabah ise bir kez tamamlanir
+        if any(k["secimler"] for k in ek):
+            kayit[gun] += ek
     onbellek = {}
     for tarih, kuponlar in kayit.items():
         for k in kuponlar:
@@ -636,7 +641,7 @@ def kuponlari_kaydet(liste):
                                  "gercek_oran": k["gercek_oran"]})
     for o in ozet.values():
         o["p"] = round(o["p"] / o["secim"], 3) if o["secim"] else None
-    return {"tarih": gun if gun in kayit else None, "bugun": kayit.get(gun, kuponlari_yap(liste)),
+    return {"tarih": gun if gun in kayit else None, "bugun": kayit.get(gun, kuponlari_yap(liste) + kuponlari_yap(liste, "bugun")),
             "karne": {"ozet": ozet, "gecmis": gecmis_liste[:30]}}
 
 

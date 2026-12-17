@@ -237,8 +237,11 @@ function kupon(){
   s.append(el("h2","Örnek kuponlar ("+(veri.kupon_tarihi?gunAdi(veri.kupon_tarihi)+" sabahı oluşturuldu":"bugün ve sonraki 3 gün")+")"),
     el("p",(K[0]?K[0].havuz:0)+" maç kupona girmeye uygun: yeterli geçmiş verisi olan takımların maçları. Az verili maçlar kupona alınmaz. Üç kupon aynı maçlardan farklı seçimler içerebilir.","soluk"),
     el("p","Sistemin kendi verilerinden çıkardığı örnek analizlerdir, bahis önerisi değildir. Her maçtan tek seçim alınır, seçimler birbirinden bağımsız sayılır. Kupon ihtimali, seçimlerin olasılıklarının çarpımıdır; maç sayısı arttıkça hızla düşer.","soluk"));
-  K.forEach(k=>{
-    const a=el("article");a.append(el("h3",k.ad),el("p",k.aciklama,"soluk"));
+  let oncekiKapsam=null;
+  [...K].sort((x,y)=>(x.kapsam==="bugun"?0:1)-(y.kapsam==="bugun"?0:1)).forEach(k=>{
+    const kap=k.kapsam||"3gun";
+    if(kap!==oncekiKapsam){oncekiKapsam=kap;s.append(el("h2",kap==="bugun"?"Bugünün kuponları (yalnızca bugün oynanacak maçlar)":"Önümüzdeki 3 günün kuponları"))}
+    const a=el("article");a.append(el("h3",k.ad),el("p",k.aciklama+(k.havuz!=null?" Uygun maç: "+k.havuz+".":""),"soluk"));
     if(!k.secimler.length){a.append(el("p","Bu risk düzeyine uyan seçim bulunamadı.","soluk"));s.append(a);return}
     a.append(kutu("uc",kutu("fav",el("span","Kupon ihtimali","soluk"),el("b",(k.olasilik*100).toFixed(1).replace(".",",")+"%")),
       kutu("",el("span",k.gercek_oran?"Toplam oran":"Toplam adil oran","soluk"),el("b",k.oran.toLocaleString("tr-TR"))),
