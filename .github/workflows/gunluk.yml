@@ -7,7 +7,10 @@ on:
         description: "Kapiyi dene (1)"
         default: ""
   schedule:
+    - cron: "47 2 * * *"   # yedek: GitHub zamanlayicisi bazen calistirmayi atlar/geciktirir
     - cron: "17 5 * * *"   # Turkiye saatiyle 08:17
+    - cron: "47 6 * * *"   # yedek (09:47)
+    - cron: "17 8 * * *"   # yedek (11:17)
     - cron: "17 13 * * *"  # Turkiye saatiyle 16:17
     - cron: "7,37 10-23 * * *"  # mac gunlerinde sik kontrol (kapi mac yoksa durdurur)
   push:
