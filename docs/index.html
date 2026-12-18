@@ -55,6 +55,9 @@ th{color:var(--soluk);font-weight:600}
 .evet{color:var(--vurgu);font-weight:700}.hayir{color:#c4453c;font-weight:700}
 footer{color:var(--soluk);font-size:13px;margin-top:24px}
 [hidden]{display:none}
+.kuponsatir{border-top:1px solid var(--cizgi);padding:6px 0}
+.kuponsatir summary{display:grid;grid-template-columns:1fr auto auto;gap:12px;cursor:pointer;padding:6px 0;font-weight:600}
+.kuponsatir[open] summary{margin-bottom:6px}
 .tamdugme{display:block;width:100%;margin-top:12px;background:var(--vurgu);color:#fff;border:0;border-radius:10px;padding:10px;font:600 13px Inter,sans-serif;cursor:pointer}
 .geri{background:none;border:1px solid var(--cizgi);color:var(--yazi);border-radius:999px;padding:8px 14px;font:600 13px Inter,sans-serif;cursor:pointer;margin:4px 0 10px}
 main.tamekran{max-width:1500px;padding:8px 6px 28px}
@@ -271,7 +274,20 @@ function kupon(){
       a.append(tablo(["Kupon","Biten","Kazanan","Seçim isabeti","Sistemin dediği"],ad.map(n=>{const o=kk.ozet[n];
         return[n,o.kupon,o.kupon?o.kazanan+" ("+yuzde(o.kazanan/o.kupon)+")":"–",o.secim?o.tutan+"/"+o.secim+" ("+yuzde(o.tutan/o.secim)+")":"–",o.p==null?"–":yuzde(o.p)]})));
       a.append(el("div","Son kuponlar","baslik"));
-      a.append(tablo(["Gün","Kupon","Tutan","Durum"],kk.gecmis.map(g=>[gunAdi(g.tarih),g.ad,g.tutan+"/"+g.toplam,g.durum==="kazandi"?el("span","Kazandı","evet"):g.durum==="kaybetti"?el("span","Kaybetti","hayir"):"Bekliyor"])));
+      a.append(el("p","Bir kupona dokunursan seçimlerini ve hangisinin tuttuğunu görürsün.","soluk"));
+      kk.gecmis.forEach(g=>{
+        const d=el("details","","kuponsatir"),sm=el("summary");
+        sm.append(el("span",gunAdi(g.tarih)+" · "+g.ad),el("span",g.tutan+"/"+g.toplam+" tuttu"),
+          g.durum==="kazandi"?el("span","Kazandı","evet"):g.durum==="kaybetti"?el("span","Kaybetti","hayir"):el("span","Bekliyor","soluk"));
+        d.append(sm);
+        (g.secimler||[]).forEach((x,i)=>{
+          const isaret=x.tuttu==null?"· ":x.tuttu?"✓ ":"✗ ";
+          d.append(kutu("secim",el("span",i+1,"sira"),kutu("",el("div",isaret+x.ad,x.tuttu==null?"soluk":x.tuttu?"evet":"hayir"),
+            el("small",x.ev+" – "+x.dep+(x.skor?" · skor "+x.skor.join("-"):x.tuttu==null?" · sonuç bekleniyor":""))),el("span",yuzde(x.p),"yuzde"),kutu("oran",el("span",x.oran.toFixed(2)),el("small","oran"))));
+        });
+        if(!(g.secimler||[]).length)d.append(el("p","Bu kuponun seçim ayrıntısı kaydedilmemiş.","soluk"));
+        a.append(d);
+      });
     }
     s.append(a);
   }

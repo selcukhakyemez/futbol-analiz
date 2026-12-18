@@ -638,11 +638,13 @@ def kuponlari_kaydet(liste):
                     o["p"] += x["p"]
             gecmis_liste.append({"tarih": tarih, "ad": k["ad"], "durum": durum, "olasilik": k["olasilik"], "oran": k["oran"],
                                  "tutan": sum(x.get("tuttu") is True for x in k["secimler"]), "toplam": len(k["secimler"]),
-                                 "gercek_oran": k["gercek_oran"]})
+                                 "gercek_oran": k["gercek_oran"],
+                                 "secimler": [{"ev": x["ev"], "dep": x["dep"], "ad": x["ad"], "p": x["p"], "oran": x["oran"],
+                                               "tuttu": x.get("tuttu"), "skor": x.get("skor"), "zaman": x["zaman"]} for x in k["secimler"]]})
     for o in ozet.values():
         o["p"] = round(o["p"] / o["secim"], 3) if o["secim"] else None
     return {"tarih": gun if gun in kayit else None, "bugun": kayit.get(gun, kuponlari_yap(liste) + kuponlari_yap(liste, "bugun")),
-            "karne": {"ozet": ozet, "gecmis": gecmis_liste[:30]}}
+            "karne": {"ozet": ozet, "gecmis": gecmis_liste[:40]}}
 
 
 def main():
