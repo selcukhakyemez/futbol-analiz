@@ -436,7 +436,7 @@ def tahmin(o, yarisma, espn, modeller, maclar, adlar, sayac, oranlar):
 
 def mac_ayrintisi(espn, kimlik, olay):
     """Biten macin ilk yari skoru ve gol/kart olaylari (kaynakta varsa)."""
-    cikti = {"iy": None, "olaylar": [], "surum": 2}
+    cikti = {"iy": None, "olaylar": [], "surum": 3}
     try:
         ozet = json.loads(indir(f"{ESPN}/{espn}/summary?event={kimlik}"))
         yar = ozet["header"]["competitions"][0]
@@ -454,15 +454,11 @@ def mac_ayrintisi(espn, kimlik, olay):
             kisiler = [k for k in kisiler if k]
             if kisiler:
                 adlar_dk.setdefault(((ke.get("clock") or {}).get("displayValue", ""), (ke.get("type") or {}).get("type", "")[:4]), kisiler[0])
-        if not hasattr(mac_ayrintisi, "goster"):
-            mac_ayrintisi.goster = True
-            print("TESHIS keyEvents ornegi:", json.dumps((ozet.get("keyEvents") or [None])[:2], ensure_ascii=False)[:900])
-            print("TESHIS details ornegi:", json.dumps(detay[:2], ensure_ascii=False)[:600])
         for d in detay:
             tur = "gol" if d.get("scoringPlay") else "kirmizi" if d.get("redCard") else "sari" if d.get("yellowCard") else None
             if not tur:
                 continue
-            kisi = (d.get("athletesInvolved") or [{}])[0].get("displayName") or ""
+            kisi = ((d.get("participants") or [{}])[0].get("athlete") or {}).get("displayName") or (d.get("athletesInvolved") or [{}])[0].get("displayName") or ""
             if not kisi:
                 dk0 = (d.get("clock") or {}).get("displayValue", "")
                 kisi = next((v for (dk, tp), v in adlar_dk.items() if dk == dk0), "")
@@ -493,7 +489,7 @@ def dunun_kontrolu(maclar, adlar, oranlar, gecmis, arsiv, dun=None, hazir=None):
             baslama = dt.datetime.fromisoformat(o["date"].replace("Z", "+00:00"))
             if o["status"]["type"]["name"] != "STATUS_FULL_TIME" or baslama.astimezone(tr).date() != dun:
                 continue
-            if kimlik in hazir and hazir[kimlik].get("surum") == 2:  # onceden hesaplanmis, yeniden indirilmez
+            if kimlik in hazir and hazir[kimlik].get("surum") == 3:  # onceden hesaplanmis, yeniden indirilmez
                 liste.append(hazir[kimlik]); continue
             ev_t, dep_t = takimlar(o)
             skor = [int(ev_t["score"]), int(dep_t["score"])]
@@ -512,7 +508,7 @@ def dunun_kontrolu(maclar, adlar, oranlar, gecmis, arsiv, dun=None, hazir=None):
             gercek = 0 if skor[0] > skor[1] else 1 if skor[0] == skor[1] else 2
             ev_adi, dep_adi = ev_t["team"]["displayName"], dep_t["team"]["displayName"]
             ayrinti = mac_ayrintisi(espn, kimlik, o)
-            liste.append({"id": kimlik, "iy": ayrinti["iy"], "olaylar": ayrinti["olaylar"], "surum": 2,
+            liste.append({"id": kimlik, "iy": ayrinti["iy"], "olaylar": ayrinti["olaylar"], "surum": 3,
                           "zaman": o["date"], "yarisma": YARISMA_ADI[yarisma], "ev": TURKCE.get(ev_adi, ev_adi),
                           "dep": TURKCE.get(dep_adi, dep_adi), "skor": skor, "p": p, "secimler": secim,
                           "favori_tuttu": int(np.argmax(p)) == gercek, "sonradan": sonradan,
@@ -531,7 +527,7 @@ def sonuclari_guncelle(maclar, adlar, oranlar, gecmis, arsiv):
     for fark in range(6):
         gun = bugun - dt.timedelta(fark)
         anahtar = gun.isoformat()
-        if fark > 1 and anahtar in kayit and all(m.get("surum") == 2 for m in kayit[anahtar]["maclar"]):
+        if fark > 1 and anahtar in kayit and all(m.get("surum") == 3 for m in kayit[anahtar]["maclar"]):
             continue  # eski gunler bir kez hesaplanir
         hazir = {m["id"]: m for m in kayit.get(anahtar, {}).get("maclar", []) if "id" in m}
         try:
