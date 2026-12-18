@@ -58,6 +58,8 @@ footer{color:var(--soluk);font-size:13px;margin-top:24px}
 .kuponsatir{border-top:1px solid var(--cizgi);padding:6px 0}
 .kuponsatir summary{display:grid;grid-template-columns:1fr auto auto;gap:12px;cursor:pointer;padding:6px 0;font-weight:600}
 .kuponsatir[open] summary{margin-bottom:6px}
+.kuponsatir.mac summary{grid-template-columns:1fr auto auto}
+.olay{padding:3px 0;font-size:15px}
 .tamdugme{display:block;width:100%;margin-top:12px;background:var(--vurgu);color:#fff;border:0;border-radius:10px;padding:10px;font:600 13px Inter,sans-serif;cursor:pointer}
 .geri{background:none;border:1px solid var(--cizgi);color:var(--yazi);border-radius:999px;padding:8px 14px;font:600 13px Inter,sans-serif;cursor:pointer;margin:4px 0 10px}
 main.tamekran{max-width:1500px;padding:8px 6px 28px}
@@ -83,7 +85,7 @@ body.tamekran header .sar{max-width:1500px;padding:0 6px}
   <div class="sekme" role="tablist">
     <button role="tab" data-s="maclar" aria-selected="true">Maçlar</button>
     <button role="tab" data-s="kupon" aria-selected="false">Kuponlar</button>
-    <button role="tab" data-s="dun" aria-selected="false">Dün</button>
+    <button role="tab" data-s="dun" aria-selected="false">Sonuçlar</button>
     <button role="tab" data-s="karne" aria-selected="false">Tahmin karnesi</button>
   </div>
 </div></header>
@@ -165,10 +167,13 @@ function kart(m,tam){
 }
 const IST={possessionPct:"Topla oynama %",totalShots:"Toplam şut",shotsOnTarget:"İsabetli şut",shotPct:"Şut isabet oranı",blockedShots:"Engellenen şut",wonCorners:"Korner",foulsCommitted:"Faul",offsides:"Ofsayt",yellowCards:"Sarı kart",redCards:"Kırmızı kart",saves:"Kurtarış",totalPasses:"Toplam pas",accuratePasses:"İsabetli pas",passPct:"Pas isabet oranı",totalCrosses:"Toplam orta",accurateCrosses:"İsabetli orta",crossPct:"Orta isabet oranı",totalLongBalls:"Uzun top",accurateLongBalls:"İsabetli uzun top",longballPct:"Uzun top isabet oranı",totalTackles:"Top kapma girişimi",effectiveTackles:"Başarılı top kapma",tacklePct:"Top kapma başarı oranı",interceptions:"Pas arası",totalClearance:"Uzaklaştırma",effectiveClearance:"Başarılı uzaklaştırma",penaltyKickGoals:"Penaltı golü",penaltyKickShots:"Penaltı atışı",throwIns:"Taç"};
 const ORAN=["shotPct","passPct","crossPct","longballPct","tacklePct"];
-function istatistik(m){
+function istatistikTablo(m){
   const satir=Object.entries(IST).filter(([k])=>m.ist&&m.ist[k]&&!(["crossPct","longballPct"].includes(k)&&m.ist[k].every(v=>!Number(v)))).map(([k,ad])=>[ad,...m.ist[k].map(v=>ORAN.includes(k)&&v<=1?Math.round(v*100)+"%":v)]);
-  if(!satir.length)return el("small","Bu maç için istatistik yok.");
-  const d=el("details");d.append(el("summary","Tüm maç istatistikleri"),tablo(["",m.ev,m.dep],satir));return d;
+  return satir.length?tablo(["",m.ev,m.dep],satir):el("small","Bu maç için istatistik yok.");
+}
+function istatistik(m){
+  const t=istatistikTablo(m);if(t.tagName==="SMALL")return t;
+  const d=el("details");d.append(el("summary","Tüm maç istatistikleri"),t);return d;
 }
 function tarz(m){
   const d=el("div"),t=m.tarz;if(!t)return d;
@@ -209,19 +214,41 @@ function guclu(){
     el("span",yuzde(s.p),"yuzde"),kutu("oran",el("span",s.oran.toFixed(2)),el("small",s.gercek_oran?"oran":"adil oran")))));
   $("guclu").replaceChildren(el("h2","Günün en güçlü 3 seçimi"),a);
 }
+let sonucGun=null;
 function dun(){
-  const d=veri.dun,s=$("dun");if(!d)return;
-  s.append(el("h2",gunAdi(d.tarih)+" sonuçları"));
+  const s=$("dun"),T=veri.sonuclar||(veri.dun?{[veri.dun.tarih]:veri.dun}:{});
+  const gunler=Object.keys(T).sort().reverse();s.replaceChildren();
+  if(!gunler.length){s.append(el("p","Henüz biten maç yok.","soluk"));return}
+  if(!gunler.includes(sonucGun))sonucGun=gunler[0];
+  const bar=el("div","","gunler");gunler.forEach(g=>{const b=el("button",gunAdi(g));b.setAttribute("aria-pressed",g===sonucGun);b.onclick=()=>{sonucGun=g;dun()};bar.append(b)});
+  const d=T[sonucGun];
+  s.append(bar,el("h2",gunAdi(d.tarih)+" sonuçları"));
   const sayi=(ad,[t,n])=>{const a=el("article");a.append(el("span",ad,"soluk"),el("b",n?yuzde(t/n):"–"),el("span",n?n+" tahminden "+t+" tanesi tuttu":"Sonuç yok","soluk"));return a};
-  if(!d.maclar.length){s.append(el("p","Dün takip edilen liglerde biten maç yok.","soluk"));return}
   s.append(kutu("ozet",sayi("Maç sonucu favorisi",d.favori),sayi("En iyi 3 seçim",d.secim)));
-  if(d.maclar.some(m=>m.sonradan))s.append(el("p","\"Sonradan\" işaretli maçların tahmini maçtan sonra, yalnızca önceki günlerin verisiyle hesaplandı. Karneye sayılmaz.","soluk"));
-  s.append(kutu("izgara",...d.maclar.map(m=>{
-    const a=el("article");
-    a.append(kutu("saat",el("span",m.yarisma),el("span",m.sonradan?"Sonradan":"Maç öncesi tahmin")),el("h3",m.ev+" "+m.skor.join("-")+" "+m.dep));
-    m.secimler.forEach(x=>a.append(el("div",(x.tuttu==null?"? ":x.tuttu?"✓ ":"✗ ")+x.ad+" ("+yuzde(x.p)+")",x.tuttu==null?"soluk":x.tuttu?"evet":"hayir")));
-    a.append(istatistik(m));
-    return a})));
+  s.append(el("p","Bir maça dokunursan o maçın bütün verilerini görürsün. \"Sonradan\" işaretli maçların tahmini maçtan sonra, yalnızca önceki günlerin verisiyle hesaplandı ve karneye sayılmaz.","soluk"));
+  const yarisma=[...new Set(d.maclar.map(m=>m.yarisma))];
+  yarisma.forEach(y=>{
+    s.append(el("h2",y));
+    d.maclar.filter(m=>m.yarisma===y).forEach(m=>{
+      const k=el("details","","kuponsatir mac"),sm=el("summary");
+      const tut=m.secimler.filter(x=>x.tuttu===true).length,say=m.secimler.filter(x=>x.tuttu!=null).length;
+      sm.append(el("span",m.ev+"  "+m.skor.join(" - ")+"  "+m.dep),el("span",m.iy?"İY "+m.iy.join("-"):"","soluk"),el("span",say?tut+"/"+say+" seçim":"","soluk"));
+      k.append(sm);
+      if(m.olaylar&&m.olaylar.length){
+        k.append(el("div","Maçın olayları","baslik"));
+        m.olaylar.forEach(o=>{
+          const ikon=o.tur==="gol"?"⚽":o.tur==="kirmizi"?"🟥":"🟨";
+          const ek=o.ek==="pen"?" (penaltı)":o.ek==="kk"?" (kendi kalesine)":"";
+          k.append(el("div",o.dk+"  "+ikon+" "+(o.oyuncu||"?")+ek+" · "+(o.takim==="ev"?m.ev:m.dep),"olay"));
+        });
+      }
+      k.append(el("div","Sistemin maç öncesi tahmini ("+(m.sonradan?"sonradan":"maç öncesi")+")","baslik"));
+      k.append(el("div","1: "+yuzde(m.p[0])+"  ·  X: "+yuzde(m.p[1])+"  ·  2: "+yuzde(m.p[2])+"  ·  favori "+(m.favori_tuttu?"tuttu":"tutmadı"),"yorum"));
+      m.secimler.forEach(x=>k.append(el("div",(x.tuttu==null?"? ":x.tuttu?"✓ ":"✗ ")+x.ad+" ("+yuzde(x.p)+")",x.tuttu==null?"soluk":x.tuttu?"evet":"hayir")));
+      k.append(el("div","Maç istatistikleri","baslik"),istatistikTablo(m));
+      s.append(k);
+    });
+  });
 }
 function ciz(){
   const gunler=[...new Set(veri.maclar.map(m=>gunu(m.zaman)))];

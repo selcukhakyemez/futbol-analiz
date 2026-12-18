@@ -434,12 +434,39 @@ def tahmin(o, yarisma, espn, modeller, maclar, adlar, sayac, oranlar):
     return mac
 
 
-def dunun_kontrolu(maclar, adlar, oranlar, gecmis, arsiv):
+def mac_ayrintisi(espn, kimlik, olay):
+    """Biten macin ilk yari skoru ve gol/kart olaylari (kaynakta varsa)."""
+    cikti = {"iy": None, "olaylar": []}
+    try:
+        ozet = json.loads(indir(f"{ESPN}/{espn}/summary?event={kimlik}"))
+        yar = ozet["header"]["competitions"][0]
+        t = {c["homeAway"]: c for c in yar["competitors"]}
+        try:
+            cikti["iy"] = [int(float(t[y]["linescores"][0]["displayValue"])) for y in ("home", "away")]
+        except Exception:
+            pass
+        ev_id = str(t["home"]["team"]["id"]) if "id" in t["home"]["team"] else str(t["home"].get("id"))
+        detay = yar.get("details") or (olay.get("competitions") or [{}])[0].get("details") or []
+        for d in detay:
+            tur = "gol" if d.get("scoringPlay") else "kirmizi" if d.get("redCard") else "sari" if d.get("yellowCard") else None
+            if not tur:
+                continue
+            kisi = (d.get("athletesInvolved") or [{}])[0].get("displayName") or ""
+            takim = "ev" if str(d.get("team", {}).get("id")) == ev_id else "dep"
+            ek = "pen" if d.get("penaltyKick") else "kk" if d.get("ownGoal") else ""
+            cikti["olaylar"].append({"dk": (d.get("clock") or {}).get("displayValue", ""), "tur": tur, "oyuncu": kisi, "takim": takim, "ek": ek})
+    except Exception as hata:
+        print(f"mac ayrintisi alinamadi {kimlik}: {hata}")
+    return cikti
+
+
+def dunun_kontrolu(maclar, adlar, oranlar, gecmis, arsiv, dun=None, hazir=None):
     """Dun (Turkiye saati) oynanan maclar. Kayitli tahmin yoksa yalnizca dunden onceki veriyle hesaplanir."""
     tr = dt.timezone(dt.timedelta(hours=3))
-    dun = SIMDI.astimezone(tr).date() - dt.timedelta(1)
+    dun = dun or SIMDI.astimezone(tr).date() - dt.timedelta(1)
+    hazir = hazir or {}
     onceki = [m for m in maclar if m["tarih"] < dun]
-    modeller = {k: Model(onceki, dun, k, yariomur=365, ceza=5.0) for k in OLCUTLER}
+    modeller = {}
     sayac = collections.Counter(t for m in onceki for t in (m["ev"], m["dep"]))
     csv_oran = {(m["yarisma"], m["ev"], m["dep"]): (m["oran"], m["oran25"]) for m in maclar if m["tarih"] >= dun - dt.timedelta(1)}
     liste = []
@@ -452,12 +479,16 @@ def dunun_kontrolu(maclar, adlar, oranlar, gecmis, arsiv):
             baslama = dt.datetime.fromisoformat(o["date"].replace("Z", "+00:00"))
             if o["status"]["type"]["name"] != "STATUS_FULL_TIME" or baslama.astimezone(tr).date() != dun:
                 continue
+            if kimlik in hazir and "olaylar" in hazir[kimlik]:  # onceden hesaplanmis, yeniden indirilmez
+                liste.append(hazir[kimlik]); continue
             ev_t, dep_t = takimlar(o)
             skor = [int(ev_t["score"]), int(dep_t["score"])]
             kayit = gecmis.get(kimlik)
             if kayit and kayit.get("secimler"):
                 p, secim, sonradan = kayit["p"], [dict(x) for x in kayit["secimler"]], False
             else:
+                if not modeller:
+                    modeller = {k: Model(onceki, dun, k, yariomur=365, ceza=5.0) for k in OLCUTLER}
                 mac = tahmin(o, yarisma, espn, modeller, onceki, adlar, sayac, {**oranlar, **csv_oran})
                 p, secim, sonradan = mac["piyasa"] or mac["model"], mac["secimler"], True
             deger = {"gol": skor, **mac_istatistigi(espn, kimlik)}
@@ -466,7 +497,9 @@ def dunun_kontrolu(maclar, adlar, oranlar, gecmis, arsiv):
                 x["tuttu"] = None if sonuc is None else bool(sonuc)
             gercek = 0 if skor[0] > skor[1] else 1 if skor[0] == skor[1] else 2
             ev_adi, dep_adi = ev_t["team"]["displayName"], dep_t["team"]["displayName"]
-            liste.append({"zaman": o["date"], "yarisma": YARISMA_ADI[yarisma], "ev": TURKCE.get(ev_adi, ev_adi),
+            ayrinti = mac_ayrintisi(espn, kimlik, o)
+            liste.append({"id": kimlik, "iy": ayrinti["iy"], "olaylar": ayrinti["olaylar"],
+                          "zaman": o["date"], "yarisma": YARISMA_ADI[yarisma], "ev": TURKCE.get(ev_adi, ev_adi),
                           "dep": TURKCE.get(dep_adi, dep_adi), "skor": skor, "p": p, "secimler": secim,
                           "favori_tuttu": int(np.argmax(p)) == gercek, "sonradan": sonradan,
                           "ist": arsiv.get(kimlik, {}).get("ist", {})})
@@ -474,6 +507,27 @@ def dunun_kontrolu(maclar, adlar, oranlar, gecmis, arsiv):
     degerli = [x for g in liste for x in g["secimler"] if x["tuttu"] is not None]
     return {"tarih": dun.isoformat(), "maclar": liste, "favori": [sum(g["favori_tuttu"] for g in liste), len(liste)],
             "secim": [sum(x["tuttu"] for x in degerli), len(degerli)]}
+
+
+def sonuclari_guncelle(maclar, adlar, oranlar, gecmis, arsiv):
+    """Bugun, dun ve son 5 gunde eksik kalan gunlerin sonuclari; data/sonuclar.json'da birikir (14 gun)."""
+    yol = KOK / "data" / "sonuclar.json"
+    kayit = json.loads(yol.read_text(encoding="utf-8")) if yol.exists() else {}
+    bugun = SIMDI.astimezone(TR).date()
+    for fark in range(6):
+        gun = bugun - dt.timedelta(fark)
+        anahtar = gun.isoformat()
+        if fark > 1 and anahtar in kayit and all("olaylar" in m for m in kayit[anahtar]["maclar"]):
+            continue  # eski gunler bir kez hesaplanir
+        hazir = {m["id"]: m for m in kayit.get(anahtar, {}).get("maclar", []) if "id" in m}
+        try:
+            kayit[anahtar] = dunun_kontrolu(maclar, adlar, oranlar, gecmis, arsiv, gun, hazir)
+        except Exception as hata:
+            print(f"sonuclar {anahtar} hesaplanamadi: {hata}")
+    for g in sorted(kayit)[:-14]:
+        del kayit[g]
+    yol.write_text(json.dumps(kayit, ensure_ascii=False), encoding="utf-8")
+    return {g: v for g, v in kayit.items() if v["maclar"]}
 
 
 def adaylar(mac):
@@ -716,10 +770,12 @@ def main():
     degerli = [x for g in biten for x in g.get("secimler", []) if x.get("tuttu") is not None]
     liste.sort(key=lambda m: (m["zaman"], m["yarisma"]))
     kupon_kaydi = kuponlari_kaydet(liste)
+    sonuclar = sonuclari_guncelle(maclar, adlar, oranlar, gecmis, arsiv)
     (KOK / "docs").mkdir(exist_ok=True)
     (KOK / "docs" / "veri.json").write_text(json.dumps(
         {"guncelleme": SIMDI.isoformat(timespec="minutes"), "maclar": liste,
-         "dun": dunun_kontrolu(maclar, adlar, oranlar, gecmis, arsiv),
+         "dun": sonuclar.get((BUGUN_TR - dt.timedelta(1)).isoformat()),
+         "sonuclar": sonuclar,
          "sirada": siradaki_maclar(liste), "kuponlar": kupon_kaydi["bugun"], "kupon_tarihi": kupon_kaydi["tarih"],
          "kupon_karne": kupon_kaydi["karne"],
          "karne": {"toplam": len(biten), "isabet": isabet, "son": biten[:30],
