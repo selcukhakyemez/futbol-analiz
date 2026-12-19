@@ -14,9 +14,9 @@ EK_LIGLER = ["E1", "I2", "D2", "F2", "SP2", "N1", "P1", "B1", "SC0", "G1"]
 YENI_LIGLER = ["DNK", "NOR", "SWE", "SWZ", "AUT", "POL", "ROU", "FIN", "IRL"]
 LIGLER = ANA_LIGLER + EK_LIGLER + YENI_LIGLER
 KUPALAR = ["uefa.champions", "uefa.europa", "uefa.europa.conf"]
-OLCUTLER = ["gol", "korner", "sut", "isabet", "sari"]
+OLCUTLER = ["gol", "korner", "sut", "isabet", "sari", "faul"]
 FD = {"gol": ("FTHG", "FTAG"), "korner": ("HC", "AC"), "sut": ("HS", "AS"),
-      "isabet": ("HST", "AST"), "sari": ("HY", "AY")}
+      "isabet": ("HST", "AST"), "sari": ("HY", "AY"), "faul": ("HF", "AF")}
 # ESPN adi -> football-data adi
 ADLAR = {"AC Milan": "Milan", "AFC Bournemouth": "Bournemouth", "AS Monaco": "Monaco", "AS Roma": "Roma",
          "Athletic Club": "Ath Bilbao", "Atlético Madrid": "Ath Madrid", "Bayer Leverkusen": "Leverkusen",
@@ -106,7 +106,7 @@ def maclari_oku():
                      "ev": ADLAR.get(s["ev"], s["ev"]), "dep": ADLAR.get(s["dep"], s["dep"]),
                      "tarafsiz": s["tarafsiz"] == "1"}
                 for olcut in OLCUTLER:
-                    m[olcut] = (sayi(s["ev" + olcut]), sayi(s["dep" + olcut]))
+                    m[olcut] = (sayi(s.get("ev" + olcut)), sayi(s.get("dep" + olcut)))
                 m["oran"] = tuple(sayi(s[k]) for k in ("oran1", "oranx", "oran2"))
                 m["kapanis"] = m["oran"]
                 m["oran25"] = (np.nan, np.nan)
@@ -243,6 +243,12 @@ def _parca(pazar, k, deger):
         return sum(v) >= int(k)
     if pazar in ("tsut", "tisabet"):  # takim sutu / isabetli sutu, k = "ev:11" -> ev en az 11
         v = deger.get("sut" if pazar == "tsut" else "isabet")
+        if v is None or np.isnan(v).any():
+            return None
+        taraf, n = k.split(":")
+        return v[0 if taraf == "ev" else 1] >= int(n)
+    if pazar == "tfaul":  # takim fauli, k = "ev:12"
+        v = deger.get("faul")
         if v is None or np.isnan(v).any():
             return None
         taraf, n = k.split(":")
