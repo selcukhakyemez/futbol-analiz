@@ -541,14 +541,14 @@ def sonuclari_guncelle(maclar, adlar, oranlar, gecmis, arsiv):
 
 
 def adaylar(mac):
-    """Bir macin kupona girebilecek butun secenekleri: maç sonucu, 2,5 gol, karsilikli gol, sut, isabetli sut, sari kart."""
+    """Bir macin kupona girebilecek butun secenekleri (Turkiye'deki bahis sitelerinde olmayan sut pazarlari haric)."""
     p = mac["piyasa"] or mac["model"]
     liste = []
     for i, ad in enumerate([f"{mac['ev']} kazanır", "Beraberlik", f"{mac['dep']} kazanır"]):
         gercek = mac["oran"] is not None
         liste.append(("ms", i, ad, float(p[i]), mac["oran"][i] if gercek else 1 / p[i], gercek))
     p25 = mac["ust25_piyasa"] if mac["ust25_piyasa"] is not None else mac["ust25"]
-    for pazar, ust in [("gol25", p25), ("kg", mac["kg"]), *[(k, mac["ust"][k][1]) for k in CIZGILER if k in mac["ust"]]]:
+    for pazar, ust in [("gol25", p25), ("kg", mac["kg"]), *[(k, mac["ust"][k][1]) for k in CIZGILER if k in mac["ust"] and k not in BAHISTE_YOK]]:
         for taraf, olasilik in ((0, ust), (1, 1 - ust)):
             gercek = pazar == "gol25" and mac.get("oran25") is not None and mac["ust25_piyasa"] is not None
             oran = mac["oran25"][taraf] if gercek else 1 / olasilik

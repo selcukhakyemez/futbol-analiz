@@ -215,12 +215,16 @@ SECIM_ADI = {"gol25": ("2,5 gol üstü", "2,5 gol altı"), "kg": ("Karşılıkl�
              "sari": ("3,5 sarı kart üstü", "3,5 sarı kart altı")}
 
 
+# Turkiye'deki resmi bahis sitelerinde bulunmayan pazarlar: analizde gosterilir, secim ve kuponlara girmez
+BAHISTE_YOK = {"sut", "isabet"}
+
+
 def en_iyi_uc(sonuc_p, ust25, kg, ust):
     """Her pazardan olasi tarafi alir, en yuksek uc olasiligi dondurur.
     Korner sinamada cok zayif kaldigi icin listeye girmez."""
     i = int(np.argmax(sonuc_p))
     adaylar = [("ms", i, float(sonuc_p[i]))]
-    for pazar, p in [("gol25", ust25), ("kg", kg), *[(k, ust[k]) for k in CIZGILER if k in ust]]:
+    for pazar, p in [("gol25", ust25), ("kg", kg), *[(k, ust[k]) for k in CIZGILER if k in ust and k not in BAHISTE_YOK]]:
         adaylar.append((pazar, 0 if p >= 0.5 else 1, float(max(p, 1 - p))))
     return sorted(adaylar, key=lambda a: -a[2])[:3]
 
