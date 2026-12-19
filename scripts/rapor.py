@@ -581,7 +581,7 @@ def adaylar(mac):
     for tur, anahtar, etiket in (("tsut", "takim_sut", "şut"), ("tisabet", "takim_isabet", "isabetli şut")):
         for t, adi in (("ev", mac["ev"]), ("dep", mac["dep"])):
             for n, p in (mac.get(anahtar) or {}).get(t, {}).items():
-                if 0.10 <= p <= 0.92:
+                if 0.10 <= p <= 0.77:  # çok kesin seçimlerin oranı değersiz
                     liste.append(("kombine", [[tur, f"{t}:{n}"]], f"{adi} {n}+ {etiket}", float(p), 1 / p, False))
     for c, p in (mac.get("korner_ust") or {}).items():
         for taraf, olasilik, ad in (("u", p, f"{c.replace('.', ',')} korner üstü"), ("a", 1 - p, f"{c.replace('.', ',')} korner altı")):
