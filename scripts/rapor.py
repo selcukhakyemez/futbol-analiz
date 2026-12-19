@@ -424,6 +424,7 @@ def tahmin(o, yarisma, espn, modeller, maclar, adlar, sayac, oranlar):
            "ev_ozet": takim_ozeti(maclar, ev), "dep_ozet": takim_ozeti(maclar, dep),
            "aralarinda": aralarinda(maclar, ev, dep),
            "derbi": frozenset((ev, dep)) in DERBI,
+           "isabet_ust": {str(n): round(isabet_olasiligi(modeller["isabet"], sum(beklenen["isabet"]), n), 3) for n in (12, 13, 14, 15)},
            "az_veri": [a for a, t in ((ev_adi, ev), (dep_adi, dep)) if sayac[t] < 20],
            "kombine": [{"ad": kombine_adi(pc, *gosterilen), "p": round(p, 3), "parcalar": pc} for p, pc in kombine],
            "iy": {"ms": [round(iy[k], 3) for k in "1X2"], "gol05": round(iy["05u"], 3),
@@ -540,6 +541,13 @@ def sonuclari_guncelle(maclar, adlar, oranlar, gecmis, arsiv):
     return {g: v for g, v in kayit.items() if v["maclar"]}
 
 
+def isabet_olasiligi(model, toplam, n):
+    """Maç toplami en az n isabetli sut. Sinamada ortalamada tutarli, ama %30 ustu tahminler 4-14 puan fazla
+    cikti; bu yuzden ust uc kirpilir."""
+    p = model.ust(toplam, n - 0.5)
+    return p if p < 0.30 else 0.30 + (p - 0.30) * 0.6
+
+
 def adaylar(mac):
     """Bir macin kupona girebilecek butun secenekleri (Turkiye'deki bahis sitelerinde olmayan sut pazarlari haric)."""
     p = mac["piyasa"] or mac["model"]
@@ -554,6 +562,9 @@ def adaylar(mac):
             oran = mac["oran25"][taraf] if gercek else 1 / olasilik
             liste.append((pazar, taraf, SECIM_ADI[pazar][taraf], float(olasilik), oran, gercek))
     gosterilen = (mac["ev"], mac["dep"])
+    for n, p in (mac.get("isabet_ust") or {}).items():
+        if p >= 0.10:
+            liste.append(("kombine", [["isabet", n]], f"{n}+ isabetli şut (maç toplamı)", float(p), 1 / p, False))
     for k in mac.get("kombine", []):
         liste.append(("kombine", k["parcalar"], k["ad"], k["p"], 1 / k["p"], False))
     iy = mac.get("iy")
@@ -570,6 +581,9 @@ def neden(mac, pazar, taraf):  # kombine icin taraf = parca listesi
     """Secimin gerekcesini maçin kendi verilerinden yazar."""
     b, ev, dep = mac["beklenen"], mac["ev"], mac["dep"]
     if pazar == "kombine":
+        if taraf[0][0] == "isabet":
+            return (f"Maç için beklenen toplam isabetli şut {sum(b['isabet']):.1f}; {taraf[0][1]} ve üzeri nadir bir sonuçtur. "
+                    "Olasılık modelden, bahis oranı yoktur; yüksek tahminler geçmişte biraz abartılı çıktığı için kırpıldı.")
         if any(p == "iy" for p, _ in taraf):
             return (f"Beklenen goller {ev} {b['gol'][0]:.1f}, {dep} {b['gol'][1]:.1f}; golların yaklaşık %45'i ilk yarıda atılıyor. "
                     "İlk yarı olasılığı lig verisinden tahmin edilir, bahis oranı yoktur.")
@@ -610,7 +624,7 @@ def kuponlari_yap(liste, kapsam="3gun"):
     tum = [(m, adaylar(m)) for m in uygun]
     planlar = [("Az riskli", "Her maçtan olasılığı en yüksek seçim.", lambda a: -a[3], lambda a: a[3] >= 0.62),
                ("Orta riskli", "Olasılığı makul, oranı biraz daha yüksek seçimler.", lambda a: -a[3], lambda a: 0.52 <= a[3] < 0.66 and a[4] >= 1.45),
-               ("Riskli", "Olasılığı düşük ama oranı yüksek seçimler.", lambda a: -a[3], lambda a: a[0] in ("ms", "gol25", "kg") and 0.28 <= a[3] < 0.50 and a[4] >= 2.0)]
+               ("Riskli", "Olasılığı düşük ama oranı yüksek seçimler.", lambda a: -a[3], lambda a: (a[0] in ("ms", "gol25", "kg") or (a[0] == "kombine" and a[1][0][0] == "isabet")) and 0.28 <= a[3] < 0.50 and a[4] >= 2.0)]
     kullanilan, kuponlar = set(), []
     for ad, aciklama, sirala, kosul in planlar:
         secilen = kupon_sec(tum, kullanilan, sirala, kosul)

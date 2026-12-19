@@ -236,6 +236,11 @@ def _parca(pazar, k, deger):
         return MS_SECIMLERI[k][1](a, b)
     if pazar == "gol":
         return GOL_SECIMLERI[k][1](a, b)
+    if pazar == "isabet":  # maç toplami isabetli sut, k = en az kac (12+, 13+ ...)
+        v = deger.get("isabet")
+        if v is None or np.isnan(v).any():
+            return None
+        return sum(v) >= int(k)
     if pazar == "ms_tam":
         return {"1": a > b, "X": a == b, "2": a < b}[k]
     if pazar == "iy":
