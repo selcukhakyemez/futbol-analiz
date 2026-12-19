@@ -7,7 +7,7 @@ on:
         description: "Kapiyi dene (1)"
         default: ""
   schedule:
-    - cron: "47 2 * * *"   # yedek: GitHub zamanlayicisi bazen calistirmayi atlar/geciktirir
+    - cron: "7,37 3-9 * * *"  # sabah yedegi: veri 4 saatten eskiyse calisir (GitHub zamanlayicisi bazen atliyor)
     - cron: "17 5 * * *"   # Turkiye saatiyle 08:17
     - cron: "47 6 * * *"   # yedek (09:47)
     - cron: "17 8 * * *"   # yedek (11:17)
