@@ -161,7 +161,7 @@ function kart(m,tam){
   d.append(el("div","Gol","baslik"),tablo(["Pazar","Olasılık"],[["2,5 üst (model)",yuzde(m.ust25)],["2,5 üst (piyasa)",m.ust25_piyasa==null?"–":yuzde(m.ust25_piyasa)],["Karşılıklı gol",yuzde(m.kg)],["Olası skorlar",m.skorlar.map(s=>s[0]+" ("+yuzde(s[1])+")").join(", ")]]));
   const adlar={gol:"Gol",korner:"Korner",sut:"Şut",isabet:"İsabetli şut",sari:"Sarı kart",faul:"Faul"};
   d.append(el("div","Maç beklentisi","baslik"),tablo(["",m.ev,m.dep,"Toplam üst"],Object.entries(adlar).map(([k,ad])=>
-    [ad,m.beklenen[k][0],m.beklenen[k][1],m.ust[k]?m.ust[k][0].toLocaleString("tr-TR")+": "+yuzde(m.ust[k][1]):"–"])));
+    m.beklenen[k]?[ad,m.beklenen[k][0],m.beklenen[k][1],m.ust[k]?m.ust[k][0].toLocaleString("tr-TR")+": "+yuzde(m.ust[k][1]):"–"]:[ad,"–","–","–"])));
   d.append(el("small","Korner tahmini zayıf olduğu için en iyi 3 seçime alınmaz."));
   const o=(z,k)=>z.ort[k]?z.ort[k][0]+" / "+z.ort[k][1]:"–";
   d.append(el("div","Son 10 maç (yaptığı / yediği)","baslik"),tablo(["",m.ev,m.dep],[["Son 5 (G/B/M, sağdaki en yeni)",m.ev_ozet.form||"–",m.dep_ozet.form||"–"],...Object.entries(adlar).map(([k,ad])=>[ad,o(m.ev_ozet,k),o(m.dep_ozet,k)])]));
