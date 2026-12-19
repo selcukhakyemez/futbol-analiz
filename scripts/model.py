@@ -241,6 +241,17 @@ def _parca(pazar, k, deger):
         if v is None or np.isnan(v).any():
             return None
         return sum(v) >= int(k)
+    if pazar in ("tsut", "tisabet"):  # takim sutu / isabetli sutu, k = "ev:11" -> ev en az 11
+        v = deger.get("sut" if pazar == "tsut" else "isabet")
+        if v is None or np.isnan(v).any():
+            return None
+        taraf, n = k.split(":")
+        return v[0 if taraf == "ev" else 1] >= int(n)
+    if pazar == "korner":  # mac korneri, k = "9.5u" / "9.5a"
+        v = deger.get("korner")
+        if v is None or np.isnan(v).any():
+            return None
+        return (sum(v) > float(k[:-1])) == (k[-1] == "u")
     if pazar == "ms_tam":
         return {"1": a > b, "X": a == b, "2": a < b}[k]
     if pazar == "iy":

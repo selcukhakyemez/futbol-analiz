@@ -1,1 +1,1901 @@
-{"2026-12-15": [{"ad": "Az riskli", "aciklama": "Her maçtan olasılığı en yüksek seçim.", "havuz": 8, "olasilik": 0.2934, "oran": 3.11, "gercek_oran": false, "secimler": [{"zaman": "2026-12-18T19:30Z", "yarisma": "Almanya Bundesliga", "ev": "Bayern Munich", "dep": "Werder Bremen", "ad": "24,5 şut üstü", "p": 0.861, "oran": 1.16, "gercek_oran": false, "id": "401884700", "espn": "ger.1", "pazar": "sut", "taraf": 0, "neden": "Maç için beklenen toplam şut 31.5 (çizgi 24,5). Son 5 maç: Bayern Munich MBGMM, Werder Bremen MGBMM.", "skor": [2, 0], "tuttu": true}, {"zaman": "2026-12-17T20:00Z", "yarisma": "Konferans Ligi", "ev": "Ajax Amsterdam", "dep": "Getafe", "ad": "3,5 sarı kart üstü", "p": 0.802, "oran": 1.25, "gercek_oran": false, "id": "401915731", "espn": "uefa.europa.conf", "pazar": "sari", "taraf": 0, "neden": "Maç için beklenen toplam sarı kart 5.5 (çizgi 3,5). Son 5 maç: Ajax Amsterdam GBGMG, Getafe MBMGM.", "skor": [1, 2], "tuttu": true}, {"zaman": "2026-12-18T17:30Z", "yarisma": "İtalya Serie A", "ev": "Frosinone", "dep": "Lazio", "ad": "24,5 şut üstü", "p": 0.781, "oran": 1.28, "gercek_oran": false, "id": "401875016", "espn": "ita.1", "pazar": "sut", "taraf": 0, "neden": "Maç için beklenen toplam şut 29.5 (çizgi 24,5). Son 5 maç: Frosinone MMGBG, Lazio BGGBG.", "skor": [2, 6], "tuttu": true}, {"zaman": "2026-12-18T17:00Z", "yarisma": "Süper Lig", "ev": "Kasımpaşa", "dep": "Fenerbahçe", "ad": "3,5 sarı kart üstü", "p": 0.763, "oran": 1.31, "gercek_oran": false, "id": "401888219", "espn": "tur.1", "pazar": "sari", "taraf": 0, "neden": "Maç için beklenen toplam sarı kart 5.2 (çizgi 3,5). Son 5 maç: Kasımpaşa GGMBG, Fenerbahçe GGBBG.", "skor": [0, 0], "tuttu": true}, {"zaman": "2026-12-18T19:45Z", "yarisma": "İtalya Serie A", "ev": "Lecce", "dep": "Internazionale", "ad": "Internazionale kazanır", "p": 0.713, "oran": 1.28, "gercek_oran": true, "id": "401874996", "espn": "ita.1", "pazar": "ms", "taraf": 2, "neden": "Olasılık oranlartan, modelin hesabı %70. Son 5 maç: Lecce BMMGM, Internazionale GGBMB.", "skor": [1, 5], "tuttu": true}]}, {"ad": "Orta riskli", "aciklama": "Olasılığı makul, oranı biraz daha yüksek seçimler.", "havuz": 8, "olasilik": 0.0861, "oran": 10.8, "gercek_oran": false, "secimler": [{"zaman": "2026-12-18T17:00Z", "yarisma": "Süper Lig", "ev": "Kasımpaşa", "dep": "Fenerbahçe", "ad": "Fenerbahçe kazanır", "p": 0.637, "oran": 1.46, "gercek_oran": true, "id": "401888219", "espn": "tur.1", "pazar": "ms", "taraf": 2, "neden": "Olasılık oranlartan, modelin hesabı %56. Son 5 maç: Kasımpaşa GGMBG, Fenerbahçe GGBBG.", "skor": [0, 0], "tuttu": false}, {"zaman": "2026-12-17T20:00Z", "yarisma": "Konferans Ligi", "ev": "Ajax Amsterdam", "dep": "Getafe", "ad": "24,5 şut altı", "p": 0.622, "oran": 1.61, "gercek_oran": false, "id": "401915731", "espn": "uefa.europa.conf", "pazar": "sut", "taraf": 1, "neden": "Maç için beklenen toplam şut 23.0 (çizgi 24,5). Son 5 maç: Ajax Amsterdam GBGMG, Getafe MBMGM.", "skor": [1, 2], "tuttu": false}, {"zaman": "2026-12-18T19:45Z", "yarisma": "İtalya Serie A", "ev": "Lecce", "dep": "Internazionale", "ad": "3,5 sarı kart altı", "p": 0.613, "oran": 1.63, "gercek_oran": false, "id": "401874996", "espn": "ita.1", "pazar": "sari", "taraf": 1, "neden": "Maç için beklenen toplam sarı kart 3.2 (çizgi 3,5). Son 5 maç: Lecce BMMGM, Internazionale GGBMB.", "skor": [1, 5], "tuttu": true}, {"zaman": "2026-12-18T19:30Z", "yarisma": "Almanya Bundesliga", "ev": "Bayern Munich", "dep": "Werder Bremen", "ad": "Karşılıklı gol var", "p": 0.6, "oran": 1.67, "gercek_oran": false, "id": "401884700", "espn": "ger.1", "pazar": "kg", "taraf": 0, "neden": "Beklenen goller Bayern Munich 3.5, Werder Bremen 1.0. Son 5 maç: Bayern Munich MBGMM, Werder Bremen MGBMM.", "skor": [2, 0], "tuttu": false}, {"zaman": "2026-12-17T20:00Z", "yarisma": "Konferans Ligi", "ev": "Pafos", "dep": "Heart of Midlothian", "ad": "24,5 şut üstü", "p": 0.591, "oran": 1.69, "gercek_oran": false, "id": "401915617", "espn": "uefa.europa.conf", "pazar": "sut", "taraf": 0, "neden": "Maç için beklenen toplam şut 26.1 (çizgi 24,5). Son 5 maç: Pafos MBMMG, Heart of Midlothian GGGGG.", "skor": [0, 2], "tuttu": true}]}, {"ad": "Riskli", "aciklama": "Olasılığı düşük ama oranı yüksek seçimler.", "havuz": 8, "olasilik": 0.023, "oran": 39.81, "gercek_oran": false, "secimler": [{"zaman": "2026-12-17T20:00Z", "yarisma": "Konferans Ligi", "ev": "Pafos", "dep": "Heart of Midlothian", "ad": "Karşılıklı gol var", "p": 0.499, "oran": 2.0, "gercek_oran": false, "id": "401915617", "espn": "uefa.europa.conf", "pazar": "kg", "taraf": 0, "neden": "Beklenen goller Pafos 1.5, Heart of Midlothian 1.0. Son 5 maç: Pafos MBMMG, Heart of Midlothian GGGGG.", "skor": [0, 2], "tuttu": false}, {"zaman": "2026-12-17T20:00Z", "yarisma": "Konferans Ligi", "ev": "Red Star Belgrade", "dep": "Trabzonspor", "ad": "2,5 gol üstü", "p": 0.487, "oran": 2.05, "gercek_oran": false, "id": "401915622", "espn": "uefa.europa.conf", "pazar": "gol25", "taraf": 0, "neden": "Maç için beklenen toplam gol 2.6 (çizgi 2,5). Son 5 maç: Red Star Belgrade MBGBG, Trabzonspor GGGGM.", "skor": [2, 1], "tuttu": true}, {"zaman": "2026-12-17T20:00Z", "yarisma": "Konferans Ligi", "ev": "Panathinaikos", "dep": "Brighton & Hove Albion", "ad": "2,5 gol altı", "p": 0.481, "oran": 2.08, "gercek_oran": false, "id": "401915616", "espn": "uefa.europa.conf", "pazar": "gol25", "taraf": 1, "neden": "Maç için beklenen toplam gol 2.8 (çizgi 2,5). Son 5 maç: Panathinaikos MGGMG, Brighton & Hove Albion MBBBG.", "skor": [1, 1], "tuttu": true}, {"zaman": "2026-12-18T19:45Z", "yarisma": "İtalya Serie A", "ev": "Lecce", "dep": "Internazionale", "ad": "Karşılıklı gol var", "p": 0.462, "oran": 2.16, "gercek_oran": false, "id": "401874996", "espn": "ita.1", "pazar": "kg", "taraf": 0, "neden": "Beklenen goller Lecce 0.7, Internazionale 2.2. Son 5 maç: Lecce BMMGM, Internazionale GGBMB.", "skor": [1, 5], "tuttu": true}, {"zaman": "2026-12-18T17:30Z", "yarisma": "İtalya Serie A", "ev": "Frosinone", "dep": "Lazio", "ad": "Lazio kazanır", "p": 0.426, "oran": 2.15, "gercek_oran": true, "id": "401875016", "espn": "ita.1", "pazar": "ms", "taraf": 2, "neden": "Olasılık oranlartan, modelin hesabı %46. Son 5 maç: Frosinone MMGBG, Lazio BGGBG.", "skor": [2, 6], "tuttu": true}]}], "2026-12-16": [{"ad": "Az riskli", "aciklama": "Her maçtan olasılığı en yüksek seçim.", "havuz": 31, "olasilik": 0.429, "oran": 2.23, "gercek_oran": false, "secimler": [{"zaman": "2026-12-17T20:00Z", "yarisma": "Konferans Ligi", "ev": "Atalanta", "dep": "Mjällby AIF", "ad": "24,5 şut üstü", "p": 0.863, "oran": 1.16, "gercek_oran": false, "id": "401915626", "espn": "uefa.europa.conf", "pazar": "sut", "taraf": 0, "neden": "Maç için beklenen toplam şut 31.6 (çizgi 24,5). Son 5 maç: Atalanta GGBGG, Mjällby AIF BBMMM.", "skor": [4, 0], "tuttu": true}, {"zaman": "2026-12-18T19:30Z", "yarisma": "Almanya Bundesliga", "ev": "Bayern Munich", "dep": "Werder Bremen", "ad": "İlk yarıda gol var", "p": 0.863, "oran": 1.16, "gercek_oran": false, "id": "401884700", "espn": "ger.1", "pazar": "kombine", "taraf": [["iy", "05u"]], "neden": "Beklenen goller Bayern Munich 3.5, Werder Bremen 1.0; golların yaklaşık %45'i ilk yarıda atılıyor. İlk yarı olasılığı lig verisinden tahmin edilir, bahis oranı yoktur.", "skor": [2, 0], "tuttu": true}, {"zaman": "2026-12-19T20:00Z", "yarisma": "İspanya La Liga", "ev": "Barcelona", "dep": "Real Sociedad", "ad": "İlk yarıda gol var", "p": 0.856, "oran": 1.17, "gercek_oran": false, "id": "401882762", "espn": "esp.1", "pazar": "kombine", "taraf": [["iy", "05u"]], "neden": "Beklenen goller Barcelona 3.3, Real Sociedad 1.0; golların yaklaşık %45'i ilk yarıda atılıyor. İlk yarı olasılığı lig verisinden tahmin edilir, bahis oranı yoktur."}, {"zaman": "2026-12-17T20:00Z", "yarisma": "Konferans Ligi", "ev": "FC Nordsjælland", "dep": "KuPS Kuopio", "ad": "FC Nordsjælland kazanır", "p": 0.839, "oran": 1.14, "gercek_oran": true, "id": "401915729", "espn": "uefa.europa.conf", "pazar": "ms", "taraf": 0, "neden": "Olasılık oranlartan, modelin hesabı %78. Son 5 maç: FC Nordsjælland GGMBG, KuPS Kuopio MBMMM.", "skor": [5, 1], "tuttu": true}, {"zaman": "2026-12-17T20:00Z", "yarisma": "Konferans Ligi", "ev": "Ajax Amsterdam", "dep": "Getafe", "ad": "3,5 sarı kart üstü", "p": 0.802, "oran": 1.25, "gercek_oran": false, "id": "401915731", "espn": "uefa.europa.conf", "pazar": "sari", "taraf": 0, "neden": "Maç için beklenen toplam sarı kart 5.5 (çizgi 3,5). Son 5 maç: Ajax Amsterdam GBGMG, Getafe MBMGM.", "skor": [1, 2], "tuttu": true}]}, {"ad": "Orta riskli", "aciklama": "Olasılığı makul, oranı biraz daha yüksek seçimler.", "havuz": 31, "olasilik": 0.1217, "oran": 7.89, "gercek_oran": false, "secimler": [{"zaman": "2026-12-19T10:30Z", "yarisma": "Süper Lig", "ev": "Konyaspor", "dep": "Eyüpspor", "ad": "İlk yarıda gol var", "p": 0.659, "oran": 1.52, "gercek_oran": false, "id": "401888217", "espn": "tur.1", "pazar": "kombine", "taraf": [["iy", "05u"]], "neden": "Beklenen goller Konyaspor 1.6, Eyüpspor 0.8; golların yaklaşık %45'i ilk yarıda atılıyor. İlk yarı olasılığı lig verisinden tahmin edilir, bahis oranı yoktur."}, {"zaman": "2026-12-18T19:30Z", "yarisma": "Almanya Bundesliga", "ev": "Bayern Munich", "dep": "Werder Bremen", "ad": "İlk yarı Bayern Munich önde", "p": 0.658, "oran": 1.52, "gercek_oran": false, "id": "401884700", "espn": "ger.1", "pazar": "kombine", "taraf": [["iy", "1"]], "neden": "Beklenen goller Bayern Munich 3.5, Werder Bremen 1.0; golların yaklaşık %45'i ilk yarıda atılıyor. İlk yarı olasılığı lig verisinden tahmin edilir, bahis oranı yoktur.", "skor": [2, 0], "tuttu": true}, {"zaman": "2026-12-17T20:00Z", "yarisma": "Konferans Ligi", "ev": "FC Nordsjælland", "dep": "KuPS Kuopio", "ad": "Karşılıklı gol yok", "p": 0.656, "oran": 1.52, "gercek_oran": false, "id": "401915729", "espn": "uefa.europa.conf", "pazar": "kg", "taraf": 1, "neden": "Beklenen goller FC Nordsjælland 2.3, KuPS Kuopio 0.5. Son 5 maç: FC Nordsjælland GGMBG, KuPS Kuopio MBMMM.", "skor": [5, 1], "tuttu": false}, {"zaman": "2026-12-19T13:00Z", "yarisma": "İspanya La Liga", "ev": "Sevilla", "dep": "Racing Santander", "ad": "8,5 isabetli şut üstü", "p": 0.655, "oran": 1.53, "gercek_oran": false, "id": "401882758", "espn": "esp.1", "pazar": "isabet", "taraf": 0, "neden": "Maç için beklenen toplam isabetli şut 9.9 (çizgi 8,5). Son 5 maç: Sevilla BBGGB, Racing Santander GGGMB."}, {"zaman": "2026-12-17T20:00Z", "yarisma": "Konferans Ligi", "ev": "Ajax Amsterdam", "dep": "Getafe", "ad": "Ajax Amsterdam kazanır", "p": 0.653, "oran": 1.47, "gercek_oran": true, "id": "401915731", "espn": "uefa.europa.conf", "pazar": "ms", "taraf": 0, "neden": "Olasılık oranlartan, modelin hesabı %55. Son 5 maç: Ajax Amsterdam GBGMG, Getafe MBMGM.", "skor": [1, 2], "tuttu": false}]}, {"ad": "Riskli", "aciklama": "Olasılığı düşük ama oranı yüksek seçimler.", "havuz": 31, "olasilik": 0.0268, "oran": 35.34, "gercek_oran": false, "secimler": [{"zaman": "2026-12-19T16:00Z", "yarisma": "Süper Lig", "ev": "Galatasaray", "dep": "Alanyaspor", "ad": "Karşılıklı gol var", "p": 0.498, "oran": 2.01, "gercek_oran": false, "id": "401888216", "espn": "tur.1", "pazar": "kg", "taraf": 0, "neden": "Beklenen goller Galatasaray 2.6, Alanyaspor 0.8. Son 5 maç: Galatasaray GBGBG, Alanyaspor MMMBM."}, {"zaman": "2026-12-17T20:00Z", "yarisma": "Konferans Ligi", "ev": "Pafos", "dep": "Heart of Midlothian", "ad": "Karşılıklı gol var", "p": 0.497, "oran": 2.01, "gercek_oran": false, "id": "401915617", "espn": "uefa.europa.conf", "pazar": "kg", "taraf": 0, "neden": "Beklenen goller Pafos 1.5, Heart of Midlothian 1.0. Son 5 maç: Pafos MBMMG, Heart of Midlothian GGGGG.", "skor": [0, 2], "tuttu": false}, {"zaman": "2026-12-17T20:00Z", "yarisma": "Konferans Ligi", "ev": "Red Star Belgrade", "dep": "Trabzonspor", "ad": "2,5 gol üstü", "p": 0.495, "oran": 2.02, "gercek_oran": false, "id": "401915622", "espn": "uefa.europa.conf", "pazar": "gol25", "taraf": 0, "neden": "Maç için beklenen toplam gol 2.7 (çizgi 2,5). Son 5 maç: Red Star Belgrade MBGBG, Trabzonspor GGGGM.", "skor": [2, 1], "tuttu": true}, {"zaman": "2026-12-17T20:00Z", "yarisma": "Konferans Ligi", "ev": "FC Nordsjælland", "dep": "KuPS Kuopio", "ad": "2,5 gol altı", "p": 0.485, "oran": 2.06, "gercek_oran": false, "id": "401915729", "espn": "uefa.europa.conf", "pazar": "gol25", "taraf": 1, "neden": "Maç için beklenen toplam gol 2.8 (çizgi 2,5). Son 5 maç: FC Nordsjælland GGMBG, KuPS Kuopio MBMMM.", "skor": [5, 1], "tuttu": false}, {"zaman": "2026-12-19T15:15Z", "yarisma": "İspanya La Liga", "ev": "Valencia", "dep": "Espanyol", "ad": "Valencia kazanır", "p": 0.451, "oran": 2.1, "gercek_oran": true, "id": "401882757", "espn": "esp.1", "pazar": "ms", "taraf": 0, "neden": "Olasılık oranlartan, modelin hesabı %42. Son 5 maç: Valencia MGBGB, Espanyol BGBBB."}]}], "2026-12-17": [{"ad": "Az riskli", "aciklama": "Her maçtan olasılığı en yüksek seçim.", "havuz": 50, "olasilik": 0.4416, "oran": 2.15, "gercek_oran": false, "secimler": [{"zaman": "2026-12-18T19:30Z", "yarisma": "Almanya Bundesliga", "ev": "Bayern Munich", "dep": "Werder Bremen", "ad": "24,5 şut üstü", "p": 0.884, "oran": 1.13, "gercek_oran": false, "id": "401884700", "espn": "ger.1", "pazar": "sut", "taraf": 0, "neden": "Maç için beklenen toplam şut 31.5 (çizgi 24,5). Son 5 maç: Bayern Munich MBGMM, Werder Bremen MGBMM.", "skor": [2, 0], "tuttu": true}, {"zaman": "2026-12-17T20:00Z", "yarisma": "Konferans Ligi", "ev": "Atalanta", "dep": "Mjällby AIF", "ad": "24,5 şut üstü", "p": 0.857, "oran": 1.17, "gercek_oran": false, "id": "401915626", "espn": "uefa.europa.conf", "pazar": "sut", "taraf": 0, "neden": "Maç için beklenen toplam şut 31.6 (çizgi 24,5). Son 5 maç: Atalanta GGBGG, Mjällby AIF BBMMM.", "skor": [4, 0], "tuttu": true}, {"zaman": "2026-12-19T20:00Z", "yarisma": "İspanya La Liga", "ev": "Barcelona", "dep": "Real Sociedad", "ad": "İlk yarıda gol var", "p": 0.856, "oran": 1.17, "gercek_oran": false, "id": "401882762", "espn": "esp.1", "pazar": "kombine", "taraf": [["iy", "05u"]], "neden": "Beklenen goller Barcelona 3.3, Real Sociedad 1.0; golların yaklaşık %45'i ilk yarıda atılıyor. İlk yarı olasılığı lig verisinden tahmin edilir, bahis oranı yoktur."}, {"zaman": "2026-12-17T20:00Z", "yarisma": "Konferans Ligi", "ev": "FC Nordsjælland", "dep": "KuPS Kuopio", "ad": "FC Nordsjælland kazanır", "p": 0.848, "oran": 1.12, "gercek_oran": true, "id": "401915729", "espn": "uefa.europa.conf", "pazar": "ms", "taraf": 0, "neden": "Olasılık oranlartan, modelin hesabı %78. Son 5 maç: FC Nordsjælland GGMBG, KuPS Kuopio MBMMM.", "skor": [5, 1], "tuttu": true}, {"zaman": "2026-12-19T14:30Z", "yarisma": "Almanya Bundesliga", "ev": "Bayer Leverkusen", "dep": "Eintracht Frankfurt", "ad": "İlk yarıda gol var", "p": 0.803, "oran": 1.25, "gercek_oran": false, "id": "401884698", "espn": "ger.1", "pazar": "kombine", "taraf": [["iy", "05u"]], "neden": "Beklenen goller Bayer Leverkusen 2.5, Eintracht Frankfurt 1.2; golların yaklaşık %45'i ilk yarıda atılıyor. İlk yarı olasılığı lig verisinden tahmin edilir, bahis oranı yoktur."}]}, {"ad": "Orta riskli", "aciklama": "Olasılığı makul, oranı biraz daha yüksek seçimler.", "havuz": 50, "olasilik": 0.122, "oran": 8.19, "gercek_oran": false, "secimler": [{"zaman": "2026-12-19T10:30Z", "yarisma": "Süper Lig", "ev": "Konyaspor", "dep": "Eyüpspor", "ad": "İlk yarıda gol var", "p": 0.659, "oran": 1.52, "gercek_oran": false, "id": "401888217", "espn": "tur.1", "pazar": "kombine", "taraf": [["iy", "05u"]], "neden": "Beklenen goller Konyaspor 1.6, Eyüpspor 0.8; golların yaklaşık %45'i ilk yarıda atılıyor. İlk yarı olasılığı lig verisinden tahmin edilir, bahis oranı yoktur."}, {"zaman": "2026-12-20T17:00Z", "yarisma": "İtalya Serie A", "ev": "Genoa", "dep": "Udinese", "ad": "İlk yarıda gol var", "p": 0.659, "oran": 1.52, "gercek_oran": false, "id": "401875045", "espn": "ita.1", "pazar": "kombine", "taraf": [["iy", "05u"]], "neden": "Beklenen goller Genoa 1.3, Udinese 1.1; golların yaklaşık %45'i ilk yarıda atılıyor. İlk yarı olasılığı lig verisinden tahmin edilir, bahis oranı yoktur."}, {"zaman": "2026-12-17T20:00Z", "yarisma": "Konferans Ligi", "ev": "FC Nordsjælland", "dep": "KuPS Kuopio", "ad": "Karşılıklı gol yok", "p": 0.658, "oran": 1.52, "gercek_oran": false, "id": "401915729", "espn": "uefa.europa.conf", "pazar": "kg", "taraf": 1, "neden": "Beklenen goller FC Nordsjælland 2.3, KuPS Kuopio 0.5. Son 5 maç: FC Nordsjælland GGMBG, KuPS Kuopio MBMMM.", "skor": [5, 1], "tuttu": false}, {"zaman": "2026-12-19T13:00Z", "yarisma": "İspanya La Liga", "ev": "Sevilla", "dep": "Racing Santander", "ad": "8,5 isabetli şut üstü", "p": 0.654, "oran": 1.53, "gercek_oran": false, "id": "401882758", "espn": "esp.1", "pazar": "isabet", "taraf": 0, "neden": "Maç için beklenen toplam isabetli şut 9.9 (çizgi 8,5). Son 5 maç: Sevilla BBGGB, Racing Santander GGGMB."}, {"zaman": "2026-12-20T13:00Z", "yarisma": "Süper Lig", "ev": "Samsunspor", "dep": "Gaziantep FK", "ad": "3,5 sarı kart üstü", "p": 0.653, "oran": 1.53, "gercek_oran": false, "id": "401888214", "espn": "tur.1", "pazar": "sari", "taraf": 0, "neden": "Maç için beklenen toplam sarı kart 4.5 (çizgi 3,5). Son 5 maç: Samsunspor GMGMG, Gaziantep FK MMMMM."}]}, {"ad": "Riskli", "aciklama": "Olasılığı düşük ama oranı yüksek seçimler.", "havuz": 50, "olasilik": 0.0281, "oran": 32.65, "gercek_oran": false, "secimler": [{"zaman": "2026-12-19T16:00Z", "yarisma": "Süper Lig", "ev": "Galatasaray", "dep": "Alanyaspor", "ad": "Karşılıklı gol var", "p": 0.498, "oran": 2.01, "gercek_oran": false, "id": "401888216", "espn": "tur.1", "pazar": "kg", "taraf": 0, "neden": "Beklenen goller Galatasaray 2.6, Alanyaspor 0.8. Son 5 maç: Galatasaray GBGBG, Alanyaspor MMMBM."}, {"zaman": "2026-12-20T13:00Z", "yarisma": "İspanya La Liga", "ev": "Rayo Vallecano", "dep": "Málaga", "ad": "2,5 gol altı", "p": 0.498, "oran": 2.01, "gercek_oran": false, "id": "401882759", "espn": "esp.1", "pazar": "gol25", "taraf": 1, "neden": "Maç için beklenen toplam gol 2.7 (çizgi 2,5). Son 5 maç: Rayo Vallecano MGGMM, Málaga MMMMM."}, {"zaman": "2026-12-20T17:30Z", "yarisma": "İspanya La Liga", "ev": "Alavés", "dep": "Elche", "ad": "Karşılıklı gol var", "p": 0.498, "oran": 2.01, "gercek_oran": false, "id": "401882766", "espn": "esp.1", "pazar": "kg", "taraf": 0, "neden": "Beklenen goller Alavés 1.5, Elche 1.0. Son 5 maç: Alavés BGGBB, Elche MBMMB."}, {"zaman": "2026-12-17T20:00Z", "yarisma": "Konferans Ligi", "ev": "Red Star Belgrade", "dep": "Trabzonspor", "ad": "2,5 gol üstü", "p": 0.496, "oran": 2.02, "gercek_oran": false, "id": "401915622", "espn": "uefa.europa.conf", "pazar": "gol25", "taraf": 0, "neden": "Maç için beklenen toplam gol 2.7 (çizgi 2,5). Son 5 maç: Red Star Belgrade MBGBG, Trabzonspor GGGGM.", "skor": [2, 1], "tuttu": true}, {"zaman": "2026-12-20T14:00Z", "yarisma": "İtalya Serie A", "ev": "Torino", "dep": "Cagliari", "ad": "Torino kazanır", "p": 0.458, "oran": 2.0, "gercek_oran": true, "id": "401874785", "espn": "ita.1", "pazar": "ms", "taraf": 0, "neden": "Olasılık oranlartan, modelin hesabı %44. Son 5 maç: Torino BMMBB, Cagliari GMMMB."}]}, {"ad": "Az riskli · bugün", "kapsam": "bugun", "aciklama": "Her maçtan olasılığı en yüksek seçim.", "havuz": 8, "olasilik": 0.3359, "oran": 2.84, "gercek_oran": false, "secimler": [{"zaman": "2026-12-17T20:00Z", "yarisma": "Konferans Ligi", "ev": "Atalanta", "dep": "Mjällby AIF", "ad": "24,5 şut üstü", "p": 0.856, "oran": 1.17, "gercek_oran": false, "id": "401915626", "espn": "uefa.europa.conf", "pazar": "sut", "taraf": 0, "neden": "Maç için beklenen toplam şut 31.6 (çizgi 24,5). Son 5 maç: Atalanta GGBGG, Mjällby AIF BBMMM.", "skor": [4, 0], "tuttu": true}, {"zaman": "2026-12-17T20:00Z", "yarisma": "Konferans Ligi", "ev": "FC Nordsjælland", "dep": "KuPS Kuopio", "ad": "FC Nordsjælland kazanır", "p": 0.851, "oran": 1.12, "gercek_oran": true, "id": "401915729", "espn": "uefa.europa.conf", "pazar": "ms", "taraf": 0, "neden": "Olasılık oranlartan, modelin hesabı %78. Son 5 maç: FC Nordsjælland GGMBG, KuPS Kuopio MBMMM.", "skor": [5, 1], "tuttu": true}, {"zaman": "2026-12-17T20:00Z", "yarisma": "Konferans Ligi", "ev": "Ajax Amsterdam", "dep": "Getafe", "ad": "3,5 sarı kart üstü", "p": 0.802, "oran": 1.25, "gercek_oran": false, "id": "401915731", "espn": "uefa.europa.conf", "pazar": "sari", "taraf": 0, "neden": "Maç için beklenen toplam sarı kart 5.5 (çizgi 3,5). Son 5 maç: Ajax Amsterdam GBGMG, Getafe MBMGM.", "skor": [1, 2], "tuttu": true}, {"zaman": "2026-12-17T20:00Z", "yarisma": "Konferans Ligi", "ev": "Red Star Belgrade", "dep": "Trabzonspor", "ad": "24,5 şut üstü", "p": 0.793, "oran": 1.26, "gercek_oran": false, "id": "401915622", "espn": "uefa.europa.conf", "pazar": "sut", "taraf": 0, "neden": "Maç için beklenen toplam şut 28.7 (çizgi 24,5). Son 5 maç: Red Star Belgrade MBGBG, Trabzonspor GGGGM.", "skor": [2, 1], "tuttu": true}, {"zaman": "2026-12-17T20:00Z", "yarisma": "Konferans Ligi", "ev": "KAA Gent", "dep": "SK Brann", "ad": "3,5 sarı kart altı", "p": 0.725, "oran": 1.38, "gercek_oran": false, "id": "401915618", "espn": "uefa.europa.conf", "pazar": "sari", "taraf": 1, "neden": "Maç için beklenen toplam sarı kart 2.6 (çizgi 3,5). Son 5 maç: KAA Gent MBMGB, SK Brann MGMGM.", "skor": [2, 0], "tuttu": false}]}, {"ad": "Orta riskli · bugün", "kapsam": "bugun", "aciklama": "Olasılığı makul, oranı biraz daha yüksek seçimler.", "havuz": 8, "olasilik": 0.0988, "oran": 10.12, "gercek_oran": false, "secimler": [{"zaman": "2026-12-17T20:00Z", "yarisma": "Konferans Ligi", "ev": "FC Nordsjælland", "dep": "KuPS Kuopio", "ad": "Karşılıklı gol yok", "p": 0.654, "oran": 1.53, "gercek_oran": false, "id": "401915729", "espn": "uefa.europa.conf", "pazar": "kg", "taraf": 1, "neden": "Beklenen goller FC Nordsjælland 2.3, KuPS Kuopio 0.5. Son 5 maç: FC Nordsjælland GGMBG, KuPS Kuopio MBMMM.", "skor": [5, 1], "tuttu": false}, {"zaman": "2026-12-17T20:00Z", "yarisma": "Konferans Ligi", "ev": "Ajax Amsterdam", "dep": "Getafe", "ad": "İlk yarıda gol var", "p": 0.646, "oran": 1.55, "gercek_oran": false, "id": "401915731", "espn": "uefa.europa.conf", "pazar": "kombine", "taraf": [["iy", "05u"]], "neden": "Beklenen goller Ajax Amsterdam 1.5, Getafe 0.8; golların yaklaşık %45'i ilk yarıda atılıyor. İlk yarı olasılığı lig verisinden tahmin edilir, bahis oranı yoktur.", "skor": [1, 2], "tuttu": true}, {"zaman": "2026-12-17T20:00Z", "yarisma": "Konferans Ligi", "ev": "Panathinaikos", "dep": "Brighton & Hove Albion", "ad": "Brighton & Hove Albion yenilmez ve 1,5 gol üstü", "p": 0.631, "oran": 1.58, "gercek_oran": false, "id": "401915616", "espn": "uefa.europa.conf", "pazar": "kombine", "taraf": [["cs", "X2"], ["gol", "1.5u"]], "neden": "Aynı maçın skor olasılıklarından hesaplandı. Beklenen goller Panathinaikos 1.0, Brighton & Hove Albion 1.8. Son 5 maç: Panathinaikos MGGMG, Brighton & Hove Albion MBBBG.", "skor": [1, 1], "tuttu": true}, {"zaman": "2026-12-17T20:00Z", "yarisma": "Konferans Ligi", "ev": "Atalanta", "dep": "Mjällby AIF", "ad": "Karşılıklı gol yok", "p": 0.629, "oran": 1.59, "gercek_oran": false, "id": "401915626", "espn": "uefa.europa.conf", "pazar": "kg", "taraf": 1, "neden": "Beklenen goller Atalanta 2.6, Mjällby AIF 0.5. Son 5 maç: Atalanta GGBGG, Mjällby AIF BBMMM.", "skor": [4, 0], "tuttu": true}, {"zaman": "2026-12-17T20:00Z", "yarisma": "Konferans Ligi", "ev": "Red Star Belgrade", "dep": "Trabzonspor", "ad": "8,5 isabetli şut altı", "p": 0.589, "oran": 1.7, "gercek_oran": false, "id": "401915622", "espn": "uefa.europa.conf", "pazar": "isabet", "taraf": 1, "neden": "Maç için beklenen toplam isabetli şut 8.0 (çizgi 8,5). Son 5 maç: Red Star Belgrade MBGBG, Trabzonspor GGGGM.", "skor": [2, 1], "tuttu": true}]}, {"ad": "Riskli · bugün", "kapsam": "bugun", "aciklama": "Olasılığı düşük ama oranı yüksek seçimler.", "havuz": 8, "olasilik": 0.025, "oran": 38.01, "gercek_oran": false, "secimler": [{"zaman": "2026-12-17T20:00Z", "yarisma": "Konferans Ligi", "ev": "Pafos", "dep": "Heart of Midlothian", "ad": "Karşılıklı gol var", "p": 0.497, "oran": 2.01, "gercek_oran": false, "id": "401915617", "espn": "uefa.europa.conf", "pazar": "kg", "taraf": 0, "neden": "Beklenen goller Pafos 1.5, Heart of Midlothian 1.0. Son 5 maç: Pafos MBMMG, Heart of Midlothian GGGGG.", "skor": [0, 2], "tuttu": false}, {"zaman": "2026-12-17T20:00Z", "yarisma": "Konferans Ligi", "ev": "Red Star Belgrade", "dep": "Trabzonspor", "ad": "2,5 gol üstü", "p": 0.495, "oran": 2.02, "gercek_oran": false, "id": "401915622", "espn": "uefa.europa.conf", "pazar": "gol25", "taraf": 0, "neden": "Maç için beklenen toplam gol 2.7 (çizgi 2,5). Son 5 maç: Red Star Belgrade MBGBG, Trabzonspor GGGGM.", "skor": [2, 1], "tuttu": true}, {"zaman": "2026-12-17T20:00Z", "yarisma": "Konferans Ligi", "ev": "FC Nordsjælland", "dep": "KuPS Kuopio", "ad": "2,5 gol altı", "p": 0.483, "oran": 2.07, "gercek_oran": false, "id": "401915729", "espn": "uefa.europa.conf", "pazar": "gol25", "taraf": 1, "neden": "Maç için beklenen toplam gol 2.8 (çizgi 2,5). Son 5 maç: FC Nordsjælland GGMBG, KuPS Kuopio MBMMM.", "skor": [5, 1], "tuttu": false}, {"zaman": "2026-12-17T20:00Z", "yarisma": "Konferans Ligi", "ev": "KAA Gent", "dep": "SK Brann", "ad": "Karşılıklı gol yok", "p": 0.476, "oran": 2.1, "gercek_oran": false, "id": "401915618", "espn": "uefa.europa.conf", "pazar": "kg", "taraf": 1, "neden": "Beklenen goller KAA Gent 1.8, SK Brann 1.0. Son 5 maç: KAA Gent MBMGB, SK Brann MGMGM.", "skor": [2, 0], "tuttu": true}, {"zaman": "2026-12-17T20:00Z", "yarisma": "Konferans Ligi", "ev": "FC Lugano", "dep": "Sint-Truidense", "ad": "FC Lugano kazanır", "p": 0.442, "oran": 2.15, "gercek_oran": true, "id": "401915625", "espn": "uefa.europa.conf", "pazar": "ms", "taraf": 0, "neden": "Olasılık oranlartan, modelin hesabı %40. Son 5 maç: FC Lugano MBBBG, Sint-Truidense BGBGB.", "skor": [2, 0], "tuttu": true}]}], "2026-12-18": [{"ad": "Az riskli", "kapsam": "3gun", "aciklama": "Her maçtan olasılığı en yüksek seçim.", "havuz": 45, "olasilik": 0.4052, "oran": 2.47, "gercek_oran": false, "secimler": [{"zaman": "2026-12-18T19:30Z", "yarisma": "Almanya Bundesliga", "ev": "Bayern Munich", "dep": "Werder Bremen", "ad": "24,5 şut üstü", "p": 0.885, "oran": 1.13, "gercek_oran": false, "id": "401884700", "espn": "ger.1", "pazar": "sut", "taraf": 0, "neden": "Maç için beklenen toplam şut 31.5 (çizgi 24,5). Son 5 maç: Bayern Munich MBGMM, Werder Bremen MGBMM.", "skor": [2, 0], "tuttu": true}, {"zaman": "2026-12-19T20:00Z", "yarisma": "İspanya La Liga", "ev": "Barcelona", "dep": "Real Sociedad", "ad": "İlk yarıda gol var", "p": 0.856, "oran": 1.17, "gercek_oran": false, "id": "401882762", "espn": "esp.1", "pazar": "kombine", "taraf": [["iy", "05u"]], "neden": "Beklenen goller Barcelona 3.3, Real Sociedad 1.0; golların yaklaşık %45'i ilk yarıda atılıyor. İlk yarı olasılığı lig verisinden tahmin edilir, bahis oranı yoktur."}, {"zaman": "2026-12-18T17:30Z", "yarisma": "İtalya Serie A", "ev": "Frosinone", "dep": "Lazio", "ad": "24,5 şut üstü", "p": 0.841, "oran": 1.19, "gercek_oran": false, "id": "401875016", "espn": "ita.1", "pazar": "sut", "taraf": 0, "neden": "Maç için beklenen toplam şut 29.5 (çizgi 24,5). Son 5 maç: Frosinone MMGBG, Lazio BGGBG.", "skor": [2, 6], "tuttu": true}, {"zaman": "2026-12-19T14:30Z", "yarisma": "Almanya Bundesliga", "ev": "Bayer Leverkusen", "dep": "Eintracht Frankfurt", "ad": "İlk yarıda gol var", "p": 0.803, "oran": 1.25, "gercek_oran": false, "id": "401884698", "espn": "ger.1", "pazar": "kombine", "taraf": [["iy", "05u"]], "neden": "Beklenen goller Bayer Leverkusen 2.5, Eintracht Frankfurt 1.2; golların yaklaşık %45'i ilk yarıda atılıyor. İlk yarı olasılığı lig verisinden tahmin edilir, bahis oranı yoktur."}, {"zaman": "2026-12-19T13:00Z", "yarisma": "İspanya La Liga", "ev": "Sevilla", "dep": "Racing Santander", "ad": "3,5 sarı kart üstü", "p": 0.792, "oran": 1.26, "gercek_oran": false, "id": "401882758", "espn": "esp.1", "pazar": "sari", "taraf": 0, "neden": "Maç için beklenen toplam sarı kart 5.5 (çizgi 3,5). Son 5 maç: Sevilla BBGGB, Racing Santander GGGMB."}]}, {"ad": "Orta riskli", "kapsam": "3gun", "aciklama": "Olasılığı makul, oranı biraz daha yüksek seçimler.", "havuz": 45, "olasilik": 0.1207, "oran": 8.28, "gercek_oran": false, "secimler": [{"zaman": "2026-12-19T10:30Z", "yarisma": "Süper Lig", "ev": "Konyaspor", "dep": "Eyüpspor", "ad": "İlk yarıda gol var", "p": 0.659, "oran": 1.52, "gercek_oran": false, "id": "401888217", "espn": "tur.1", "pazar": "kombine", "taraf": [["iy", "05u"]], "neden": "Beklenen goller Konyaspor 1.6, Eyüpspor 0.8; golların yaklaşık %45'i ilk yarıda atılıyor. İlk yarı olasılığı lig verisinden tahmin edilir, bahis oranı yoktur."}, {"zaman": "2026-12-19T15:00Z", "yarisma": "İngiltere Premier Lig", "ev": "Manchester City", "dep": "Hull City", "ad": "Manchester City kazanır ve 1,5 gol üstü", "p": 0.659, "oran": 1.52, "gercek_oran": false, "id": "401879199", "espn": "eng.1", "pazar": "kombine", "taraf": [["ms", "1"], ["gol", "1.5u"]], "neden": "Aynı maçın skor olasılıklarından hesaplandı. Beklenen goller Manchester City 2.5, Hull City 0.8. Son 5 maç: Manchester City BGBMB, Hull City GGBGG."}, {"zaman": "2026-12-19T13:00Z", "yarisma": "İspanya La Liga", "ev": "Sevilla", "dep": "Racing Santander", "ad": "8,5 isabetli şut üstü", "p": 0.654, "oran": 1.53, "gercek_oran": false, "id": "401882758", "espn": "esp.1", "pazar": "isabet", "taraf": 0, "neden": "Maç için beklenen toplam isabetli şut 9.9 (çizgi 8,5). Son 5 maç: Sevilla BBGGB, Racing Santander GGGMB."}, {"zaman": "2026-12-20T13:00Z", "yarisma": "Süper Lig", "ev": "Samsunspor", "dep": "Gaziantep FK", "ad": "3,5 sarı kart üstü", "p": 0.654, "oran": 1.53, "gercek_oran": false, "id": "401888214", "espn": "tur.1", "pazar": "sari", "taraf": 0, "neden": "Maç için beklenen toplam sarı kart 4.5 (çizgi 3,5). Son 5 maç: Samsunspor GMGMG, Gaziantep FK MMMMM."}, {"zaman": "2026-12-18T17:00Z", "yarisma": "Süper Lig", "ev": "Kasımpaşa", "dep": "Fenerbahçe", "ad": "24,5 şut üstü", "p": 0.65, "oran": 1.54, "gercek_oran": false, "id": "401888219", "espn": "tur.1", "pazar": "sut", "taraf": 0, "neden": "Maç için beklenen toplam şut 25.2 (çizgi 24,5). Son 5 maç: Kasımpaşa GGMBG, Fenerbahçe GGBBG.", "skor": [0, 0], "tuttu": true}]}, {"ad": "Riskli", "kapsam": "3gun", "aciklama": "Olasılığı düşük ama oranı yüksek seçimler.", "havuz": 45, "olasilik": 0.0289, "oran": 32.71, "gercek_oran": false, "secimler": [{"zaman": "2026-12-20T13:00Z", "yarisma": "İspanya La Liga", "ev": "Rayo Vallecano", "dep": "Málaga", "ad": "2,5 gol altı", "p": 0.499, "oran": 2.0, "gercek_oran": false, "id": "401882759", "espn": "esp.1", "pazar": "gol25", "taraf": 1, "neden": "Maç için beklenen toplam gol 2.7 (çizgi 2,5). Son 5 maç: Rayo Vallecano MGGMM, Málaga MMMMM."}, {"zaman": "2026-12-19T16:00Z", "yarisma": "Süper Lig", "ev": "Galatasaray", "dep": "Alanyaspor", "ad": "Karşılıklı gol var", "p": 0.498, "oran": 2.01, "gercek_oran": false, "id": "401888216", "espn": "tur.1", "pazar": "kg", "taraf": 0, "neden": "Beklenen goller Galatasaray 2.6, Alanyaspor 0.8. Son 5 maç: Galatasaray GBGBG, Alanyaspor MMMBM."}, {"zaman": "2026-12-20T17:30Z", "yarisma": "İspanya La Liga", "ev": "Alavés", "dep": "Elche", "ad": "Karşılıklı gol var", "p": 0.498, "oran": 2.01, "gercek_oran": false, "id": "401882766", "espn": "esp.1", "pazar": "kg", "taraf": 0, "neden": "Beklenen goller Alavés 1.5, Elche 1.0. Son 5 maç: Alavés BGGBB, Elche MBMMB."}, {"zaman": "2026-12-20T14:00Z", "yarisma": "İtalya Serie A", "ev": "Venezia", "dep": "Monza", "ad": "2,5 gol üstü", "p": 0.494, "oran": 2.02, "gercek_oran": false, "id": "401875118", "espn": "ita.1", "pazar": "gol25", "taraf": 0, "neden": "Maç için beklenen toplam gol 2.7 (çizgi 2,5). Son 5 maç: Venezia GMBGB, Monza MGMGG."}, {"zaman": "2026-12-21T20:00Z", "yarisma": "İngiltere Premier Lig", "ev": "Chelsea", "dep": "Aston Villa", "ad": "Chelsea kazanır", "p": 0.473, "oran": 2.0, "gercek_oran": true, "id": "401879202", "espn": "eng.1", "pazar": "ms", "taraf": 0, "neden": "Olasılık oranlartan, modelin hesabı %42. Son 5 maç: Chelsea MMGGB, Aston Villa BGBBG."}]}, {"ad": "Az riskli · bugün", "kapsam": "bugun", "aciklama": "Her maçtan olasılığı en yüksek seçim.", "havuz": 4, "olasilik": 0.4128, "oran": 2.42, "gercek_oran": false, "secimler": [{"zaman": "2026-12-18T19:30Z", "yarisma": "Almanya Bundesliga", "ev": "Bayern Munich", "dep": "Werder Bremen", "ad": "24,5 şut üstü", "p": 0.885, "oran": 1.13, "gercek_oran": false, "id": "401884700", "espn": "ger.1", "pazar": "sut", "taraf": 0, "neden": "Maç için beklenen toplam şut 31.5 (çizgi 24,5). Son 5 maç: Bayern Munich MBGMM, Werder Bremen MGBMM.", "skor": [2, 0], "tuttu": true}, {"zaman": "2026-12-18T17:30Z", "yarisma": "İtalya Serie A", "ev": "Frosinone", "dep": "Lazio", "ad": "24,5 şut üstü", "p": 0.841, "oran": 1.19, "gercek_oran": false, "id": "401875016", "espn": "ita.1", "pazar": "sut", "taraf": 0, "neden": "Maç için beklenen toplam şut 29.5 (çizgi 24,5). Son 5 maç: Frosinone MMGBG, Lazio BGGBG.", "skor": [2, 6], "tuttu": true}, {"zaman": "2026-12-18T17:00Z", "yarisma": "Süper Lig", "ev": "Kasımpaşa", "dep": "Fenerbahçe", "ad": "3,5 sarı kart üstü", "p": 0.764, "oran": 1.31, "gercek_oran": false, "id": "401888219", "espn": "tur.1", "pazar": "sari", "taraf": 0, "neden": "Maç için beklenen toplam sarı kart 5.2 (çizgi 3,5). Son 5 maç: Kasımpaşa GGMBG, Fenerbahçe GGBBG.", "skor": [0, 0], "tuttu": true}, {"zaman": "2026-12-18T19:45Z", "yarisma": "İtalya Serie A", "ev": "Lecce", "dep": "Internazionale", "ad": "İlk yarıda gol var", "p": 0.726, "oran": 1.38, "gercek_oran": false, "id": "401874996", "espn": "ita.1", "pazar": "kombine", "taraf": [["iy", "05u"]], "neden": "Beklenen goller Lecce 0.7, Internazionale 2.2; golların yaklaşık %45'i ilk yarıda atılıyor. İlk yarı olasılığı lig verisinden tahmin edilir, bahis oranı yoktur.", "skor": [1, 5], "tuttu": true}]}, {"ad": "Orta riskli · bugün", "kapsam": "bugun", "aciklama": "Olasılığı makul, oranı biraz daha yüksek seçimler.", "havuz": 4, "olasilik": 0.1558, "oran": 6.42, "gercek_oran": false, "secimler": [{"zaman": "2026-12-18T19:30Z", "yarisma": "Almanya Bundesliga", "ev": "Bayern Munich", "dep": "Werder Bremen", "ad": "İlk yarı Bayern Munich önde", "p": 0.657, "oran": 1.52, "gercek_oran": false, "id": "401884700", "espn": "ger.1", "pazar": "kombine", "taraf": [["iy", "1"]], "neden": "Beklenen goller Bayern Munich 3.5, Werder Bremen 1.0; golların yaklaşık %45'i ilk yarıda atılıyor. İlk yarı olasılığı lig verisinden tahmin edilir, bahis oranı yoktur.", "skor": [2, 0], "tuttu": true}, {"zaman": "2026-12-18T17:00Z", "yarisma": "Süper Lig", "ev": "Kasımpaşa", "dep": "Fenerbahçe", "ad": "24,5 şut üstü", "p": 0.65, "oran": 1.54, "gercek_oran": false, "id": "401888219", "espn": "tur.1", "pazar": "sut", "taraf": 0, "neden": "Maç için beklenen toplam şut 25.2 (çizgi 24,5). Son 5 maç: Kasımpaşa GGMBG, Fenerbahçe GGBBG.", "skor": [0, 0], "tuttu": true}, {"zaman": "2026-12-18T19:45Z", "yarisma": "İtalya Serie A", "ev": "Lecce", "dep": "Internazionale", "ad": "3,5 sarı kart altı", "p": 0.613, "oran": 1.63, "gercek_oran": false, "id": "401874996", "espn": "ita.1", "pazar": "sari", "taraf": 1, "neden": "Maç için beklenen toplam sarı kart 3.2 (çizgi 3,5). Son 5 maç: Lecce BMMGM, Internazionale GGBMB.", "skor": [1, 5], "tuttu": true}, {"zaman": "2026-12-18T17:30Z", "yarisma": "İtalya Serie A", "ev": "Frosinone", "dep": "Lazio", "ad": "Beraberlik olmaz ve 1,5 gol üstü", "p": 0.595, "oran": 1.68, "gercek_oran": false, "id": "401875016", "espn": "ita.1", "pazar": "kombine", "taraf": [["cs", "12"], ["gol", "1.5u"]], "neden": "Aynı maçın skor olasılıklarından hesaplandı. Beklenen goller Frosinone 1.2, Lazio 1.6. Son 5 maç: Frosinone MMGBG, Lazio BGGBG.", "skor": [2, 6], "tuttu": true}]}, {"ad": "Riskli · bugün", "kapsam": "bugun", "aciklama": "Olasılığı düşük ama oranı yüksek seçimler.", "havuz": 4, "olasilik": 0.031, "oran": 29.89, "gercek_oran": false, "secimler": [{"zaman": "2026-12-18T19:45Z", "yarisma": "İtalya Serie A", "ev": "Lecce", "dep": "Internazionale", "ad": "Karşılıklı gol var", "p": 0.462, "oran": 2.16, "gercek_oran": false, "id": "401874996", "espn": "ita.1", "pazar": "kg", "taraf": 0, "neden": "Beklenen goller Lecce 0.7, Internazionale 2.2. Son 5 maç: Lecce BMMGM, Internazionale GGBMB.", "skor": [1, 5], "tuttu": true}, {"zaman": "2026-12-18T17:30Z", "yarisma": "İtalya Serie A", "ev": "Frosinone", "dep": "Lazio", "ad": "Lazio kazanır", "p": 0.452, "oran": 2.05, "gercek_oran": true, "id": "401875016", "espn": "ita.1", "pazar": "ms", "taraf": 2, "neden": "Olasılık oranlartan, modelin hesabı %46. Son 5 maç: Frosinone MMGBG, Lazio BGGBG.", "skor": [2, 6], "tuttu": true}, {"zaman": "2026-12-18T19:30Z", "yarisma": "Almanya Bundesliga", "ev": "Bayern Munich", "dep": "Werder Bremen", "ad": "Karşılıklı gol yok", "p": 0.399, "oran": 2.51, "gercek_oran": false, "id": "401884700", "espn": "ger.1", "pazar": "kg", "taraf": 1, "neden": "Beklenen goller Bayern Munich 3.5, Werder Bremen 1.0. Son 5 maç: Bayern Munich MBGMM, Werder Bremen MGBMM.", "skor": [2, 0], "tuttu": true}, {"zaman": "2026-12-18T17:00Z", "yarisma": "Süper Lig", "ev": "Kasımpaşa", "dep": "Fenerbahçe", "ad": "2,5 gol altı", "p": 0.372, "oran": 2.69, "gercek_oran": false, "id": "401888219", "espn": "tur.1", "pazar": "gol25", "taraf": 1, "neden": "Maç için beklenen toplam gol 3.2 (çizgi 2,5). Son 5 maç: Kasımpaşa GGMBG, Fenerbahçe GGBBG.", "skor": [0, 0], "tuttu": true}]}], "2026-12-19": [{"ad": "Az riskli", "kapsam": "3gun", "aciklama": "Her maçtan olasılığı en yüksek seçim.", "havuz": 41, "olasilik": 0.3274, "oran": 2.82, "gercek_oran": false, "secimler": [{"zaman": "2026-12-19T20:00Z", "yarisma": "İspanya La Liga", "ev": "Barcelona", "dep": "Real Sociedad", "ad": "İlk yarıda gol var", "p": 0.856, "oran": 1.17, "gercek_oran": false, "id": "401882762", "espn": "esp.1", "pazar": "kombine", "taraf": [["iy", "05u"]], "neden": "Beklenen goller Barcelona 3.3, Real Sociedad 1.0; golların yaklaşık %45'i ilk yarıda atılıyor. İlk yarı olasılığı lig verisinden tahmin edilir, bahis oranı yoktur."}, {"zaman": "2026-12-19T14:30Z", "yarisma": "Almanya Bundesliga", "ev": "Bayer Leverkusen", "dep": "Eintracht Frankfurt", "ad": "İlk yarıda gol var", "p": 0.804, "oran": 1.24, "gercek_oran": false, "id": "401884698", "espn": "ger.1", "pazar": "kombine", "taraf": [["iy", "05u"]], "neden": "Beklenen goller Bayer Leverkusen 2.5, Eintracht Frankfurt 1.2; golların yaklaşık %45'i ilk yarıda atılıyor. İlk yarı olasılığı lig verisinden tahmin edilir, bahis oranı yoktur."}, {"zaman": "2026-12-19T13:00Z", "yarisma": "İspanya La Liga", "ev": "Sevilla", "dep": "Racing Santander", "ad": "3,5 sarı kart üstü", "p": 0.792, "oran": 1.26, "gercek_oran": false, "id": "401882758", "espn": "esp.1", "pazar": "sari", "taraf": 0, "neden": "Maç için beklenen toplam sarı kart 5.5 (çizgi 3,5). Son 5 maç: Sevilla BBGGB, Racing Santander GGGMB."}, {"zaman": "2026-12-19T16:00Z", "yarisma": "Süper Lig", "ev": "Galatasaray", "dep": "Alanyaspor", "ad": "Galatasaray kazanır", "p": 0.782, "oran": 1.18, "gercek_oran": true, "id": "401888216", "espn": "tur.1", "pazar": "ms", "taraf": 0, "neden": "Olasılık oranlartan, modelin hesabı %76. Son 5 maç: Galatasaray GBGBG, Alanyaspor MMMBM."}, {"zaman": "2026-12-21T20:00Z", "yarisma": "İngiltere Premier Lig", "ev": "Chelsea", "dep": "Aston Villa", "ad": "3,5 sarı kart üstü", "p": 0.768, "oran": 1.3, "gercek_oran": false, "id": "401879202", "espn": "eng.1", "pazar": "sari", "taraf": 0, "neden": "Maç için beklenen toplam sarı kart 5.3 (çizgi 3,5). Son 5 maç: Chelsea MMGGB, Aston Villa BGBBG."}]}, {"ad": "Orta riskli", "kapsam": "3gun", "aciklama": "Olasılığı makul, oranı biraz daha yüksek seçimler.", "havuz": 41, "olasilik": 0.1193, "oran": 7.85, "gercek_oran": false, "secimler": [{"zaman": "2026-12-19T15:00Z", "yarisma": "İngiltere Premier Lig", "ev": "Manchester City", "dep": "Hull City", "ad": "Manchester City kazanır ve 1,5 gol üstü", "p": 0.659, "oran": 1.52, "gercek_oran": false, "id": "401879199", "espn": "eng.1", "pazar": "kombine", "taraf": [["ms", "1"], ["gol", "1.5u"]], "neden": "Aynı maçın skor olasılıklarından hesaplandı. Beklenen goller Manchester City 2.5, Hull City 0.8. Son 5 maç: Manchester City BGBMB, Hull City GGBGG."}, {"zaman": "2026-12-20T17:00Z", "yarisma": "İtalya Serie A", "ev": "Genoa", "dep": "Udinese", "ad": "İlk yarıda gol var", "p": 0.657, "oran": 1.52, "gercek_oran": false, "id": "401875045", "espn": "ita.1", "pazar": "kombine", "taraf": [["iy", "05u"]], "neden": "Beklenen goller Genoa 1.3, Udinese 1.1; golların yaklaşık %45'i ilk yarıda atılıyor. İlk yarı olasılığı lig verisinden tahmin edilir, bahis oranı yoktur."}, {"zaman": "2026-12-20T13:00Z", "yarisma": "Süper Lig", "ev": "Samsunspor", "dep": "Gaziantep FK", "ad": "3,5 sarı kart üstü", "p": 0.656, "oran": 1.52, "gercek_oran": false, "id": "401888214", "espn": "tur.1", "pazar": "sari", "taraf": 0, "neden": "Maç için beklenen toplam sarı kart 4.5 (çizgi 3,5). Son 5 maç: Samsunspor GMGMG, Gaziantep FK MMMMM."}, {"zaman": "2026-12-20T16:00Z", "yarisma": "Süper Lig", "ev": "Beşiktaş", "dep": "Çaykur Rizespor", "ad": "3,5 sarı kart üstü", "p": 0.65, "oran": 1.54, "gercek_oran": false, "id": "401888215", "espn": "tur.1", "pazar": "sari", "taraf": 0, "neden": "Maç için beklenen toplam sarı kart 4.5 (çizgi 3,5). Son 5 maç: Beşiktaş GBGMG, Çaykur Rizespor GGGMG."}, {"zaman": "2026-12-20T19:45Z", "yarisma": "İtalya Serie A", "ev": "Atalanta", "dep": "Napoli", "ad": "2,5 gol üstü", "p": 0.646, "oran": 1.45, "gercek_oran": true, "id": "401874777", "espn": "ita.1", "pazar": "gol25", "taraf": 0, "neden": "Maç için beklenen toplam gol 2.7 (çizgi 2,5). Son 5 maç: Atalanta GBGGG, Napoli BBMGB."}]}, {"ad": "Riskli", "kapsam": "3gun", "aciklama": "Olasılığı düşük ama oranı yüksek seçimler.", "havuz": 41, "olasilik": 0.0239, "oran": 34.36, "gercek_oran": false, "secimler": [{"zaman": "2026-12-19T16:00Z", "yarisma": "Süper Lig", "ev": "Galatasaray", "dep": "Alanyaspor", "ad": "Karşılıklı gol var", "p": 0.498, "oran": 2.01, "gercek_oran": false, "id": "401888216", "espn": "tur.1", "pazar": "kg", "taraf": 0, "neden": "Beklenen goller Galatasaray 2.6, Alanyaspor 0.8. Son 5 maç: Galatasaray GBGBG, Alanyaspor MMMBM."}, {"zaman": "2026-12-20T17:30Z", "yarisma": "İspanya La Liga", "ev": "Alavés", "dep": "Elche", "ad": "Karşılıklı gol var", "p": 0.498, "oran": 2.01, "gercek_oran": false, "id": "401882766", "espn": "esp.1", "pazar": "kg", "taraf": 0, "neden": "Beklenen goller Alavés 1.5, Elche 1.0. Son 5 maç: Alavés BGGBB, Elche MBMMB."}, {"zaman": "2026-12-20T14:00Z", "yarisma": "İngiltere Premier Lig", "ev": "Nottingham Forest", "dep": "Everton", "ad": "2,5 gol üstü", "p": 0.468, "oran": 2.0, "gercek_oran": true, "id": "401879198", "espn": "eng.1", "pazar": "gol25", "taraf": 0, "neden": "Maç için beklenen toplam gol 2.3 (çizgi 2,5). Son 5 maç: Nottingham Forest MGBBB, Everton MBMBM."}, {"zaman": "2026-12-19T17:00Z", "yarisma": "İtalya Serie A", "ev": "AC Milan", "dep": "Como", "ad": "2,5 gol altı", "p": 0.465, "oran": 2.01, "gercek_oran": true, "id": "401875044", "espn": "ita.1", "pazar": "gol25", "taraf": 1, "neden": "Maç için beklenen toplam gol 2.5 (çizgi 2,5). Son 5 maç: AC Milan GGGGB, Como GGMBG."}, {"zaman": "2026-12-20T18:30Z", "yarisma": "Almanya Bundesliga", "ev": "Schalke 04", "dep": "Borussia Mönchengladbach", "ad": "Schalke 04 kazanır", "p": 0.442, "oran": 2.12, "gercek_oran": true, "id": "401884693", "espn": "ger.1", "pazar": "ms", "taraf": 0, "neden": "Olasılık oranlartan, modelin hesabı %38. Son 5 maç: Schalke 04 MBMMG, Borussia Mönchengladbach MMBMB."}]}, {"ad": "Az riskli · bugün", "kapsam": "bugun", "aciklama": "Her maçtan olasılığı en yüksek seçim.", "havuz": 19, "olasilik": 0.3227, "oran": 2.68, "gercek_oran": false, "secimler": [{"zaman": "2026-12-19T20:00Z", "yarisma": "İspanya La Liga", "ev": "Barcelona", "dep": "Real Sociedad", "ad": "İlk yarıda gol var", "p": 0.856, "oran": 1.17, "gercek_oran": false, "id": "401882762", "espn": "esp.1", "pazar": "kombine", "taraf": [["iy", "05u"]], "neden": "Beklenen goller Barcelona 3.3, Real Sociedad 1.0; golların yaklaşık %45'i ilk yarıda atılıyor. İlk yarı olasılığı lig verisinden tahmin edilir, bahis oranı yoktur."}, {"zaman": "2026-12-19T14:30Z", "yarisma": "Almanya Bundesliga", "ev": "Bayer Leverkusen", "dep": "Eintracht Frankfurt", "ad": "İlk yarıda gol var", "p": 0.804, "oran": 1.24, "gercek_oran": false, "id": "401884698", "espn": "ger.1", "pazar": "kombine", "taraf": [["iy", "05u"]], "neden": "Beklenen goller Bayer Leverkusen 2.5, Eintracht Frankfurt 1.2; golların yaklaşık %45'i ilk yarıda atılıyor. İlk yarı olasılığı lig verisinden tahmin edilir, bahis oranı yoktur."}, {"zaman": "2026-12-19T13:00Z", "yarisma": "İspanya La Liga", "ev": "Sevilla", "dep": "Racing Santander", "ad": "3,5 sarı kart üstü", "p": 0.792, "oran": 1.26, "gercek_oran": false, "id": "401882758", "espn": "esp.1", "pazar": "sari", "taraf": 0, "neden": "Maç için beklenen toplam sarı kart 5.5 (çizgi 3,5). Son 5 maç: Sevilla BBGGB, Racing Santander GGGMB."}, {"zaman": "2026-12-19T16:00Z", "yarisma": "Süper Lig", "ev": "Galatasaray", "dep": "Alanyaspor", "ad": "Galatasaray kazanır", "p": 0.782, "oran": 1.18, "gercek_oran": true, "id": "401888216", "espn": "tur.1", "pazar": "ms", "taraf": 0, "neden": "Olasılık oranlartan, modelin hesabı %76. Son 5 maç: Galatasaray GBGBG, Alanyaspor MMMBM."}, {"zaman": "2026-12-19T15:00Z", "yarisma": "İngiltere Premier Lig", "ev": "Manchester City", "dep": "Hull City", "ad": "Manchester City kazanır", "p": 0.757, "oran": 1.24, "gercek_oran": true, "id": "401879199", "espn": "eng.1", "pazar": "ms", "taraf": 0, "neden": "Olasılık oranlartan, modelin hesabı %75. Son 5 maç: Manchester City BGBMB, Hull City GGBGG."}]}, {"ad": "Orta riskli · bugün", "kapsam": "bugun", "aciklama": "Olasılığı makul, oranı biraz daha yüksek seçimler.", "havuz": 19, "olasilik": 0.1079, "oran": 8.67, "gercek_oran": false, "secimler": [{"zaman": "2026-12-19T15:00Z", "yarisma": "İngiltere Premier Lig", "ev": "Manchester City", "dep": "Hull City", "ad": "Manchester City kazanır ve 1,5 gol üstü", "p": 0.659, "oran": 1.52, "gercek_oran": false, "id": "401879199", "espn": "eng.1", "pazar": "kombine", "taraf": [["ms", "1"], ["gol", "1.5u"]], "neden": "Aynı maçın skor olasılıklarından hesaplandı. Beklenen goller Manchester City 2.5, Hull City 0.8. Son 5 maç: Manchester City BGBMB, Hull City GGBGG."}, {"zaman": "2026-12-19T17:30Z", "yarisma": "Almanya Bundesliga", "ev": "RB Leipzig", "dep": "Borussia Dortmund", "ad": "Beraberlik olmaz ve 1,5 gol üstü", "p": 0.653, "oran": 1.53, "gercek_oran": false, "id": "401884699", "espn": "ger.1", "pazar": "kombine", "taraf": [["cs", "12"], ["gol", "1.5u"]], "neden": "Aynı maçın skor olasılıklarından hesaplandı. Beklenen goller RB Leipzig 1.7, Borussia Dortmund 1.7. Son 5 maç: RB Leipzig GBMBM, Borussia Dortmund BMGGG."}, {"zaman": "2026-12-19T14:30Z", "yarisma": "Almanya Bundesliga", "ev": "Bayer Leverkusen", "dep": "Eintracht Frankfurt", "ad": "Bayer Leverkusen kazanır", "p": 0.645, "oran": 1.45, "gercek_oran": true, "id": "401884698", "espn": "ger.1", "pazar": "ms", "taraf": 0, "neden": "Olasılık oranlartan, modelin hesabı %66. Son 5 maç: Bayer Leverkusen GGGGG, Eintracht Frankfurt BGBGB."}, {"zaman": "2026-12-19T14:30Z", "yarisma": "Almanya Bundesliga", "ev": "SV Elversberg", "dep": "Hamburg SV", "ad": "Karşılıklı gol var", "p": 0.629, "oran": 1.59, "gercek_oran": false, "id": "401884692", "espn": "ger.1", "pazar": "kg", "taraf": 0, "neden": "Beklenen goller SV Elversberg 1.9, Hamburg SV 1.3. Son 5 maç: SV Elversberg MMMGG, Hamburg SV GMBGM."}, {"zaman": "2026-12-19T12:30Z", "yarisma": "İngiltere Premier Lig", "ev": "Brentford", "dep": "Newcastle United", "ad": "3,5 sarı kart üstü", "p": 0.618, "oran": 1.62, "gercek_oran": false, "id": "401879203", "espn": "eng.1", "pazar": "sari", "taraf": 0, "neden": "Maç için beklenen toplam sarı kart 4.2 (çizgi 3,5). Son 5 maç: Brentford GGBBG, Newcastle United BGGMG."}]}, {"ad": "Riskli · bugün", "kapsam": "bugun", "aciklama": "Olasılığı düşük ama oranı yüksek seçimler.", "havuz": 19, "olasilik": 0.0228, "oran": 35.94, "gercek_oran": false, "secimler": [{"zaman": "2026-12-19T16:00Z", "yarisma": "Süper Lig", "ev": "Galatasaray", "dep": "Alanyaspor", "ad": "Karşılıklı gol var", "p": 0.498, "oran": 2.01, "gercek_oran": false, "id": "401888216", "espn": "tur.1", "pazar": "kg", "taraf": 0, "neden": "Beklenen goller Galatasaray 2.6, Alanyaspor 0.8. Son 5 maç: Galatasaray GBGBG, Alanyaspor MMMBM."}, {"zaman": "2026-12-19T15:00Z", "yarisma": "İngiltere Premier Lig", "ev": "Manchester City", "dep": "Hull City", "ad": "Karşılıklı gol var", "p": 0.495, "oran": 2.02, "gercek_oran": false, "id": "401879199", "espn": "eng.1", "pazar": "kg", "taraf": 0, "neden": "Beklenen goller Manchester City 2.5, Hull City 0.8. Son 5 maç: Manchester City BGBMB, Hull City GGBGG."}, {"zaman": "2026-12-19T17:00Z", "yarisma": "İtalya Serie A", "ev": "AC Milan", "dep": "Como", "ad": "2,5 gol altı", "p": 0.465, "oran": 2.01, "gercek_oran": true, "id": "401875044", "espn": "ita.1", "pazar": "gol25", "taraf": 1, "neden": "Maç için beklenen toplam gol 2.5 (çizgi 2,5). Son 5 maç: AC Milan GGGGB, Como GGMBG."}, {"zaman": "2026-12-19T17:30Z", "yarisma": "İspanya La Liga", "ev": "Osasuna", "dep": "Villarreal", "ad": "2,5 gol altı", "p": 0.456, "oran": 2.05, "gercek_oran": true, "id": "401882760", "espn": "esp.1", "pazar": "gol25", "taraf": 1, "neden": "Maç için beklenen toplam gol 2.9 (çizgi 2,5). Son 5 maç: Osasuna BGBGM, Villarreal GGGGG."}, {"zaman": "2026-12-19T15:15Z", "yarisma": "İspanya La Liga", "ev": "Valencia", "dep": "Espanyol", "ad": "Valencia kazanır", "p": 0.436, "oran": 2.15, "gercek_oran": true, "id": "401882757", "espn": "esp.1", "pazar": "ms", "taraf": 0, "neden": "Olasılık oranlartan, modelin hesabı %42. Son 5 maç: Valencia MGBGB, Espanyol BGBBB."}]}]}
+{
+ "2026-12-15": [
+  {
+   "ad": "Az riskli",
+   "aciklama": "Her maçtan olasılığı en yüksek seçim.",
+   "havuz": 8,
+   "olasilik": 0.2934,
+   "oran": 3.11,
+   "gercek_oran": false,
+   "secimler": [
+    {
+     "zaman": "2026-12-18T19:30Z",
+     "yarisma": "Almanya Bundesliga",
+     "ev": "Bayern Munich",
+     "dep": "Werder Bremen",
+     "ad": "24,5 şut üstü",
+     "p": 0.861,
+     "oran": 1.16,
+     "gercek_oran": false,
+     "id": "401884700",
+     "espn": "ger.1",
+     "pazar": "sut",
+     "taraf": 0,
+     "neden": "Maç için beklenen toplam şut 31.5 (çizgi 24,5). Son 5 maç: Bayern Munich MBGMM, Werder Bremen MGBMM.",
+     "skor": [
+      2,
+      0
+     ],
+     "tuttu": true
+    },
+    {
+     "zaman": "2026-12-17T20:00Z",
+     "yarisma": "Konferans Ligi",
+     "ev": "Ajax Amsterdam",
+     "dep": "Getafe",
+     "ad": "3,5 sarı kart üstü",
+     "p": 0.802,
+     "oran": 1.25,
+     "gercek_oran": false,
+     "id": "401915731",
+     "espn": "uefa.europa.conf",
+     "pazar": "sari",
+     "taraf": 0,
+     "neden": "Maç için beklenen toplam sarı kart 5.5 (çizgi 3,5). Son 5 maç: Ajax Amsterdam GBGMG, Getafe MBMGM.",
+     "skor": [
+      1,
+      2
+     ],
+     "tuttu": true
+    },
+    {
+     "zaman": "2026-12-18T17:30Z",
+     "yarisma": "İtalya Serie A",
+     "ev": "Frosinone",
+     "dep": "Lazio",
+     "ad": "24,5 şut üstü",
+     "p": 0.781,
+     "oran": 1.28,
+     "gercek_oran": false,
+     "id": "401875016",
+     "espn": "ita.1",
+     "pazar": "sut",
+     "taraf": 0,
+     "neden": "Maç için beklenen toplam şut 29.5 (çizgi 24,5). Son 5 maç: Frosinone MMGBG, Lazio BGGBG.",
+     "skor": [
+      2,
+      6
+     ],
+     "tuttu": true
+    },
+    {
+     "zaman": "2026-12-18T17:00Z",
+     "yarisma": "Süper Lig",
+     "ev": "Kasımpaşa",
+     "dep": "Fenerbahçe",
+     "ad": "3,5 sarı kart üstü",
+     "p": 0.763,
+     "oran": 1.31,
+     "gercek_oran": false,
+     "id": "401888219",
+     "espn": "tur.1",
+     "pazar": "sari",
+     "taraf": 0,
+     "neden": "Maç için beklenen toplam sarı kart 5.2 (çizgi 3,5). Son 5 maç: Kasımpaşa GGMBG, Fenerbahçe GGBBG.",
+     "skor": [
+      0,
+      0
+     ],
+     "tuttu": true
+    },
+    {
+     "zaman": "2026-12-18T19:45Z",
+     "yarisma": "İtalya Serie A",
+     "ev": "Lecce",
+     "dep": "Internazionale",
+     "ad": "Internazionale kazanır",
+     "p": 0.713,
+     "oran": 1.28,
+     "gercek_oran": true,
+     "id": "401874996",
+     "espn": "ita.1",
+     "pazar": "ms",
+     "taraf": 2,
+     "neden": "Olasılık oranlartan, modelin hesabı %70. Son 5 maç: Lecce BMMGM, Internazionale GGBMB.",
+     "skor": [
+      1,
+      5
+     ],
+     "tuttu": true
+    }
+   ]
+  },
+  {
+   "ad": "Orta riskli",
+   "aciklama": "Olasılığı makul, oranı biraz daha yüksek seçimler.",
+   "havuz": 8,
+   "olasilik": 0.0861,
+   "oran": 10.8,
+   "gercek_oran": false,
+   "secimler": [
+    {
+     "zaman": "2026-12-18T17:00Z",
+     "yarisma": "Süper Lig",
+     "ev": "Kasımpaşa",
+     "dep": "Fenerbahçe",
+     "ad": "Fenerbahçe kazanır",
+     "p": 0.637,
+     "oran": 1.46,
+     "gercek_oran": true,
+     "id": "401888219",
+     "espn": "tur.1",
+     "pazar": "ms",
+     "taraf": 2,
+     "neden": "Olasılık oranlartan, modelin hesabı %56. Son 5 maç: Kasımpaşa GGMBG, Fenerbahçe GGBBG.",
+     "skor": [
+      0,
+      0
+     ],
+     "tuttu": false
+    },
+    {
+     "zaman": "2026-12-17T20:00Z",
+     "yarisma": "Konferans Ligi",
+     "ev": "Ajax Amsterdam",
+     "dep": "Getafe",
+     "ad": "24,5 şut altı",
+     "p": 0.622,
+     "oran": 1.61,
+     "gercek_oran": false,
+     "id": "401915731",
+     "espn": "uefa.europa.conf",
+     "pazar": "sut",
+     "taraf": 1,
+     "neden": "Maç için beklenen toplam şut 23.0 (çizgi 24,5). Son 5 maç: Ajax Amsterdam GBGMG, Getafe MBMGM.",
+     "skor": [
+      1,
+      2
+     ],
+     "tuttu": false
+    },
+    {
+     "zaman": "2026-12-18T19:45Z",
+     "yarisma": "İtalya Serie A",
+     "ev": "Lecce",
+     "dep": "Internazionale",
+     "ad": "3,5 sarı kart altı",
+     "p": 0.613,
+     "oran": 1.63,
+     "gercek_oran": false,
+     "id": "401874996",
+     "espn": "ita.1",
+     "pazar": "sari",
+     "taraf": 1,
+     "neden": "Maç için beklenen toplam sarı kart 3.2 (çizgi 3,5). Son 5 maç: Lecce BMMGM, Internazionale GGBMB.",
+     "skor": [
+      1,
+      5
+     ],
+     "tuttu": true
+    },
+    {
+     "zaman": "2026-12-18T19:30Z",
+     "yarisma": "Almanya Bundesliga",
+     "ev": "Bayern Munich",
+     "dep": "Werder Bremen",
+     "ad": "Karşılıklı gol var",
+     "p": 0.6,
+     "oran": 1.67,
+     "gercek_oran": false,
+     "id": "401884700",
+     "espn": "ger.1",
+     "pazar": "kg",
+     "taraf": 0,
+     "neden": "Beklenen goller Bayern Munich 3.5, Werder Bremen 1.0. Son 5 maç: Bayern Munich MBGMM, Werder Bremen MGBMM.",
+     "skor": [
+      2,
+      0
+     ],
+     "tuttu": false
+    },
+    {
+     "zaman": "2026-12-17T20:00Z",
+     "yarisma": "Konferans Ligi",
+     "ev": "Pafos",
+     "dep": "Heart of Midlothian",
+     "ad": "24,5 şut üstü",
+     "p": 0.591,
+     "oran": 1.69,
+     "gercek_oran": false,
+     "id": "401915617",
+     "espn": "uefa.europa.conf",
+     "pazar": "sut",
+     "taraf": 0,
+     "neden": "Maç için beklenen toplam şut 26.1 (çizgi 24,5). Son 5 maç: Pafos MBMMG, Heart of Midlothian GGGGG.",
+     "skor": [
+      0,
+      2
+     ],
+     "tuttu": true
+    }
+   ]
+  },
+  {
+   "ad": "Riskli",
+   "aciklama": "Olasılığı düşük ama oranı yüksek seçimler.",
+   "havuz": 8,
+   "olasilik": 0.023,
+   "oran": 39.81,
+   "gercek_oran": false,
+   "secimler": [
+    {
+     "zaman": "2026-12-17T20:00Z",
+     "yarisma": "Konferans Ligi",
+     "ev": "Pafos",
+     "dep": "Heart of Midlothian",
+     "ad": "Karşılıklı gol var",
+     "p": 0.499,
+     "oran": 2.0,
+     "gercek_oran": false,
+     "id": "401915617",
+     "espn": "uefa.europa.conf",
+     "pazar": "kg",
+     "taraf": 0,
+     "neden": "Beklenen goller Pafos 1.5, Heart of Midlothian 1.0. Son 5 maç: Pafos MBMMG, Heart of Midlothian GGGGG.",
+     "skor": [
+      0,
+      2
+     ],
+     "tuttu": false
+    },
+    {
+     "zaman": "2026-12-17T20:00Z",
+     "yarisma": "Konferans Ligi",
+     "ev": "Red Star Belgrade",
+     "dep": "Trabzonspor",
+     "ad": "2,5 gol üstü",
+     "p": 0.487,
+     "oran": 2.05,
+     "gercek_oran": false,
+     "id": "401915622",
+     "espn": "uefa.europa.conf",
+     "pazar": "gol25",
+     "taraf": 0,
+     "neden": "Maç için beklenen toplam gol 2.6 (çizgi 2,5). Son 5 maç: Red Star Belgrade MBGBG, Trabzonspor GGGGM.",
+     "skor": [
+      2,
+      1
+     ],
+     "tuttu": true
+    },
+    {
+     "zaman": "2026-12-17T20:00Z",
+     "yarisma": "Konferans Ligi",
+     "ev": "Panathinaikos",
+     "dep": "Brighton & Hove Albion",
+     "ad": "2,5 gol altı",
+     "p": 0.481,
+     "oran": 2.08,
+     "gercek_oran": false,
+     "id": "401915616",
+     "espn": "uefa.europa.conf",
+     "pazar": "gol25",
+     "taraf": 1,
+     "neden": "Maç için beklenen toplam gol 2.8 (çizgi 2,5). Son 5 maç: Panathinaikos MGGMG, Brighton & Hove Albion MBBBG.",
+     "skor": [
+      1,
+      1
+     ],
+     "tuttu": true
+    },
+    {
+     "zaman": "2026-12-18T19:45Z",
+     "yarisma": "İtalya Serie A",
+     "ev": "Lecce",
+     "dep": "Internazionale",
+     "ad": "Karşılıklı gol var",
+     "p": 0.462,
+     "oran": 2.16,
+     "gercek_oran": false,
+     "id": "401874996",
+     "espn": "ita.1",
+     "pazar": "kg",
+     "taraf": 0,
+     "neden": "Beklenen goller Lecce 0.7, Internazionale 2.2. Son 5 maç: Lecce BMMGM, Internazionale GGBMB.",
+     "skor": [
+      1,
+      5
+     ],
+     "tuttu": true
+    },
+    {
+     "zaman": "2026-12-18T17:30Z",
+     "yarisma": "İtalya Serie A",
+     "ev": "Frosinone",
+     "dep": "Lazio",
+     "ad": "Lazio kazanır",
+     "p": 0.426,
+     "oran": 2.15,
+     "gercek_oran": true,
+     "id": "401875016",
+     "espn": "ita.1",
+     "pazar": "ms",
+     "taraf": 2,
+     "neden": "Olasılık oranlartan, modelin hesabı %46. Son 5 maç: Frosinone MMGBG, Lazio BGGBG.",
+     "skor": [
+      2,
+      6
+     ],
+     "tuttu": true
+    }
+   ]
+  }
+ ],
+ "2026-12-16": [
+  {
+   "ad": "Az riskli",
+   "aciklama": "Her maçtan olasılığı en yüksek seçim.",
+   "havuz": 31,
+   "olasilik": 0.429,
+   "oran": 2.23,
+   "gercek_oran": false,
+   "secimler": [
+    {
+     "zaman": "2026-12-17T20:00Z",
+     "yarisma": "Konferans Ligi",
+     "ev": "Atalanta",
+     "dep": "Mjällby AIF",
+     "ad": "24,5 şut üstü",
+     "p": 0.863,
+     "oran": 1.16,
+     "gercek_oran": false,
+     "id": "401915626",
+     "espn": "uefa.europa.conf",
+     "pazar": "sut",
+     "taraf": 0,
+     "neden": "Maç için beklenen toplam şut 31.6 (çizgi 24,5). Son 5 maç: Atalanta GGBGG, Mjällby AIF BBMMM.",
+     "skor": [
+      4,
+      0
+     ],
+     "tuttu": true
+    },
+    {
+     "zaman": "2026-12-18T19:30Z",
+     "yarisma": "Almanya Bundesliga",
+     "ev": "Bayern Munich",
+     "dep": "Werder Bremen",
+     "ad": "İlk yarıda gol var",
+     "p": 0.863,
+     "oran": 1.16,
+     "gercek_oran": false,
+     "id": "401884700",
+     "espn": "ger.1",
+     "pazar": "kombine",
+     "taraf": [
+      [
+       "iy",
+       "05u"
+      ]
+     ],
+     "neden": "Beklenen goller Bayern Munich 3.5, Werder Bremen 1.0; golların yaklaşık %45'i ilk yarıda atılıyor. İlk yarı olasılığı lig verisinden tahmin edilir, bahis oranı yoktur.",
+     "skor": [
+      2,
+      0
+     ],
+     "tuttu": true
+    },
+    {
+     "zaman": "2026-12-19T20:00Z",
+     "yarisma": "İspanya La Liga",
+     "ev": "Barcelona",
+     "dep": "Real Sociedad",
+     "ad": "İlk yarıda gol var",
+     "p": 0.856,
+     "oran": 1.17,
+     "gercek_oran": false,
+     "id": "401882762",
+     "espn": "esp.1",
+     "pazar": "kombine",
+     "taraf": [
+      [
+       "iy",
+       "05u"
+      ]
+     ],
+     "neden": "Beklenen goller Barcelona 3.3, Real Sociedad 1.0; golların yaklaşık %45'i ilk yarıda atılıyor. İlk yarı olasılığı lig verisinden tahmin edilir, bahis oranı yoktur."
+    },
+    {
+     "zaman": "2026-12-17T20:00Z",
+     "yarisma": "Konferans Ligi",
+     "ev": "FC Nordsjælland",
+     "dep": "KuPS Kuopio",
+     "ad": "FC Nordsjælland kazanır",
+     "p": 0.839,
+     "oran": 1.14,
+     "gercek_oran": true,
+     "id": "401915729",
+     "espn": "uefa.europa.conf",
+     "pazar": "ms",
+     "taraf": 0,
+     "neden": "Olasılık oranlartan, modelin hesabı %78. Son 5 maç: FC Nordsjælland GGMBG, KuPS Kuopio MBMMM.",
+     "skor": [
+      5,
+      1
+     ],
+     "tuttu": true
+    },
+    {
+     "zaman": "2026-12-17T20:00Z",
+     "yarisma": "Konferans Ligi",
+     "ev": "Ajax Amsterdam",
+     "dep": "Getafe",
+     "ad": "3,5 sarı kart üstü",
+     "p": 0.802,
+     "oran": 1.25,
+     "gercek_oran": false,
+     "id": "401915731",
+     "espn": "uefa.europa.conf",
+     "pazar": "sari",
+     "taraf": 0,
+     "neden": "Maç için beklenen toplam sarı kart 5.5 (çizgi 3,5). Son 5 maç: Ajax Amsterdam GBGMG, Getafe MBMGM.",
+     "skor": [
+      1,
+      2
+     ],
+     "tuttu": true
+    }
+   ]
+  },
+  {
+   "ad": "Orta riskli",
+   "aciklama": "Olasılığı makul, oranı biraz daha yüksek seçimler.",
+   "havuz": 31,
+   "olasilik": 0.1217,
+   "oran": 7.89,
+   "gercek_oran": false,
+   "secimler": [
+    {
+     "zaman": "2026-12-19T10:30Z",
+     "yarisma": "Süper Lig",
+     "ev": "Konyaspor",
+     "dep": "Eyüpspor",
+     "ad": "İlk yarıda gol var",
+     "p": 0.659,
+     "oran": 1.52,
+     "gercek_oran": false,
+     "id": "401888217",
+     "espn": "tur.1",
+     "pazar": "kombine",
+     "taraf": [
+      [
+       "iy",
+       "05u"
+      ]
+     ],
+     "neden": "Beklenen goller Konyaspor 1.6, Eyüpspor 0.8; golların yaklaşık %45'i ilk yarıda atılıyor. İlk yarı olasılığı lig verisinden tahmin edilir, bahis oranı yoktur."
+    },
+    {
+     "zaman": "2026-12-18T19:30Z",
+     "yarisma": "Almanya Bundesliga",
+     "ev": "Bayern Munich",
+     "dep": "Werder Bremen",
+     "ad": "İlk yarı Bayern Munich önde",
+     "p": 0.658,
+     "oran": 1.52,
+     "gercek_oran": false,
+     "id": "401884700",
+     "espn": "ger.1",
+     "pazar": "kombine",
+     "taraf": [
+      [
+       "iy",
+       "1"
+      ]
+     ],
+     "neden": "Beklenen goller Bayern Munich 3.5, Werder Bremen 1.0; golların yaklaşık %45'i ilk yarıda atılıyor. İlk yarı olasılığı lig verisinden tahmin edilir, bahis oranı yoktur.",
+     "skor": [
+      2,
+      0
+     ],
+     "tuttu": true
+    },
+    {
+     "zaman": "2026-12-17T20:00Z",
+     "yarisma": "Konferans Ligi",
+     "ev": "FC Nordsjælland",
+     "dep": "KuPS Kuopio",
+     "ad": "Karşılıklı gol yok",
+     "p": 0.656,
+     "oran": 1.52,
+     "gercek_oran": false,
+     "id": "401915729",
+     "espn": "uefa.europa.conf",
+     "pazar": "kg",
+     "taraf": 1,
+     "neden": "Beklenen goller FC Nordsjælland 2.3, KuPS Kuopio 0.5. Son 5 maç: FC Nordsjælland GGMBG, KuPS Kuopio MBMMM.",
+     "skor": [
+      5,
+      1
+     ],
+     "tuttu": false
+    },
+    {
+     "zaman": "2026-12-19T13:00Z",
+     "yarisma": "İspanya La Liga",
+     "ev": "Sevilla",
+     "dep": "Racing Santander",
+     "ad": "8,5 isabetli şut üstü",
+     "p": 0.655,
+     "oran": 1.53,
+     "gercek_oran": false,
+     "id": "401882758",
+     "espn": "esp.1",
+     "pazar": "isabet",
+     "taraf": 0,
+     "neden": "Maç için beklenen toplam isabetli şut 9.9 (çizgi 8,5). Son 5 maç: Sevilla BBGGB, Racing Santander GGGMB."
+    },
+    {
+     "zaman": "2026-12-17T20:00Z",
+     "yarisma": "Konferans Ligi",
+     "ev": "Ajax Amsterdam",
+     "dep": "Getafe",
+     "ad": "Ajax Amsterdam kazanır",
+     "p": 0.653,
+     "oran": 1.47,
+     "gercek_oran": true,
+     "id": "401915731",
+     "espn": "uefa.europa.conf",
+     "pazar": "ms",
+     "taraf": 0,
+     "neden": "Olasılık oranlartan, modelin hesabı %55. Son 5 maç: Ajax Amsterdam GBGMG, Getafe MBMGM.",
+     "skor": [
+      1,
+      2
+     ],
+     "tuttu": false
+    }
+   ]
+  },
+  {
+   "ad": "Riskli",
+   "aciklama": "Olasılığı düşük ama oranı yüksek seçimler.",
+   "havuz": 31,
+   "olasilik": 0.0268,
+   "oran": 35.34,
+   "gercek_oran": false,
+   "secimler": [
+    {
+     "zaman": "2026-12-19T16:00Z",
+     "yarisma": "Süper Lig",
+     "ev": "Galatasaray",
+     "dep": "Alanyaspor",
+     "ad": "Karşılıklı gol var",
+     "p": 0.498,
+     "oran": 2.01,
+     "gercek_oran": false,
+     "id": "401888216",
+     "espn": "tur.1",
+     "pazar": "kg",
+     "taraf": 0,
+     "neden": "Beklenen goller Galatasaray 2.6, Alanyaspor 0.8. Son 5 maç: Galatasaray GBGBG, Alanyaspor MMMBM."
+    },
+    {
+     "zaman": "2026-12-17T20:00Z",
+     "yarisma": "Konferans Ligi",
+     "ev": "Pafos",
+     "dep": "Heart of Midlothian",
+     "ad": "Karşılıklı gol var",
+     "p": 0.497,
+     "oran": 2.01,
+     "gercek_oran": false,
+     "id": "401915617",
+     "espn": "uefa.europa.conf",
+     "pazar": "kg",
+     "taraf": 0,
+     "neden": "Beklenen goller Pafos 1.5, Heart of Midlothian 1.0. Son 5 maç: Pafos MBMMG, Heart of Midlothian GGGGG.",
+     "skor": [
+      0,
+      2
+     ],
+     "tuttu": false
+    },
+    {
+     "zaman": "2026-12-17T20:00Z",
+     "yarisma": "Konferans Ligi",
+     "ev": "Red Star Belgrade",
+     "dep": "Trabzonspor",
+     "ad": "2,5 gol üstü",
+     "p": 0.495,
+     "oran": 2.02,
+     "gercek_oran": false,
+     "id": "401915622",
+     "espn": "uefa.europa.conf",
+     "pazar": "gol25",
+     "taraf": 0,
+     "neden": "Maç için beklenen toplam gol 2.7 (çizgi 2,5). Son 5 maç: Red Star Belgrade MBGBG, Trabzonspor GGGGM.",
+     "skor": [
+      2,
+      1
+     ],
+     "tuttu": true
+    },
+    {
+     "zaman": "2026-12-17T20:00Z",
+     "yarisma": "Konferans Ligi",
+     "ev": "FC Nordsjælland",
+     "dep": "KuPS Kuopio",
+     "ad": "2,5 gol altı",
+     "p": 0.485,
+     "oran": 2.06,
+     "gercek_oran": false,
+     "id": "401915729",
+     "espn": "uefa.europa.conf",
+     "pazar": "gol25",
+     "taraf": 1,
+     "neden": "Maç için beklenen toplam gol 2.8 (çizgi 2,5). Son 5 maç: FC Nordsjælland GGMBG, KuPS Kuopio MBMMM.",
+     "skor": [
+      5,
+      1
+     ],
+     "tuttu": false
+    },
+    {
+     "zaman": "2026-12-19T15:15Z",
+     "yarisma": "İspanya La Liga",
+     "ev": "Valencia",
+     "dep": "Espanyol",
+     "ad": "Valencia kazanır",
+     "p": 0.451,
+     "oran": 2.1,
+     "gercek_oran": true,
+     "id": "401882757",
+     "espn": "esp.1",
+     "pazar": "ms",
+     "taraf": 0,
+     "neden": "Olasılık oranlartan, modelin hesabı %42. Son 5 maç: Valencia MGBGB, Espanyol BGBBB."
+    }
+   ]
+  }
+ ],
+ "2026-12-17": [
+  {
+   "ad": "Az riskli",
+   "aciklama": "Her maçtan olasılığı en yüksek seçim.",
+   "havuz": 50,
+   "olasilik": 0.4416,
+   "oran": 2.15,
+   "gercek_oran": false,
+   "secimler": [
+    {
+     "zaman": "2026-12-18T19:30Z",
+     "yarisma": "Almanya Bundesliga",
+     "ev": "Bayern Munich",
+     "dep": "Werder Bremen",
+     "ad": "24,5 şut üstü",
+     "p": 0.884,
+     "oran": 1.13,
+     "gercek_oran": false,
+     "id": "401884700",
+     "espn": "ger.1",
+     "pazar": "sut",
+     "taraf": 0,
+     "neden": "Maç için beklenen toplam şut 31.5 (çizgi 24,5). Son 5 maç: Bayern Munich MBGMM, Werder Bremen MGBMM.",
+     "skor": [
+      2,
+      0
+     ],
+     "tuttu": true
+    },
+    {
+     "zaman": "2026-12-17T20:00Z",
+     "yarisma": "Konferans Ligi",
+     "ev": "Atalanta",
+     "dep": "Mjällby AIF",
+     "ad": "24,5 şut üstü",
+     "p": 0.857,
+     "oran": 1.17,
+     "gercek_oran": false,
+     "id": "401915626",
+     "espn": "uefa.europa.conf",
+     "pazar": "sut",
+     "taraf": 0,
+     "neden": "Maç için beklenen toplam şut 31.6 (çizgi 24,5). Son 5 maç: Atalanta GGBGG, Mjällby AIF BBMMM.",
+     "skor": [
+      4,
+      0
+     ],
+     "tuttu": true
+    },
+    {
+     "zaman": "2026-12-19T20:00Z",
+     "yarisma": "İspanya La Liga",
+     "ev": "Barcelona",
+     "dep": "Real Sociedad",
+     "ad": "İlk yarıda gol var",
+     "p": 0.856,
+     "oran": 1.17,
+     "gercek_oran": false,
+     "id": "401882762",
+     "espn": "esp.1",
+     "pazar": "kombine",
+     "taraf": [
+      [
+       "iy",
+       "05u"
+      ]
+     ],
+     "neden": "Beklenen goller Barcelona 3.3, Real Sociedad 1.0; golların yaklaşık %45'i ilk yarıda atılıyor. İlk yarı olasılığı lig verisinden tahmin edilir, bahis oranı yoktur."
+    },
+    {
+     "zaman": "2026-12-17T20:00Z",
+     "yarisma": "Konferans Ligi",
+     "ev": "FC Nordsjælland",
+     "dep": "KuPS Kuopio",
+     "ad": "FC Nordsjælland kazanır",
+     "p": 0.848,
+     "oran": 1.12,
+     "gercek_oran": true,
+     "id": "401915729",
+     "espn": "uefa.europa.conf",
+     "pazar": "ms",
+     "taraf": 0,
+     "neden": "Olasılık oranlartan, modelin hesabı %78. Son 5 maç: FC Nordsjælland GGMBG, KuPS Kuopio MBMMM.",
+     "skor": [
+      5,
+      1
+     ],
+     "tuttu": true
+    },
+    {
+     "zaman": "2026-12-19T14:30Z",
+     "yarisma": "Almanya Bundesliga",
+     "ev": "Bayer Leverkusen",
+     "dep": "Eintracht Frankfurt",
+     "ad": "İlk yarıda gol var",
+     "p": 0.803,
+     "oran": 1.25,
+     "gercek_oran": false,
+     "id": "401884698",
+     "espn": "ger.1",
+     "pazar": "kombine",
+     "taraf": [
+      [
+       "iy",
+       "05u"
+      ]
+     ],
+     "neden": "Beklenen goller Bayer Leverkusen 2.5, Eintracht Frankfurt 1.2; golların yaklaşık %45'i ilk yarıda atılıyor. İlk yarı olasılığı lig verisinden tahmin edilir, bahis oranı yoktur."
+    }
+   ]
+  },
+  {
+   "ad": "Orta riskli",
+   "aciklama": "Olasılığı makul, oranı biraz daha yüksek seçimler.",
+   "havuz": 50,
+   "olasilik": 0.122,
+   "oran": 8.19,
+   "gercek_oran": false,
+   "secimler": [
+    {
+     "zaman": "2026-12-19T10:30Z",
+     "yarisma": "Süper Lig",
+     "ev": "Konyaspor",
+     "dep": "Eyüpspor",
+     "ad": "İlk yarıda gol var",
+     "p": 0.659,
+     "oran": 1.52,
+     "gercek_oran": false,
+     "id": "401888217",
+     "espn": "tur.1",
+     "pazar": "kombine",
+     "taraf": [
+      [
+       "iy",
+       "05u"
+      ]
+     ],
+     "neden": "Beklenen goller Konyaspor 1.6, Eyüpspor 0.8; golların yaklaşık %45'i ilk yarıda atılıyor. İlk yarı olasılığı lig verisinden tahmin edilir, bahis oranı yoktur."
+    },
+    {
+     "zaman": "2026-12-20T17:00Z",
+     "yarisma": "İtalya Serie A",
+     "ev": "Genoa",
+     "dep": "Udinese",
+     "ad": "İlk yarıda gol var",
+     "p": 0.659,
+     "oran": 1.52,
+     "gercek_oran": false,
+     "id": "401875045",
+     "espn": "ita.1",
+     "pazar": "kombine",
+     "taraf": [
+      [
+       "iy",
+       "05u"
+      ]
+     ],
+     "neden": "Beklenen goller Genoa 1.3, Udinese 1.1; golların yaklaşık %45'i ilk yarıda atılıyor. İlk yarı olasılığı lig verisinden tahmin edilir, bahis oranı yoktur."
+    },
+    {
+     "zaman": "2026-12-17T20:00Z",
+     "yarisma": "Konferans Ligi",
+     "ev": "FC Nordsjælland",
+     "dep": "KuPS Kuopio",
+     "ad": "Karşılıklı gol yok",
+     "p": 0.658,
+     "oran": 1.52,
+     "gercek_oran": false,
+     "id": "401915729",
+     "espn": "uefa.europa.conf",
+     "pazar": "kg",
+     "taraf": 1,
+     "neden": "Beklenen goller FC Nordsjælland 2.3, KuPS Kuopio 0.5. Son 5 maç: FC Nordsjælland GGMBG, KuPS Kuopio MBMMM.",
+     "skor": [
+      5,
+      1
+     ],
+     "tuttu": false
+    },
+    {
+     "zaman": "2026-12-19T13:00Z",
+     "yarisma": "İspanya La Liga",
+     "ev": "Sevilla",
+     "dep": "Racing Santander",
+     "ad": "8,5 isabetli şut üstü",
+     "p": 0.654,
+     "oran": 1.53,
+     "gercek_oran": false,
+     "id": "401882758",
+     "espn": "esp.1",
+     "pazar": "isabet",
+     "taraf": 0,
+     "neden": "Maç için beklenen toplam isabetli şut 9.9 (çizgi 8,5). Son 5 maç: Sevilla BBGGB, Racing Santander GGGMB."
+    },
+    {
+     "zaman": "2026-12-20T13:00Z",
+     "yarisma": "Süper Lig",
+     "ev": "Samsunspor",
+     "dep": "Gaziantep FK",
+     "ad": "3,5 sarı kart üstü",
+     "p": 0.653,
+     "oran": 1.53,
+     "gercek_oran": false,
+     "id": "401888214",
+     "espn": "tur.1",
+     "pazar": "sari",
+     "taraf": 0,
+     "neden": "Maç için beklenen toplam sarı kart 4.5 (çizgi 3,5). Son 5 maç: Samsunspor GMGMG, Gaziantep FK MMMMM."
+    }
+   ]
+  },
+  {
+   "ad": "Riskli",
+   "aciklama": "Olasılığı düşük ama oranı yüksek seçimler.",
+   "havuz": 50,
+   "olasilik": 0.0281,
+   "oran": 32.65,
+   "gercek_oran": false,
+   "secimler": [
+    {
+     "zaman": "2026-12-19T16:00Z",
+     "yarisma": "Süper Lig",
+     "ev": "Galatasaray",
+     "dep": "Alanyaspor",
+     "ad": "Karşılıklı gol var",
+     "p": 0.498,
+     "oran": 2.01,
+     "gercek_oran": false,
+     "id": "401888216",
+     "espn": "tur.1",
+     "pazar": "kg",
+     "taraf": 0,
+     "neden": "Beklenen goller Galatasaray 2.6, Alanyaspor 0.8. Son 5 maç: Galatasaray GBGBG, Alanyaspor MMMBM."
+    },
+    {
+     "zaman": "2026-12-20T13:00Z",
+     "yarisma": "İspanya La Liga",
+     "ev": "Rayo Vallecano",
+     "dep": "Málaga",
+     "ad": "2,5 gol altı",
+     "p": 0.498,
+     "oran": 2.01,
+     "gercek_oran": false,
+     "id": "401882759",
+     "espn": "esp.1",
+     "pazar": "gol25",
+     "taraf": 1,
+     "neden": "Maç için beklenen toplam gol 2.7 (çizgi 2,5). Son 5 maç: Rayo Vallecano MGGMM, Málaga MMMMM."
+    },
+    {
+     "zaman": "2026-12-20T17:30Z",
+     "yarisma": "İspanya La Liga",
+     "ev": "Alavés",
+     "dep": "Elche",
+     "ad": "Karşılıklı gol var",
+     "p": 0.498,
+     "oran": 2.01,
+     "gercek_oran": false,
+     "id": "401882766",
+     "espn": "esp.1",
+     "pazar": "kg",
+     "taraf": 0,
+     "neden": "Beklenen goller Alavés 1.5, Elche 1.0. Son 5 maç: Alavés BGGBB, Elche MBMMB."
+    },
+    {
+     "zaman": "2026-12-17T20:00Z",
+     "yarisma": "Konferans Ligi",
+     "ev": "Red Star Belgrade",
+     "dep": "Trabzonspor",
+     "ad": "2,5 gol üstü",
+     "p": 0.496,
+     "oran": 2.02,
+     "gercek_oran": false,
+     "id": "401915622",
+     "espn": "uefa.europa.conf",
+     "pazar": "gol25",
+     "taraf": 0,
+     "neden": "Maç için beklenen toplam gol 2.7 (çizgi 2,5). Son 5 maç: Red Star Belgrade MBGBG, Trabzonspor GGGGM.",
+     "skor": [
+      2,
+      1
+     ],
+     "tuttu": true
+    },
+    {
+     "zaman": "2026-12-20T14:00Z",
+     "yarisma": "İtalya Serie A",
+     "ev": "Torino",
+     "dep": "Cagliari",
+     "ad": "Torino kazanır",
+     "p": 0.458,
+     "oran": 2.0,
+     "gercek_oran": true,
+     "id": "401874785",
+     "espn": "ita.1",
+     "pazar": "ms",
+     "taraf": 0,
+     "neden": "Olasılık oranlartan, modelin hesabı %44. Son 5 maç: Torino BMMBB, Cagliari GMMMB."
+    }
+   ]
+  },
+  {
+   "ad": "Az riskli · bugün",
+   "kapsam": "bugun",
+   "aciklama": "Her maçtan olasılığı en yüksek seçim.",
+   "havuz": 8,
+   "olasilik": 0.3359,
+   "oran": 2.84,
+   "gercek_oran": false,
+   "secimler": [
+    {
+     "zaman": "2026-12-17T20:00Z",
+     "yarisma": "Konferans Ligi",
+     "ev": "Atalanta",
+     "dep": "Mjällby AIF",
+     "ad": "24,5 şut üstü",
+     "p": 0.856,
+     "oran": 1.17,
+     "gercek_oran": false,
+     "id": "401915626",
+     "espn": "uefa.europa.conf",
+     "pazar": "sut",
+     "taraf": 0,
+     "neden": "Maç için beklenen toplam şut 31.6 (çizgi 24,5). Son 5 maç: Atalanta GGBGG, Mjällby AIF BBMMM.",
+     "skor": [
+      4,
+      0
+     ],
+     "tuttu": true
+    },
+    {
+     "zaman": "2026-12-17T20:00Z",
+     "yarisma": "Konferans Ligi",
+     "ev": "FC Nordsjælland",
+     "dep": "KuPS Kuopio",
+     "ad": "FC Nordsjælland kazanır",
+     "p": 0.851,
+     "oran": 1.12,
+     "gercek_oran": true,
+     "id": "401915729",
+     "espn": "uefa.europa.conf",
+     "pazar": "ms",
+     "taraf": 0,
+     "neden": "Olasılık oranlartan, modelin hesabı %78. Son 5 maç: FC Nordsjælland GGMBG, KuPS Kuopio MBMMM.",
+     "skor": [
+      5,
+      1
+     ],
+     "tuttu": true
+    },
+    {
+     "zaman": "2026-12-17T20:00Z",
+     "yarisma": "Konferans Ligi",
+     "ev": "Ajax Amsterdam",
+     "dep": "Getafe",
+     "ad": "3,5 sarı kart üstü",
+     "p": 0.802,
+     "oran": 1.25,
+     "gercek_oran": false,
+     "id": "401915731",
+     "espn": "uefa.europa.conf",
+     "pazar": "sari",
+     "taraf": 0,
+     "neden": "Maç için beklenen toplam sarı kart 5.5 (çizgi 3,5). Son 5 maç: Ajax Amsterdam GBGMG, Getafe MBMGM.",
+     "skor": [
+      1,
+      2
+     ],
+     "tuttu": true
+    },
+    {
+     "zaman": "2026-12-17T20:00Z",
+     "yarisma": "Konferans Ligi",
+     "ev": "Red Star Belgrade",
+     "dep": "Trabzonspor",
+     "ad": "24,5 şut üstü",
+     "p": 0.793,
+     "oran": 1.26,
+     "gercek_oran": false,
+     "id": "401915622",
+     "espn": "uefa.europa.conf",
+     "pazar": "sut",
+     "taraf": 0,
+     "neden": "Maç için beklenen toplam şut 28.7 (çizgi 24,5). Son 5 maç: Red Star Belgrade MBGBG, Trabzonspor GGGGM.",
+     "skor": [
+      2,
+      1
+     ],
+     "tuttu": true
+    },
+    {
+     "zaman": "2026-12-17T20:00Z",
+     "yarisma": "Konferans Ligi",
+     "ev": "KAA Gent",
+     "dep": "SK Brann",
+     "ad": "3,5 sarı kart altı",
+     "p": 0.725,
+     "oran": 1.38,
+     "gercek_oran": false,
+     "id": "401915618",
+     "espn": "uefa.europa.conf",
+     "pazar": "sari",
+     "taraf": 1,
+     "neden": "Maç için beklenen toplam sarı kart 2.6 (çizgi 3,5). Son 5 maç: KAA Gent MBMGB, SK Brann MGMGM.",
+     "skor": [
+      2,
+      0
+     ],
+     "tuttu": false
+    }
+   ]
+  },
+  {
+   "ad": "Orta riskli · bugün",
+   "kapsam": "bugun",
+   "aciklama": "Olasılığı makul, oranı biraz daha yüksek seçimler.",
+   "havuz": 8,
+   "olasilik": 0.0988,
+   "oran": 10.12,
+   "gercek_oran": false,
+   "secimler": [
+    {
+     "zaman": "2026-12-17T20:00Z",
+     "yarisma": "Konferans Ligi",
+     "ev": "FC Nordsjælland",
+     "dep": "KuPS Kuopio",
+     "ad": "Karşılıklı gol yok",
+     "p": 0.654,
+     "oran": 1.53,
+     "gercek_oran": false,
+     "id": "401915729",
+     "espn": "uefa.europa.conf",
+     "pazar": "kg",
+     "taraf": 1,
+     "neden": "Beklenen goller FC Nordsjælland 2.3, KuPS Kuopio 0.5. Son 5 maç: FC Nordsjælland GGMBG, KuPS Kuopio MBMMM.",
+     "skor": [
+      5,
+      1
+     ],
+     "tuttu": false
+    },
+    {
+     "zaman": "2026-12-17T20:00Z",
+     "yarisma": "Konferans Ligi",
+     "ev": "Ajax Amsterdam",
+     "dep": "Getafe",
+     "ad": "İlk yarıda gol var",
+     "p": 0.646,
+     "oran": 1.55,
+     "gercek_oran": false,
+     "id": "401915731",
+     "espn": "uefa.europa.conf",
+     "pazar": "kombine",
+     "taraf": [
+      [
+       "iy",
+       "05u"
+      ]
+     ],
+     "neden": "Beklenen goller Ajax Amsterdam 1.5, Getafe 0.8; golların yaklaşık %45'i ilk yarıda atılıyor. İlk yarı olasılığı lig verisinden tahmin edilir, bahis oranı yoktur.",
+     "skor": [
+      1,
+      2
+     ],
+     "tuttu": true
+    },
+    {
+     "zaman": "2026-12-17T20:00Z",
+     "yarisma": "Konferans Ligi",
+     "ev": "Panathinaikos",
+     "dep": "Brighton & Hove Albion",
+     "ad": "Brighton & Hove Albion yenilmez ve 1,5 gol üstü",
+     "p": 0.631,
+     "oran": 1.58,
+     "gercek_oran": false,
+     "id": "401915616",
+     "espn": "uefa.europa.conf",
+     "pazar": "kombine",
+     "taraf": [
+      [
+       "cs",
+       "X2"
+      ],
+      [
+       "gol",
+       "1.5u"
+      ]
+     ],
+     "neden": "Aynı maçın skor olasılıklarından hesaplandı. Beklenen goller Panathinaikos 1.0, Brighton & Hove Albion 1.8. Son 5 maç: Panathinaikos MGGMG, Brighton & Hove Albion MBBBG.",
+     "skor": [
+      1,
+      1
+     ],
+     "tuttu": true
+    },
+    {
+     "zaman": "2026-12-17T20:00Z",
+     "yarisma": "Konferans Ligi",
+     "ev": "Atalanta",
+     "dep": "Mjällby AIF",
+     "ad": "Karşılıklı gol yok",
+     "p": 0.629,
+     "oran": 1.59,
+     "gercek_oran": false,
+     "id": "401915626",
+     "espn": "uefa.europa.conf",
+     "pazar": "kg",
+     "taraf": 1,
+     "neden": "Beklenen goller Atalanta 2.6, Mjällby AIF 0.5. Son 5 maç: Atalanta GGBGG, Mjällby AIF BBMMM.",
+     "skor": [
+      4,
+      0
+     ],
+     "tuttu": true
+    },
+    {
+     "zaman": "2026-12-17T20:00Z",
+     "yarisma": "Konferans Ligi",
+     "ev": "Red Star Belgrade",
+     "dep": "Trabzonspor",
+     "ad": "8,5 isabetli şut altı",
+     "p": 0.589,
+     "oran": 1.7,
+     "gercek_oran": false,
+     "id": "401915622",
+     "espn": "uefa.europa.conf",
+     "pazar": "isabet",
+     "taraf": 1,
+     "neden": "Maç için beklenen toplam isabetli şut 8.0 (çizgi 8,5). Son 5 maç: Red Star Belgrade MBGBG, Trabzonspor GGGGM.",
+     "skor": [
+      2,
+      1
+     ],
+     "tuttu": true
+    }
+   ]
+  },
+  {
+   "ad": "Riskli · bugün",
+   "kapsam": "bugun",
+   "aciklama": "Olasılığı düşük ama oranı yüksek seçimler.",
+   "havuz": 8,
+   "olasilik": 0.025,
+   "oran": 38.01,
+   "gercek_oran": false,
+   "secimler": [
+    {
+     "zaman": "2026-12-17T20:00Z",
+     "yarisma": "Konferans Ligi",
+     "ev": "Pafos",
+     "dep": "Heart of Midlothian",
+     "ad": "Karşılıklı gol var",
+     "p": 0.497,
+     "oran": 2.01,
+     "gercek_oran": false,
+     "id": "401915617",
+     "espn": "uefa.europa.conf",
+     "pazar": "kg",
+     "taraf": 0,
+     "neden": "Beklenen goller Pafos 1.5, Heart of Midlothian 1.0. Son 5 maç: Pafos MBMMG, Heart of Midlothian GGGGG.",
+     "skor": [
+      0,
+      2
+     ],
+     "tuttu": false
+    },
+    {
+     "zaman": "2026-12-17T20:00Z",
+     "yarisma": "Konferans Ligi",
+     "ev": "Red Star Belgrade",
+     "dep": "Trabzonspor",
+     "ad": "2,5 gol üstü",
+     "p": 0.495,
+     "oran": 2.02,
+     "gercek_oran": false,
+     "id": "401915622",
+     "espn": "uefa.europa.conf",
+     "pazar": "gol25",
+     "taraf": 0,
+     "neden": "Maç için beklenen toplam gol 2.7 (çizgi 2,5). Son 5 maç: Red Star Belgrade MBGBG, Trabzonspor GGGGM.",
+     "skor": [
+      2,
+      1
+     ],
+     "tuttu": true
+    },
+    {
+     "zaman": "2026-12-17T20:00Z",
+     "yarisma": "Konferans Ligi",
+     "ev": "FC Nordsjælland",
+     "dep": "KuPS Kuopio",
+     "ad": "2,5 gol altı",
+     "p": 0.483,
+     "oran": 2.07,
+     "gercek_oran": false,
+     "id": "401915729",
+     "espn": "uefa.europa.conf",
+     "pazar": "gol25",
+     "taraf": 1,
+     "neden": "Maç için beklenen toplam gol 2.8 (çizgi 2,5). Son 5 maç: FC Nordsjælland GGMBG, KuPS Kuopio MBMMM.",
+     "skor": [
+      5,
+      1
+     ],
+     "tuttu": false
+    },
+    {
+     "zaman": "2026-12-17T20:00Z",
+     "yarisma": "Konferans Ligi",
+     "ev": "KAA Gent",
+     "dep": "SK Brann",
+     "ad": "Karşılıklı gol yok",
+     "p": 0.476,
+     "oran": 2.1,
+     "gercek_oran": false,
+     "id": "401915618",
+     "espn": "uefa.europa.conf",
+     "pazar": "kg",
+     "taraf": 1,
+     "neden": "Beklenen goller KAA Gent 1.8, SK Brann 1.0. Son 5 maç: KAA Gent MBMGB, SK Brann MGMGM.",
+     "skor": [
+      2,
+      0
+     ],
+     "tuttu": true
+    },
+    {
+     "zaman": "2026-12-17T20:00Z",
+     "yarisma": "Konferans Ligi",
+     "ev": "FC Lugano",
+     "dep": "Sint-Truidense",
+     "ad": "FC Lugano kazanır",
+     "p": 0.442,
+     "oran": 2.15,
+     "gercek_oran": true,
+     "id": "401915625",
+     "espn": "uefa.europa.conf",
+     "pazar": "ms",
+     "taraf": 0,
+     "neden": "Olasılık oranlartan, modelin hesabı %40. Son 5 maç: FC Lugano MBBBG, Sint-Truidense BGBGB.",
+     "skor": [
+      2,
+      0
+     ],
+     "tuttu": true
+    }
+   ]
+  }
+ ],
+ "2026-12-18": [
+  {
+   "ad": "Az riskli",
+   "kapsam": "3gun",
+   "aciklama": "Her maçtan olasılığı en yüksek seçim.",
+   "havuz": 45,
+   "olasilik": 0.4052,
+   "oran": 2.47,
+   "gercek_oran": false,
+   "secimler": [
+    {
+     "zaman": "2026-12-18T19:30Z",
+     "yarisma": "Almanya Bundesliga",
+     "ev": "Bayern Munich",
+     "dep": "Werder Bremen",
+     "ad": "24,5 şut üstü",
+     "p": 0.885,
+     "oran": 1.13,
+     "gercek_oran": false,
+     "id": "401884700",
+     "espn": "ger.1",
+     "pazar": "sut",
+     "taraf": 0,
+     "neden": "Maç için beklenen toplam şut 31.5 (çizgi 24,5). Son 5 maç: Bayern Munich MBGMM, Werder Bremen MGBMM.",
+     "skor": [
+      2,
+      0
+     ],
+     "tuttu": true
+    },
+    {
+     "zaman": "2026-12-19T20:00Z",
+     "yarisma": "İspanya La Liga",
+     "ev": "Barcelona",
+     "dep": "Real Sociedad",
+     "ad": "İlk yarıda gol var",
+     "p": 0.856,
+     "oran": 1.17,
+     "gercek_oran": false,
+     "id": "401882762",
+     "espn": "esp.1",
+     "pazar": "kombine",
+     "taraf": [
+      [
+       "iy",
+       "05u"
+      ]
+     ],
+     "neden": "Beklenen goller Barcelona 3.3, Real Sociedad 1.0; golların yaklaşık %45'i ilk yarıda atılıyor. İlk yarı olasılığı lig verisinden tahmin edilir, bahis oranı yoktur."
+    },
+    {
+     "zaman": "2026-12-18T17:30Z",
+     "yarisma": "İtalya Serie A",
+     "ev": "Frosinone",
+     "dep": "Lazio",
+     "ad": "24,5 şut üstü",
+     "p": 0.841,
+     "oran": 1.19,
+     "gercek_oran": false,
+     "id": "401875016",
+     "espn": "ita.1",
+     "pazar": "sut",
+     "taraf": 0,
+     "neden": "Maç için beklenen toplam şut 29.5 (çizgi 24,5). Son 5 maç: Frosinone MMGBG, Lazio BGGBG.",
+     "skor": [
+      2,
+      6
+     ],
+     "tuttu": true
+    },
+    {
+     "zaman": "2026-12-19T14:30Z",
+     "yarisma": "Almanya Bundesliga",
+     "ev": "Bayer Leverkusen",
+     "dep": "Eintracht Frankfurt",
+     "ad": "İlk yarıda gol var",
+     "p": 0.803,
+     "oran": 1.25,
+     "gercek_oran": false,
+     "id": "401884698",
+     "espn": "ger.1",
+     "pazar": "kombine",
+     "taraf": [
+      [
+       "iy",
+       "05u"
+      ]
+     ],
+     "neden": "Beklenen goller Bayer Leverkusen 2.5, Eintracht Frankfurt 1.2; golların yaklaşık %45'i ilk yarıda atılıyor. İlk yarı olasılığı lig verisinden tahmin edilir, bahis oranı yoktur."
+    },
+    {
+     "zaman": "2026-12-19T13:00Z",
+     "yarisma": "İspanya La Liga",
+     "ev": "Sevilla",
+     "dep": "Racing Santander",
+     "ad": "3,5 sarı kart üstü",
+     "p": 0.792,
+     "oran": 1.26,
+     "gercek_oran": false,
+     "id": "401882758",
+     "espn": "esp.1",
+     "pazar": "sari",
+     "taraf": 0,
+     "neden": "Maç için beklenen toplam sarı kart 5.5 (çizgi 3,5). Son 5 maç: Sevilla BBGGB, Racing Santander GGGMB."
+    }
+   ]
+  },
+  {
+   "ad": "Orta riskli",
+   "kapsam": "3gun",
+   "aciklama": "Olasılığı makul, oranı biraz daha yüksek seçimler.",
+   "havuz": 45,
+   "olasilik": 0.1207,
+   "oran": 8.28,
+   "gercek_oran": false,
+   "secimler": [
+    {
+     "zaman": "2026-12-19T10:30Z",
+     "yarisma": "Süper Lig",
+     "ev": "Konyaspor",
+     "dep": "Eyüpspor",
+     "ad": "İlk yarıda gol var",
+     "p": 0.659,
+     "oran": 1.52,
+     "gercek_oran": false,
+     "id": "401888217",
+     "espn": "tur.1",
+     "pazar": "kombine",
+     "taraf": [
+      [
+       "iy",
+       "05u"
+      ]
+     ],
+     "neden": "Beklenen goller Konyaspor 1.6, Eyüpspor 0.8; golların yaklaşık %45'i ilk yarıda atılıyor. İlk yarı olasılığı lig verisinden tahmin edilir, bahis oranı yoktur."
+    },
+    {
+     "zaman": "2026-12-19T15:00Z",
+     "yarisma": "İngiltere Premier Lig",
+     "ev": "Manchester City",
+     "dep": "Hull City",
+     "ad": "Manchester City kazanır ve 1,5 gol üstü",
+     "p": 0.659,
+     "oran": 1.52,
+     "gercek_oran": false,
+     "id": "401879199",
+     "espn": "eng.1",
+     "pazar": "kombine",
+     "taraf": [
+      [
+       "ms",
+       "1"
+      ],
+      [
+       "gol",
+       "1.5u"
+      ]
+     ],
+     "neden": "Aynı maçın skor olasılıklarından hesaplandı. Beklenen goller Manchester City 2.5, Hull City 0.8. Son 5 maç: Manchester City BGBMB, Hull City GGBGG."
+    },
+    {
+     "zaman": "2026-12-19T13:00Z",
+     "yarisma": "İspanya La Liga",
+     "ev": "Sevilla",
+     "dep": "Racing Santander",
+     "ad": "8,5 isabetli şut üstü",
+     "p": 0.654,
+     "oran": 1.53,
+     "gercek_oran": false,
+     "id": "401882758",
+     "espn": "esp.1",
+     "pazar": "isabet",
+     "taraf": 0,
+     "neden": "Maç için beklenen toplam isabetli şut 9.9 (çizgi 8,5). Son 5 maç: Sevilla BBGGB, Racing Santander GGGMB."
+    },
+    {
+     "zaman": "2026-12-20T13:00Z",
+     "yarisma": "Süper Lig",
+     "ev": "Samsunspor",
+     "dep": "Gaziantep FK",
+     "ad": "3,5 sarı kart üstü",
+     "p": 0.654,
+     "oran": 1.53,
+     "gercek_oran": false,
+     "id": "401888214",
+     "espn": "tur.1",
+     "pazar": "sari",
+     "taraf": 0,
+     "neden": "Maç için beklenen toplam sarı kart 4.5 (çizgi 3,5). Son 5 maç: Samsunspor GMGMG, Gaziantep FK MMMMM."
+    },
+    {
+     "zaman": "2026-12-18T17:00Z",
+     "yarisma": "Süper Lig",
+     "ev": "Kasımpaşa",
+     "dep": "Fenerbahçe",
+     "ad": "24,5 şut üstü",
+     "p": 0.65,
+     "oran": 1.54,
+     "gercek_oran": false,
+     "id": "401888219",
+     "espn": "tur.1",
+     "pazar": "sut",
+     "taraf": 0,
+     "neden": "Maç için beklenen toplam şut 25.2 (çizgi 24,5). Son 5 maç: Kasımpaşa GGMBG, Fenerbahçe GGBBG.",
+     "skor": [
+      0,
+      0
+     ],
+     "tuttu": true
+    }
+   ]
+  },
+  {
+   "ad": "Riskli",
+   "kapsam": "3gun",
+   "aciklama": "Olasılığı düşük ama oranı yüksek seçimler.",
+   "havuz": 45,
+   "olasilik": 0.0289,
+   "oran": 32.71,
+   "gercek_oran": false,
+   "secimler": [
+    {
+     "zaman": "2026-12-20T13:00Z",
+     "yarisma": "İspanya La Liga",
+     "ev": "Rayo Vallecano",
+     "dep": "Málaga",
+     "ad": "2,5 gol altı",
+     "p": 0.499,
+     "oran": 2.0,
+     "gercek_oran": false,
+     "id": "401882759",
+     "espn": "esp.1",
+     "pazar": "gol25",
+     "taraf": 1,
+     "neden": "Maç için beklenen toplam gol 2.7 (çizgi 2,5). Son 5 maç: Rayo Vallecano MGGMM, Málaga MMMMM."
+    },
+    {
+     "zaman": "2026-12-19T16:00Z",
+     "yarisma": "Süper Lig",
+     "ev": "Galatasaray",
+     "dep": "Alanyaspor",
+     "ad": "Karşılıklı gol var",
+     "p": 0.498,
+     "oran": 2.01,
+     "gercek_oran": false,
+     "id": "401888216",
+     "espn": "tur.1",
+     "pazar": "kg",
+     "taraf": 0,
+     "neden": "Beklenen goller Galatasaray 2.6, Alanyaspor 0.8. Son 5 maç: Galatasaray GBGBG, Alanyaspor MMMBM."
+    },
+    {
+     "zaman": "2026-12-20T17:30Z",
+     "yarisma": "İspanya La Liga",
+     "ev": "Alavés",
+     "dep": "Elche",
+     "ad": "Karşılıklı gol var",
+     "p": 0.498,
+     "oran": 2.01,
+     "gercek_oran": false,
+     "id": "401882766",
+     "espn": "esp.1",
+     "pazar": "kg",
+     "taraf": 0,
+     "neden": "Beklenen goller Alavés 1.5, Elche 1.0. Son 5 maç: Alavés BGGBB, Elche MBMMB."
+    },
+    {
+     "zaman": "2026-12-20T14:00Z",
+     "yarisma": "İtalya Serie A",
+     "ev": "Venezia",
+     "dep": "Monza",
+     "ad": "2,5 gol üstü",
+     "p": 0.494,
+     "oran": 2.02,
+     "gercek_oran": false,
+     "id": "401875118",
+     "espn": "ita.1",
+     "pazar": "gol25",
+     "taraf": 0,
+     "neden": "Maç için beklenen toplam gol 2.7 (çizgi 2,5). Son 5 maç: Venezia GMBGB, Monza MGMGG."
+    },
+    {
+     "zaman": "2026-12-21T20:00Z",
+     "yarisma": "İngiltere Premier Lig",
+     "ev": "Chelsea",
+     "dep": "Aston Villa",
+     "ad": "Chelsea kazanır",
+     "p": 0.473,
+     "oran": 2.0,
+     "gercek_oran": true,
+     "id": "401879202",
+     "espn": "eng.1",
+     "pazar": "ms",
+     "taraf": 0,
+     "neden": "Olasılık oranlartan, modelin hesabı %42. Son 5 maç: Chelsea MMGGB, Aston Villa BGBBG."
+    }
+   ]
+  },
+  {
+   "ad": "Az riskli · bugün",
+   "kapsam": "bugun",
+   "aciklama": "Her maçtan olasılığı en yüksek seçim.",
+   "havuz": 4,
+   "olasilik": 0.4128,
+   "oran": 2.42,
+   "gercek_oran": false,
+   "secimler": [
+    {
+     "zaman": "2026-12-18T19:30Z",
+     "yarisma": "Almanya Bundesliga",
+     "ev": "Bayern Munich",
+     "dep": "Werder Bremen",
+     "ad": "24,5 şut üstü",
+     "p": 0.885,
+     "oran": 1.13,
+     "gercek_oran": false,
+     "id": "401884700",
+     "espn": "ger.1",
+     "pazar": "sut",
+     "taraf": 0,
+     "neden": "Maç için beklenen toplam şut 31.5 (çizgi 24,5). Son 5 maç: Bayern Munich MBGMM, Werder Bremen MGBMM.",
+     "skor": [
+      2,
+      0
+     ],
+     "tuttu": true
+    },
+    {
+     "zaman": "2026-12-18T17:30Z",
+     "yarisma": "İtalya Serie A",
+     "ev": "Frosinone",
+     "dep": "Lazio",
+     "ad": "24,5 şut üstü",
+     "p": 0.841,
+     "oran": 1.19,
+     "gercek_oran": false,
+     "id": "401875016",
+     "espn": "ita.1",
+     "pazar": "sut",
+     "taraf": 0,
+     "neden": "Maç için beklenen toplam şut 29.5 (çizgi 24,5). Son 5 maç: Frosinone MMGBG, Lazio BGGBG.",
+     "skor": [
+      2,
+      6
+     ],
+     "tuttu": true
+    },
+    {
+     "zaman": "2026-12-18T17:00Z",
+     "yarisma": "Süper Lig",
+     "ev": "Kasımpaşa",
+     "dep": "Fenerbahçe",
+     "ad": "3,5 sarı kart üstü",
+     "p": 0.764,
+     "oran": 1.31,
+     "gercek_oran": false,
+     "id": "401888219",
+     "espn": "tur.1",
+     "pazar": "sari",
+     "taraf": 0,
+     "neden": "Maç için beklenen toplam sarı kart 5.2 (çizgi 3,5). Son 5 maç: Kasımpaşa GGMBG, Fenerbahçe GGBBG.",
+     "skor": [
+      0,
+      0
+     ],
+     "tuttu": true
+    },
+    {
+     "zaman": "2026-12-18T19:45Z",
+     "yarisma": "İtalya Serie A",
+     "ev": "Lecce",
+     "dep": "Internazionale",
+     "ad": "İlk yarıda gol var",
+     "p": 0.726,
+     "oran": 1.38,
+     "gercek_oran": false,
+     "id": "401874996",
+     "espn": "ita.1",
+     "pazar": "kombine",
+     "taraf": [
+      [
+       "iy",
+       "05u"
+      ]
+     ],
+     "neden": "Beklenen goller Lecce 0.7, Internazionale 2.2; golların yaklaşık %45'i ilk yarıda atılıyor. İlk yarı olasılığı lig verisinden tahmin edilir, bahis oranı yoktur.",
+     "skor": [
+      1,
+      5
+     ],
+     "tuttu": true
+    }
+   ]
+  },
+  {
+   "ad": "Orta riskli · bugün",
+   "kapsam": "bugun",
+   "aciklama": "Olasılığı makul, oranı biraz daha yüksek seçimler.",
+   "havuz": 4,
+   "olasilik": 0.1558,
+   "oran": 6.42,
+   "gercek_oran": false,
+   "secimler": [
+    {
+     "zaman": "2026-12-18T19:30Z",
+     "yarisma": "Almanya Bundesliga",
+     "ev": "Bayern Munich",
+     "dep": "Werder Bremen",
+     "ad": "İlk yarı Bayern Munich önde",
+     "p": 0.657,
+     "oran": 1.52,
+     "gercek_oran": false,
+     "id": "401884700",
+     "espn": "ger.1",
+     "pazar": "kombine",
+     "taraf": [
+      [
+       "iy",
+       "1"
+      ]
+     ],
+     "neden": "Beklenen goller Bayern Munich 3.5, Werder Bremen 1.0; golların yaklaşık %45'i ilk yarıda atılıyor. İlk yarı olasılığı lig verisinden tahmin edilir, bahis oranı yoktur.",
+     "skor": [
+      2,
+      0
+     ],
+     "tuttu": true
+    },
+    {
+     "zaman": "2026-12-18T17:00Z",
+     "yarisma": "Süper Lig",
+     "ev": "Kasımpaşa",
+     "dep": "Fenerbahçe",
+     "ad": "24,5 şut üstü",
+     "p": 0.65,
+     "oran": 1.54,
+     "gercek_oran": false,
+     "id": "401888219",
+     "espn": "tur.1",
+     "pazar": "sut",
+     "taraf": 0,
+     "neden": "Maç için beklenen toplam şut 25.2 (çizgi 24,5). Son 5 maç: Kasımpaşa GGMBG, Fenerbahçe GGBBG.",
+     "skor": [
+      0,
+      0
+     ],
+     "tuttu": true
+    },
+    {
+     "zaman": "2026-12-18T19:45Z",
+     "yarisma": "İtalya Serie A",
+     "ev": "Lecce",
+     "dep": "Internazionale",
+     "ad": "3,5 sarı kart altı",
+     "p": 0.613,
+     "oran": 1.63,
+     "gercek_oran": false,
+     "id": "401874996",
+     "espn": "ita.1",
+     "pazar": "sari",
+     "taraf": 1,
+     "neden": "Maç için beklenen toplam sarı kart 3.2 (çizgi 3,5). Son 5 maç: Lecce BMMGM, Internazionale GGBMB.",
+     "skor": [
+      1,
+      5
+     ],
+     "tuttu": true
+    },
+    {
+     "zaman": "2026-12-18T17:30Z",
+     "yarisma": "İtalya Serie A",
+     "ev": "Frosinone",
+     "dep": "Lazio",
+     "ad": "Beraberlik olmaz ve 1,5 gol üstü",
+     "p": 0.595,
+     "oran": 1.68,
+     "gercek_oran": false,
+     "id": "401875016",
+     "espn": "ita.1",
+     "pazar": "kombine",
+     "taraf": [
+      [
+       "cs",
+       "12"
+      ],
+      [
+       "gol",
+       "1.5u"
+      ]
+     ],
+     "neden": "Aynı maçın skor olasılıklarından hesaplandı. Beklenen goller Frosinone 1.2, Lazio 1.6. Son 5 maç: Frosinone MMGBG, Lazio BGGBG.",
+     "skor": [
+      2,
+      6
+     ],
+     "tuttu": true
+    }
+   ]
+  },
+  {
+   "ad": "Riskli · bugün",
+   "kapsam": "bugun",
+   "aciklama": "Olasılığı düşük ama oranı yüksek seçimler.",
+   "havuz": 4,
+   "olasilik": 0.031,
+   "oran": 29.89,
+   "gercek_oran": false,
+   "secimler": [
+    {
+     "zaman": "2026-12-18T19:45Z",
+     "yarisma": "İtalya Serie A",
+     "ev": "Lecce",
+     "dep": "Internazionale",
+     "ad": "Karşılıklı gol var",
+     "p": 0.462,
+     "oran": 2.16,
+     "gercek_oran": false,
+     "id": "401874996",
+     "espn": "ita.1",
+     "pazar": "kg",
+     "taraf": 0,
+     "neden": "Beklenen goller Lecce 0.7, Internazionale 2.2. Son 5 maç: Lecce BMMGM, Internazionale GGBMB.",
+     "skor": [
+      1,
+      5
+     ],
+     "tuttu": true
+    },
+    {
+     "zaman": "2026-12-18T17:30Z",
+     "yarisma": "İtalya Serie A",
+     "ev": "Frosinone",
+     "dep": "Lazio",
+     "ad": "Lazio kazanır",
+     "p": 0.452,
+     "oran": 2.05,
+     "gercek_oran": true,
+     "id": "401875016",
+     "espn": "ita.1",
+     "pazar": "ms",
+     "taraf": 2,
+     "neden": "Olasılık oranlartan, modelin hesabı %46. Son 5 maç: Frosinone MMGBG, Lazio BGGBG.",
+     "skor": [
+      2,
+      6
+     ],
+     "tuttu": true
+    },
+    {
+     "zaman": "2026-12-18T19:30Z",
+     "yarisma": "Almanya Bundesliga",
+     "ev": "Bayern Munich",
+     "dep": "Werder Bremen",
+     "ad": "Karşılıklı gol yok",
+     "p": 0.399,
+     "oran": 2.51,
+     "gercek_oran": false,
+     "id": "401884700",
+     "espn": "ger.1",
+     "pazar": "kg",
+     "taraf": 1,
+     "neden": "Beklenen goller Bayern Munich 3.5, Werder Bremen 1.0. Son 5 maç: Bayern Munich MBGMM, Werder Bremen MGBMM.",
+     "skor": [
+      2,
+      0
+     ],
+     "tuttu": true
+    },
+    {
+     "zaman": "2026-12-18T17:00Z",
+     "yarisma": "Süper Lig",
+     "ev": "Kasımpaşa",
+     "dep": "Fenerbahçe",
+     "ad": "2,5 gol altı",
+     "p": 0.372,
+     "oran": 2.69,
+     "gercek_oran": false,
+     "id": "401888219",
+     "espn": "tur.1",
+     "pazar": "gol25",
+     "taraf": 1,
+     "neden": "Maç için beklenen toplam gol 3.2 (çizgi 2,5). Son 5 maç: Kasımpaşa GGMBG, Fenerbahçe GGBBG.",
+     "skor": [
+      0,
+      0
+     ],
+     "tuttu": true
+    }
+   ]
+  }
+ ]
+}
