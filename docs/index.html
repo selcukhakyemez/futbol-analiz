@@ -154,6 +154,10 @@ function kart(m,tam){
       tablo(["İlk yarı / maç sonu","İhtimal"],m.iy.htft.map(k=>[k.ad,yuzde(k.p)])));
     d.append(el("small","İlk yarı tahmini yalnızca lig verisinden hesaplanır, geçmiş sınamada isabetli çıktı ama oranlarla kıyaslanamadı."));
   }
+  if(m.isabet_ust){
+    d.append(el("div","Maç toplamı isabetli şut","baslik"),tablo(["","12+","13+","14+","15+"],[["İhtimal",...["12","13","14","15"].map(n=>yuzde(m.isabet_ust[n]))]]),
+      el("small","Beklenen toplam: "+m.beklenen.isabet.reduce((x,y)=>x+y,0).toFixed(1)+" isabetli şut. Yüksek ihtimaller geçmişte biraz abartılı çıktığı için kırpılır."));
+  }
   d.append(el("div","Gol","baslik"),tablo(["Pazar","Olasılık"],[["2,5 üst (model)",yuzde(m.ust25)],["2,5 üst (piyasa)",m.ust25_piyasa==null?"–":yuzde(m.ust25_piyasa)],["Karşılıklı gol",yuzde(m.kg)],["Olası skorlar",m.skorlar.map(s=>s[0]+" ("+yuzde(s[1])+")").join(", ")]]));
   const adlar={gol:"Gol",korner:"Korner",sut:"Şut",isabet:"İsabetli şut",sari:"Sarı kart"};
   d.append(el("div","Maç beklentisi","baslik"),tablo(["",m.ev,m.dep,"Toplam üst"],Object.entries(adlar).map(([k,ad])=>
