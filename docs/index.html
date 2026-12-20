@@ -39,7 +39,7 @@ h3{font:700 26px/1.15 "Barlow Condensed",sans-serif;margin:6px 0 10px}
 .soluk,small{color:var(--soluk);font-size:13px}
 .cubuk{display:flex;height:4px;border-radius:4px;overflow:hidden;margin-top:8px;gap:2px}
 .baslik{font-weight:700;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--soluk);margin:14px 0 4px}
-.secim{display:grid;grid-template-columns:26px 1fr 50px 70px;gap:8px;align-items:center;padding:7px 0;border-top:1px solid var(--cizgi)}
+.secim.tikla{cursor:pointer}.secim.tikla:hover{background:var(--zemin2,rgba(127,127,127,.12))}.secim{display:grid;grid-template-columns:26px 1fr 50px 70px;gap:8px;align-items:center;padding:7px 0;border-top:1px solid var(--cizgi)}
 .sira{width:22px;height:22px;border-radius:6px;background:var(--ic);display:grid;place-items:center;font-weight:700;font-size:12px}
 .secim:first-of-type .sira{background:var(--vurgu);color:#fff}
 .iz{height:4px;border-radius:4px;background:var(--ic);margin-top:4px;overflow:hidden}.iz i{display:block;height:100%;background:var(--vurgu)}
@@ -284,8 +284,15 @@ function kupon(){
     k.secimler.forEach((x,i)=>{
       const isaret=x.tuttu==null?"":x.tuttu?"✓ ":"✗ ";
       const g=new Date(x.zaman).toLocaleString("tr-TR",{timeZone:TZ,day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"});
-      a.append(kutu("secim",el("span",i+1,"sira"),kutu("",el("div",isaret+x.ad,x.tuttu==null?"":x.tuttu?"evet":"hayir"),el("small",x.ev+" – "+x.dep+" · "+g+(x.skor?" · skor "+x.skor.join("-"):""))),el("span",yuzde(x.p),"yuzde"),
-        kutu("oran",el("span",x.oran.toFixed(2)),el("small",(x.gercek_oran?"oran":"adil oran")+" · "+bant(x.oran).toLowerCase()))));
+      const sr=kutu("secim",el("span",i+1,"sira"),kutu("",el("div",isaret+x.ad,x.tuttu==null?"":x.tuttu?"evet":"hayir"),el("small",x.ev+" – "+x.dep+" · "+g+(x.skor?" · skor "+x.skor.join("-"):""))),el("span",yuzde(x.p),"yuzde"),
+        kutu("oran",el("span",x.oran.toFixed(2)),el("small",(x.gercek_oran?"oran":"adil oran")+" · "+bant(x.oran).toLowerCase())));
+      if(veri.maclar.some(m=>String(m.id)===String(x.id))){
+        sr.classList.add("tikla");sr.tabIndex=0;sr.setAttribute("role","link");sr.title="Bu maçın tüm analizini aç";
+        const ac=()=>{yUk=scrollY;location.hash="mac="+encodeURIComponent(x.id)};
+        sr.onclick=ac;sr.onkeydown=e=>{if(e.key==="Enter")ac()};
+        sr.querySelector("small").textContent+=" · analiz →";
+      }
+      a.append(sr);
       a.append(el("p",x.neden,"yorum"));
     });
     s.append(a);
@@ -342,11 +349,12 @@ function goster(){
   document.querySelectorAll("[data-s]").forEach(x=>{x.setAttribute("aria-selected",!m&&x.dataset.s===sekme);$(x.dataset.s).hidden=!!m||x.dataset.s!==sekme});
   const d=$("detay");d.hidden=!m;document.querySelector("main").classList.toggle("tamekran",!!m);document.body.classList.toggle("tamekran",!!m);
   if(m){
-    const g=el("button","← Maç listesine dön","geri");g.onclick=()=>{location.hash=""};
+    const g=el("button",sekme==="kupon"?"← Kuponlara dön":"← Maç listesine dön","geri");g.onclick=()=>{location.hash=""};
     d.replaceChildren(g,kart(m,true));scrollTo(0,0);
   }else d.replaceChildren();
 }
-window.addEventListener("hashchange",()=>{const ac=!location.hash.includes("mac=");goster();if(ac)scrollTo(0,yUk)});
+window.addEventListener("hashchange",()=>{const ac=!location.hash.includes("mac=");goster();if(ac){scrollTo(0,yUk);requestAnimationFrame(()=>scrollTo(0,yUk));setTimeout(()=>scrollTo(0,yUk),80)}});
+try{history.scrollRestoration="manual"}catch(e){}
 document.querySelectorAll("[data-s]").forEach(b=>b.onclick=()=>{
   sekme=b.dataset.s;if(location.hash)location.hash="";else goster();
 });
