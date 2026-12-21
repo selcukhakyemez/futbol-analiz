@@ -823,6 +823,17 @@ def main():
     isabet = sum(int(np.argmax(g["p"])) == (0 if g["skor"][0] > g["skor"][1] else 1 if g["skor"][0] == g["skor"][1] else 2)
                  for g in biten)
     degerli = [x for g in biten for x in g.get("secimler", []) if x.get("tuttu") is not None]
+    gunluk = collections.defaultdict(lambda: {"mac": 0, "fav": 0, "secim": 0, "secim_tuttu": 0})
+    for g in biten:
+        gun = dt.datetime.fromisoformat(g["zaman"].replace("Z", "+00:00")).astimezone(TR).date().isoformat()
+        d = gunluk[gun]
+        d["mac"] += 1
+        d["fav"] += int(int(np.argmax(g["p"])) == (0 if g["skor"][0] > g["skor"][1] else 1 if g["skor"][0] == g["skor"][1] else 2))
+        for x in g.get("secimler", []):
+            if x.get("tuttu") is not None:
+                d["secim"] += 1
+                d["secim_tuttu"] += int(bool(x["tuttu"]))
+    gunluk = [{"gun": k, **v} for k, v in sorted(gunluk.items())]
     liste.sort(key=lambda m: (m["zaman"], m["yarisma"]))
     kupon_kaydi = kuponlari_kaydet(liste)
     sonuclar = sonuclari_guncelle(maclar, adlar, oranlar, gecmis, arsiv)
@@ -833,7 +844,7 @@ def main():
          "sonuclar": sonuclar,
          "sirada": siradaki_maclar(liste), "kuponlar": kupon_kaydi["bugun"], "kupon_tarihi": kupon_kaydi["tarih"],
          "kupon_karne": kupon_kaydi["karne"],
-         "karne": {"toplam": len(biten), "isabet": isabet, "son": biten[:30],
+         "karne": {"toplam": len(biten), "isabet": isabet, "son": biten[:30], "gunluk": gunluk,
                    "secim_toplam": len(degerli), "secim_isabet": sum(x["tuttu"] for x in degerli)}},
         ensure_ascii=False, allow_nan=False), encoding="utf-8")
     gecmis_yolu.write_text(json.dumps(gecmis, ensure_ascii=False), encoding="utf-8")

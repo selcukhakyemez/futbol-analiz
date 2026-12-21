@@ -331,11 +331,38 @@ function kupon(){
   }
   s.append(el("p","Geçmiş sınamada modelin maç sonucu ve alt/üst seçimleri bahis oranlarını geçemedi. Kuponda seçim sayısı arttıkça tutma ihtimali düşer. \"Adil oran\" bir bahis sitesinin oranı değildir; gerçek oranlar daha düşük olur. Yalnızca kaybetmeyi göze alabileceğiniz tutarla ve yasal platformlarda oynayın.","soluk"));
 }
+function trendGrafigi(G){
+  // Gün gün birikimli tutma yüzdesi: o güne kadar oynanan tüm maçlar / seçimler
+  let m=0,f=0,sc=0,st=0;
+  const N=G.map(g=>{m+=g.mac;f+=g.fav;sc+=g.secim;st+=g.secim_tuttu;return{gun:g.gun,m,f,sc,st,fp:m?f/m:null,sp:sc?st/sc:null,gm:g.mac,gf:g.fav,gs:g.secim,gst:g.secim_tuttu}});
+  const a=el("article");a.append(el("h3","Tutma oranı takibi (birikimli)"),
+    el("p","Her nokta, o güne kadar oynanan tüm maçların toplam tutma yüzdesidir. İlk günlerde maç az olduğu için çizgi çok oynar; maç sayısı arttıkça sakinleşir.","soluk"));
+  const W=720,H=260,L=44,R=28,T=16,B=34,n=N.length;
+  const lo=Math.max(0,Math.floor((Math.min(...N.flatMap(x=>[x.fp,x.sp].filter(v=>v!=null)))*100-8)/10)*10),hi=100;
+  const X=i=>L+(n===1?(W-L-R)/2:i*(W-L-R)/(n-1)),Y=v=>T+(1-(v*100-lo)/(hi-lo))*(H-T-B);
+  const ns="http://www.w3.org/2000/svg",e=(t,at,tx)=>{const x=document.createElementNS(ns,t);for(const k in at)x.setAttribute(k,at[k]);if(tx!=null)x.textContent=tx;return x};
+  const svg=e("svg",{viewBox:"0 0 "+W+" "+H,width:"100%",role:"img","aria-label":"Tahmin tutma oranı grafiği"});
+  for(let v=lo;v<=hi;v+=10){svg.append(e("line",{x1:L,x2:W-R,y1:Y(v/100),y2:Y(v/100),stroke:"currentColor","stroke-opacity":.15}),e("text",{x:L-6,y:Y(v/100)+4,"text-anchor":"end","font-size":11,fill:"currentColor","fill-opacity":.7},"%"+v))}
+  N.forEach((x,i)=>{const t=x.gun.slice(8)+"."+x.gun.slice(5,7);svg.append(e("text",{x:X(i),y:H-12,"text-anchor":"middle","font-size":11,fill:"currentColor","fill-opacity":.7},t))});
+  const cizgi=(k,renk,ad)=>{
+    const pts=N.map((x,i)=>x[k]==null?null:[X(i),Y(x[k])]).filter(Boolean);
+    if(pts.length>1)svg.append(e("polyline",{points:pts.map(p=>p.join(",")).join(" "),fill:"none",stroke:renk,"stroke-width":2.5}));
+    N.forEach((x,i)=>{if(x[k]==null)return;const c=e("circle",{cx:X(i),cy:Y(x[k]),r:4,fill:renk});c.append(e("title",{},ad+" · "+x.gun+": %"+(x[k]*100).toFixed(1).replace(".",",")+" ("+(k==="fp"?x.f+"/"+x.m:x.st+"/"+x.sc)+")"));svg.append(c)});
+    const son=N[n-1];if(son[k]!=null)svg.append(e("text",{x:X(n-1),y:Y(son[k])-9,"text-anchor":n>1?"end":"middle","font-size":12,"font-weight":700,fill:renk},"%"+Math.round(son[k]*100)));
+  };
+  cizgi("fp","#38d39f","Maç sonucu favorisi");cizgi("sp","#f0b429","En iyi 3 seçim");
+  a.append(svg);
+  const lg=el("div","","soluk");lg.style.cssText="display:flex;gap:18px;flex-wrap:wrap;margin:4px 0 10px";
+  [["#38d39f","Maç sonucu favorisi"],["#f0b429","En iyi 3 seçim"]].forEach(([c,t])=>{const s=el("span","● "+t);s.style.color=c;lg.append(s)});a.append(lg);
+  a.append(tablo(["Gün","Maç","Favori (o gün)","Seçim (o gün)","Birikimli favori","Birikimli seçim"],N.map(x=>[x.gun.slice(8)+"."+x.gun.slice(5,7),x.gm,x.gm?x.gf+"/"+x.gm+" · "+yuzde(x.gf/x.gm):"–",x.gs?x.gst+"/"+x.gs+" · "+yuzde(x.gst/x.gs):"–",yuzde(x.fp),x.sp==null?"–":yuzde(x.sp)])));
+  return a;
+}
 function karne(){
   const k=veri.karne,s=$("karne");
   const sayi=(ad,d,n)=>{const a=el("article");a.append(el("span",ad,"soluk"),el("b",n?yuzde(d/n):"–"),el("span",n?n+" tahminden "+d+" tanesi tuttu":"Henüz sonuç yok","soluk"));return a};
   s.append(kutu("ozet",sayi("Maç sonucu favorisi",k.isabet,k.toplam),sayi("En iyi 3 seçim",k.secim_isabet||0,k.secim_toplam||0)));
   if(!k.toplam){s.append(el("p","Maçlar oynandıkça sonuçlar burada birikecek.","soluk"));return}
+  if(k.gunluk&&k.gunluk.length)s.append(trendGrafigi(k.gunluk));
   const a=el("article");
   a.append(tablo(["Maç","Skor","Seçimler"],k.son.map(g=>{
     const h=el("div");(g.secimler||[]).forEach(x=>h.append(el("div",(x.tuttu==null?"? ":x.tuttu?"✓ ":"✗ ")+x.ad,x.tuttu==null?"soluk":x.tuttu?"evet":"hayir")));
