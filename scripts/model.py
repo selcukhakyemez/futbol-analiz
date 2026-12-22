@@ -217,15 +217,20 @@ SECIM_ADI = {"gol25": ("2,5 gol üstü", "2,5 gol altı"), "kg": ("Karşılıkl�
 
 # Turkiye'deki resmi bahis sitelerinde bulunmayan pazarlar: analizde gosterilir, secim ve kuponlara girmez
 BAHISTE_YOK = {"sut", "isabet"}
+# Uzun sinamada (Temmuz 2024'ten beri) beklenenden cok az tutan secimler: bu liglerde "3,5 sari kart alti" secilmez
+ZAYIF_SECIM = {"İspanya La Liga": {("sari", 1)}, "Süper Lig": {("sari", 1)}}
 
 
-def en_iyi_uc(sonuc_p, ust25, kg, ust):
+def en_iyi_uc(sonuc_p, ust25, kg, ust, atla=()):
     """Her pazardan olasi tarafi alir, en yuksek uc olasiligi dondurur.
     Korner sinamada cok zayif kaldigi icin listeye girmez."""
     i = int(np.argmax(sonuc_p))
     adaylar = [("ms", i, float(sonuc_p[i]))]
     for pazar, p in [("gol25", ust25), ("kg", kg), *[(k, ust[k]) for k in CIZGILER if k in ust and k not in BAHISTE_YOK]]:
-        adaylar.append((pazar, 0 if p >= 0.5 else 1, float(max(p, 1 - p))))
+        taraf = 0 if p >= 0.5 else 1
+        if (pazar, taraf) in atla:
+            continue
+        adaylar.append((pazar, taraf, float(max(p, 1 - p))))
     return sorted(adaylar, key=lambda a: -a[2])[:3]
 
 

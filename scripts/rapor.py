@@ -141,7 +141,7 @@ def secimler(mac, oran, oran25, ust):
     p = mac["piyasa"] or mac["model"]
     p25 = mac["ust25_piyasa"] if mac["ust25_piyasa"] is not None else mac["ust25"]
     liste = []
-    for pazar, taraf, olasilik in en_iyi_uc(p, p25, mac["kg"], ust):
+    for pazar, taraf, olasilik in en_iyi_uc(p, p25, mac["kg"], ust, ZAYIF_SECIM.get(mac["yarisma"], ())):
         gercek = None
         if pazar == "ms":
             ad = [f"{mac['ev']} kazanır", "Beraberlik", f"{mac['dep']} kazanır"][taraf]
@@ -572,6 +572,8 @@ def adaylar(mac):
     p25 = mac["ust25_piyasa"] if mac["ust25_piyasa"] is not None else mac["ust25"]
     for pazar, ust in [("gol25", p25), ("kg", mac["kg"]), *[(k, mac["ust"][k][1]) for k in CIZGILER if k in mac["ust"] and k not in BAHISTE_YOK]]:
         for taraf, olasilik in ((0, ust), (1, 1 - ust)):
+            if (pazar, taraf) in ZAYIF_SECIM.get(mac["yarisma"], ()):
+                continue
             gercek = pazar == "gol25" and mac.get("oran25") is not None and mac["ust25_piyasa"] is not None
             oran = mac["oran25"][taraf] if gercek else 1 / olasilik
             liste.append((pazar, taraf, SECIM_ADI[pazar][taraf], float(olasilik), oran, gercek))
