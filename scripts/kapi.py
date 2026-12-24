@@ -2,11 +2,11 @@
 baslayacaksa 'evet' yazar. Sonucu GITHUB_OUTPUT dosyasina birakir."""
 import datetime as dt, json, os
 from pathlib import Path
-from rapor import BUGUN, KUPALAR, LIG_ESPN, SIMDI, olaylar, takimlar  # noqa: F401
+from rapor import BUGUN, DIS_KUPA, KUPALAR, LIG_ESPN, SIMDI, olaylar, takimlar  # noqa: F401
 
 
 def var_mi():
-    for espn in [*LIG_ESPN.values(), *KUPALAR]:
+    for espn in [*LIG_ESPN.values(), *KUPALAR, *DIS_KUPA]:
         for gun in (BUGUN - dt.timedelta(1), BUGUN, BUGUN + dt.timedelta(1)):
             for o in olaylar(espn, f"{gun:%Y%m%d}"):
                 baslama = dt.datetime.fromisoformat(o["date"].replace("Z", "+00:00"))

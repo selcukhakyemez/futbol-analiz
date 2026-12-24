@@ -11,7 +11,14 @@ EK_ESPN = {"E1": "eng.2", "I2": "ita.2", "D2": "ger.2", "F2": "fra.2", "SP2": "e
            "P1": "por.1", "B1": "bel.1", "SC0": "sco.1", "G1": "gre.1",
            "DNK": "den.1", "NOR": "nor.1", "SWE": "swe.1", "SWZ": "sui.1", "AUT": "aut.1",
            "POL": "pol.1", "ROU": "rou.1", "FIN": "fin.1", "IRL": "irl.1"}
-YARISMA_ADI = {"E0": "İngiltere Premier Lig", "I1": "İtalya Serie A", "D1": "Almanya Bundesliga",
+# Ulke kupalari ve super kupalar (ESPN kisa adlari). Kullanilmayan ya da hatali ad sessizce atlanir (loga yazilir).
+DIS_KUPA = {"eng.fa": "İngiltere FA Cup", "eng.league_cup": "İngiltere Lig Kupası", "eng.charity": "İngiltere Community Shield",
+            "esp.copa_del_rey": "İspanya Kral Kupası", "esp.super_cup": "İspanya Süper Kupa",
+            "ita.coppa_italia": "İtalya Kupası", "ita.super_cup": "İtalya Süper Kupa",
+            "ger.dfb_pokal": "Almanya Kupası", "ger.super_cup": "Almanya Süper Kupa",
+            "fra.coupe_de_france": "Fransa Kupası", "fra.super_cup": "Fransa Süper Kupa",
+            "tur.cup": "Türkiye Kupası", "tur.super_cup": "Türkiye Süper Kupa"}
+YARISMA_ADI = {**DIS_KUPA, "E0": "İngiltere Premier Lig", "I1": "İtalya Serie A", "D1": "Almanya Bundesliga",
                "F1": "Fransa Ligue 1", "SP1": "İspanya La Liga", "T1": "Süper Lig",
                "uefa.champions": "Şampiyonlar Ligi", "uefa.europa": "Avrupa Ligi",
                "uefa.europa.conf": "Konferans Ligi"}
@@ -376,7 +383,7 @@ def siradaki_maclar(liste):
     """Onumuzdeki 8 gunde maci olmayan yarismalarin bir sonraki mac tarihi."""
     var = {m["yarisma"] for m in liste}
     sonuc = {}
-    for lig, espn in [*LIG_ESPN.items(), *[(k, k) for k in KUPALAR]]:
+    for lig, espn in [*LIG_ESPN.items(), *[(k, k) for k in KUPALAR], *[(k, k) for k in DIS_KUPA]]:
         if YARISMA_ADI[lig] in var:
             continue
         ay = BUGUN.replace(day=1)
@@ -403,7 +410,11 @@ def tahmin(o, yarisma, espn, modeller, maclar, adlar, sayac, oranlar):
     oran, oran25 = oranlar.get((yarisma, ev, dep), ((np.nan,) * 3, (np.nan,) * 2))
     if np.isnan(oran).any():
         oran = espn_orani(espn, kimlik)
-    beklenen = {k: md.beklenen(yarisma, ev, dep, tarafsiz) for k, md in modeller.items()}
+    mod_lig = yarisma
+    if yarisma in DIS_KUPA:  # kupanin kendi gecmisi yok: ev sahibinin (yoksa deplasmanin) lig duzeyiyle modellenir
+        lig = modeller["gol"].lig
+        mod_lig = lig.get(ev) or lig.get(dep) or "E0"
+    beklenen = {k: md.beklenen(mod_lig, ev, dep, tarafsiz) for k, md in modeller.items()}
     tablo = skor_tablosu(*beklenen["gol"])
     sonuclar = mac_sonucu(tablo)
     skorlar = sorted(((float(tablo[i, j]), f"{i}-{j}") for i in range(6) for j in range(6)), reverse=True)[:3]
@@ -485,7 +496,7 @@ def dunun_kontrolu(maclar, adlar, oranlar, gecmis, arsiv, dun=None, hazir=None):
     sayac = collections.Counter(t for m in onceki for t in (m["ev"], m["dep"]))
     csv_oran = {(m["yarisma"], m["ev"], m["dep"]): (m["oran"], m["oran25"]) for m in maclar if m["tarih"] >= dun - dt.timedelta(1)}
     liste = []
-    for yarisma, espn in [*LIG_ESPN.items(), *[(k, k) for k in KUPALAR]]:
+    for yarisma, espn in [*LIG_ESPN.items(), *[(k, k) for k in KUPALAR], *[(k, k) for k in DIS_KUPA]]:
         gorulen = {}
         for fark in (-1, 0, 1):
             for o in olaylar(espn, f"{dun + dt.timedelta(fark):%Y%m%d}"):
@@ -781,7 +792,7 @@ def main():
     kilitli_yolu = KOK / "data" / "kilitli.json"
     kilitli = json.loads(kilitli_yolu.read_text(encoding="utf-8")) if kilitli_yolu.exists() else {}
     liste = []
-    for yarisma, espn in [*LIG_ESPN.items(), *[(k, k) for k in KUPALAR]]:
+    for yarisma, espn in [*LIG_ESPN.items(), *[(k, k) for k in KUPALAR], *[(k, k) for k in DIS_KUPA]]:
         gorulen = {}
         for fark in range(-3, 9):
             for o in olaylar(espn, f"{BUGUN + dt.timedelta(fark):%Y%m%d}"):
