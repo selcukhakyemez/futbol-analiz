@@ -17,7 +17,9 @@ DIS_KUPA = {"eng.fa": "İngiltere FA Cup", "eng.league_cup": "İngiltere Lig Kup
             "ita.coppa_italia": "İtalya Kupası", "ita.super_cup": "İtalya Süper Kupa",
             "ger.dfb_pokal": "Almanya Kupası", "ger.super_cup": "Almanya Süper Kupa",
             "fra.coupe_de_france": "Fransa Kupası", "fra.super_cup": "Fransa Süper Kupa"}
-YARISMA_ADI = {**DIS_KUPA, "E0": "İngiltere Premier Lig", "I1": "İtalya Serie A", "D1": "Almanya Bundesliga",
+# ESPN'de olmayan turnuvalar: maclar data/ozel_maclar.json dosyasindan elle girilir
+OZEL_KUPA = {"tr.cup": "Türkiye Kupası", "tr.super_cup": "Türkiye Süper Kupa"}
+YARISMA_ADI = {**DIS_KUPA, **OZEL_KUPA, "E0": "İngiltere Premier Lig", "I1": "İtalya Serie A", "D1": "Almanya Bundesliga",
                "F1": "Fransa Ligue 1", "SP1": "İspanya La Liga", "T1": "Süper Lig",
                "uefa.champions": "Şampiyonlar Ligi", "uefa.europa": "Avrupa Ligi",
                "uefa.europa.conf": "Konferans Ligi"}
@@ -139,7 +141,7 @@ def yorumla(mac):
 
 TURKCE = {"Besiktas": "Beşiktaş", "Fenerbahce": "Fenerbahçe", "Goztepe": "Göztepe", "Caykur Rizespor": "Çaykur Rizespor",
           "Eyupspor": "Eyüpspor", "Genclerbirligi": "Gençlerbirliği", "Kasimpasa": "Kasımpaşa",
-          "Istanbul Basaksehir": "Başakşehir", "Gaziantep FK": "Gaziantep FK", "Erzurum BB": "Erzurumspor"}
+          "Goztep": "Göztepe", "Corum": "Çorum", "Istanbul Basaksehir": "Başakşehir", "Gaziantep FK": "Gaziantep FK", "Erzurum BB": "Erzurumspor"}
 
 
 def secimler(mac, oran, oran25, ust):
@@ -407,10 +409,10 @@ def tahmin(o, yarisma, espn, modeller, maclar, adlar, sayac, oranlar):
     ev, dep = adlar.get(ev_adi, ev_adi), adlar.get(dep_adi, dep_adi)
     tarafsiz = bool(o["competitions"][0].get("neutralSite"))
     oran, oran25 = oranlar.get((yarisma, ev, dep), ((np.nan,) * 3, (np.nan,) * 2))
-    if np.isnan(oran).any():
+    if np.isnan(oran).any() and espn != "ozel":
         oran = espn_orani(espn, kimlik)
     mod_lig = yarisma
-    if yarisma in DIS_KUPA:  # kupanin kendi gecmisi yok: ev sahibinin (yoksa deplasmanin) lig duzeyiyle modellenir
+    if yarisma in DIS_KUPA or yarisma in OZEL_KUPA:  # kupanin kendi gecmisi yok: ev sahibinin (yoksa deplasmanin) lig duzeyiyle modellenir
         lig = modeller["gol"].lig
         mod_lig = lig.get(ev) or lig.get(dep) or "E0"
     beklenen = {k: md.beklenen(mod_lig, ev, dep, tarafsiz) for k, md in modeller.items()}
@@ -829,6 +831,37 @@ def main():
             gecmis[kimlik] = {"zaman": o["date"], "ev": mac["ev"], "dep": mac["dep"], "secimler": mac["secimler"], "yarisma": YARISMA_ADI[yarisma],
                               "p": mac["piyasa"] or mac["model"], "ust25": mac["ust25"],
                               "eksikler": mac.get("eksikler")}
+
+    ozel_yolu = KOK / "data" / "ozel_maclar.json"
+    for om in (json.loads(ozel_yolu.read_text(encoding="utf-8")) if ozel_yolu.exists() else []):
+        kimlik, baslama = om["id"], dt.datetime.fromisoformat(om["zaman"].replace("Z", "+00:00"))
+        skor = om.get("skor")
+        o = {"id": kimlik, "date": om["zaman"],
+             "status": {"type": {"state": "post" if skor else "pre", "completed": bool(skor), "name": "STATUS_FULL_TIME" if skor else "STATUS_SCHEDULED"}},
+             "competitions": [{"neutralSite": om.get("tarafsiz", False), "competitors": [
+                 {"homeAway": "home", "team": {"displayName": om["ev"]}, "score": skor[0] if skor else 0},
+                 {"homeAway": "away", "team": {"displayName": om["dep"]}, "score": skor[1] if skor else 0}]}]}
+        ev_t, dep_t = takimlar(o)
+        if skor and kimlik in gecmis and "skor" not in gecmis[kimlik]:
+            kayit = gecmis[kimlik]
+            kayit["skor"] = list(skor)
+            for x in kayit.get("secimler", []):
+                s = tuttu(x["pazar"], x["taraf"], {"gol": kayit["skor"]})
+                x["tuttu"] = None if s is None else bool(s)
+        if baslama.astimezone(TR).date() < BUGUN_TR or baslama > SIMDI + dt.timedelta(8):
+            continue
+        if baslama <= SIMDI or skor:  # basladi ya da bitti: kilitli (mac oncesi) tahmin gosterilir
+            mac = kilitli.get(kimlik)
+            if mac is not None:
+                liste.append({**mac, "durum": "bitti" if skor else "basladi", **({"skor": list(skor)} if skor else {})})
+            continue
+        mac = tahmin(o, om["yarisma"], "ozel", modeller, maclar, adlar, sayac, oranlar)
+        mac["tarz"] = tarz_karsilastir(mac, om["ev"], om["dep"], tarzlar)
+        mac["espn"] = None
+        liste.append(mac)
+        kilitli[kimlik] = mac
+        gecmis[kimlik] = {"zaman": om["zaman"], "ev": mac["ev"], "dep": mac["dep"], "secimler": mac["secimler"], "yarisma": YARISMA_ADI[om["yarisma"]],
+                          "p": mac["piyasa"] or mac["model"], "ust25": mac["ust25"], "eksikler": None}
 
     biten = [g for g in gecmis.values() if "skor" in g]
     biten.sort(key=lambda g: g["zaman"], reverse=True)

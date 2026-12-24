@@ -1,0 +1,47 @@
+[
+ {
+  "id": "tk-gaziantep-balikesir",
+  "zaman": "2026-12-24T10:00Z",
+  "ev": "Gaziantep",
+  "dep": "Balıkesirspor",
+  "yarisma": "tr.cup",
+  "tarafsiz": false,
+  "skor": null
+ },
+ {
+  "id": "tk-keciorengucu-kocaeli",
+  "zaman": "2026-12-24T12:00Z",
+  "ev": "Keçiörengücü",
+  "dep": "Kocaelispor",
+  "yarisma": "tr.cup",
+  "tarafsiz": false,
+  "skor": null
+ },
+ {
+  "id": "tk-goztepe-corum",
+  "zaman": "2026-12-24T14:00Z",
+  "ev": "Goztep",
+  "dep": "Corum",
+  "yarisma": "tr.cup",
+  "tarafsiz": false,
+  "skor": null
+ },
+ {
+  "id": "tk-trabzonspor-sebat",
+  "zaman": "2026-12-24T16:00Z",
+  "ev": "Trabzonspor",
+  "dep": "Sebat Spor",
+  "yarisma": "tr.cup",
+  "tarafsiz": false,
+  "skor": null
+ },
+ {
+  "id": "tk-besiktas-eskisehirspor",
+  "zaman": "2026-12-24T17:30Z",
+  "ev": "Besiktas",
+  "dep": "Eskişehirspor",
+  "yarisma": "tr.cup",
+  "tarafsiz": false,
+  "skor": null
+ }
+]
