@@ -43,5 +43,23 @@
   "yarisma": "tr.cup",
   "tarafsiz": false,
   "skor": null
+ },
+ {
+  "id": "sk-galatasaray-konyaspor",
+  "zaman": "2027-01-04T17:30Z",
+  "ev": "Galatasaray",
+  "dep": "Konyaspor",
+  "yarisma": "tr.super_cup",
+  "tarafsiz": true,
+  "skor": null
+ },
+ {
+  "id": "sk-trabzonspor-fenerbahce",
+  "zaman": "2027-01-05T17:30Z",
+  "ev": "Trabzonspor",
+  "dep": "Fenerbahce",
+  "yarisma": "tr.super_cup",
+  "tarafsiz": true,
+  "skor": null
  }
 ]
