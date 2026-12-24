@@ -10,14 +10,13 @@ LIG_ESPN = {"E0": "eng.1", "I1": "ita.1", "D1": "ger.1", "F1": "fra.1", "SP1": "
 EK_ESPN = {"E1": "eng.2", "I2": "ita.2", "D2": "ger.2", "F2": "fra.2", "SP2": "esp.2", "N1": "ned.1",
            "P1": "por.1", "B1": "bel.1", "SC0": "sco.1", "G1": "gre.1",
            "DNK": "den.1", "NOR": "nor.1", "SWE": "swe.1", "SWZ": "sui.1", "AUT": "aut.1",
-           "POL": "pol.1", "ROU": "rou.1", "FIN": "fin.1", "IRL": "irl.1"}
+           "ROU": "rou.1", "FIN": "fin.1", "IRL": "irl.1"}
 # Ulke kupalari ve super kupalar (ESPN kisa adlari). Kullanilmayan ya da hatali ad sessizce atlanir (loga yazilir).
 DIS_KUPA = {"eng.fa": "İngiltere FA Cup", "eng.league_cup": "İngiltere Lig Kupası", "eng.charity": "İngiltere Community Shield",
             "esp.copa_del_rey": "İspanya Kral Kupası", "esp.super_cup": "İspanya Süper Kupa",
             "ita.coppa_italia": "İtalya Kupası", "ita.super_cup": "İtalya Süper Kupa",
             "ger.dfb_pokal": "Almanya Kupası", "ger.super_cup": "Almanya Süper Kupa",
-            "fra.coupe_de_france": "Fransa Kupası", "fra.super_cup": "Fransa Süper Kupa",
-            "tur.cup": "Türkiye Kupası", "tur.super_cup": "Türkiye Süper Kupa"}
+            "fra.coupe_de_france": "Fransa Kupası", "fra.super_cup": "Fransa Süper Kupa"}
 YARISMA_ADI = {**DIS_KUPA, "E0": "İngiltere Premier Lig", "I1": "İtalya Serie A", "D1": "Almanya Bundesliga",
                "F1": "Fransa Ligue 1", "SP1": "İspanya La Liga", "T1": "Süper Lig",
                "uefa.champions": "Şampiyonlar Ligi", "uefa.europa": "Avrupa Ligi",
