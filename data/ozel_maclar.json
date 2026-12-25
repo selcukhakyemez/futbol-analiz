@@ -459,7 +459,81 @@
   "dep": "Eskişehirspor",
   "yarisma": "tr.cup",
   "tarafsiz": false,
-  "skor": null
+  "skor": [
+   5,
+   0
+  ],
+  "iy": null,
+  "uzatma": false,
+  "ist": {
+   "possessionPct": [
+    "67",
+    "33"
+   ],
+   "totalShots": [
+    "17",
+    "1"
+   ],
+   "shotsOnTarget": [
+    "10",
+    "0"
+   ],
+   "wonCorners": [
+    "4",
+    "0"
+   ],
+   "offsides": [
+    "1",
+    "5"
+   ],
+   "freeKicks": [
+    "12",
+    "12"
+   ],
+   "throwIns": [
+    "24",
+    "12"
+   ],
+   "foulsCommitted": [
+    "10",
+    "7"
+   ],
+   "yellowCards": [
+    "1",
+    "1"
+   ]
+  },
+  "not": "Ekran görüntülerinde ilk yarı skoru ve ilk iki gol yoktu; Eskişehirspor'un sarı kartı da olaylarda eksik.",
+  "olaylar": [
+   {
+    "dk": "72'",
+    "tur": "gol",
+    "oyuncu": "Rashica M.",
+    "takim": "ev",
+    "ek": ""
+   },
+   {
+    "dk": "86'",
+    "tur": "sari",
+    "oyuncu": "Ozcan Y.",
+    "takim": "ev",
+    "ek": ""
+   },
+   {
+    "dk": "88'",
+    "tur": "gol",
+    "oyuncu": "Rashica M.",
+    "takim": "ev",
+    "ek": ""
+   },
+   {
+    "dk": "89'",
+    "tur": "gol",
+    "oyuncu": "Rashica M.",
+    "takim": "ev",
+    "ek": ""
+   }
+  ]
  },
  {
   "id": "sk-galatasaray-konyaspor",
