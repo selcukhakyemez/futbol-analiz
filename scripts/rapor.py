@@ -18,6 +18,8 @@ DIS_KUPA = {"eng.fa": "İngiltere FA Cup", "eng.league_cup": "İngiltere Lig Kup
             "ger.dfb_pokal": "Almanya Kupası", "ger.super_cup": "Almanya Süper Kupa",
             "fra.coupe_de_france": "Fransa Kupası", "fra.super_cup": "Fransa Süper Kupa"}
 # ESPN'de olmayan turnuvalar: maclar data/ozel_maclar.json dosyasindan elle girilir
+# Kupa maclari, her iki takimin da verisi tam olan (az_veri bos) bu kadar sonuclanmis macla genel karneye katilir
+KUPA_ESIGI = 100
 OZEL_KUPA = {"tr.cup": "Türkiye Kupası", "tr.super_cup": "Türkiye Süper Kupa"}
 YARISMA_ADI = {**DIS_KUPA, **OZEL_KUPA, "E0": "İngiltere Premier Lig", "I1": "İtalya Serie A", "D1": "Almanya Bundesliga",
                "F1": "Fransa Ligue 1", "SP1": "İspanya La Liga", "T1": "Süper Lig",
@@ -844,7 +846,7 @@ def main():
             liste.append(mac)
             kilitli[kimlik] = mac
             gecmis[kimlik] = {"zaman": o["date"], "ev": mac["ev"], "dep": mac["dep"], "secimler": mac["secimler"], "yarisma": YARISMA_ADI[yarisma],
-                              "p": mac["piyasa"] or mac["model"], "ust25": mac["ust25"],
+                              "p": mac["piyasa"] or mac["model"], "ust25": mac["ust25"], "az_veri": mac["az_veri"],
                               "eksikler": mac.get("eksikler")}
 
     ozel_sonuclar = {}
@@ -874,7 +876,7 @@ def main():
                     onceki_modeller = {k: Model(onceki_maclar, BUGUN, k, yariomur=365, ceza=5.0) for k in OLCUTLER}
                 mac = tahmin(o, om["yarisma"], "ozel", onceki_modeller, onceki_maclar, adlar, collections.Counter(t for m in onceki_maclar for t in (m["ev"], m["dep"])), oranlar)
                 kayit = {"zaman": om["zaman"], "ev": mac["ev"], "dep": mac["dep"], "secimler": mac["secimler"], "yarisma": YARISMA_ADI[om["yarisma"]],
-                         "p": mac["piyasa"] or mac["model"], "ust25": mac["ust25"], "eksikler": None}
+                         "p": mac["piyasa"] or mac["model"], "ust25": mac["ust25"], "az_veri": mac["az_veri"], "eksikler": None}
                 sonradan = True  # karneye sayilmaz: gecmise yazilmaz
             if not sonradan:
                 kayit["skor"] = list(skor)
@@ -900,10 +902,19 @@ def main():
         liste.append(mac)
         kilitli[kimlik] = mac
         gecmis[kimlik] = {"zaman": om["zaman"], "ev": mac["ev"], "dep": mac["dep"], "secimler": mac["secimler"], "yarisma": YARISMA_ADI[om["yarisma"]],
-                          "p": mac["piyasa"] or mac["model"], "ust25": mac["ust25"], "eksikler": None}
+                          "p": mac["piyasa"] or mac["model"], "ust25": mac["ust25"], "az_veri": mac["az_veri"], "eksikler": None}
 
-    biten = [g for g in gecmis.values() if "skor" in g]
+    # Kupa maclari (verisi eksik) ayri izlenir; yeterli veriyle sonuclanan kupa maci KUPA_ESIGI'ne ulasinca genel karneye katilir
+    kupa_adlari = {*DIS_KUPA.values(), *OZEL_KUPA.values()}
+    kupa_biten = [g for g in gecmis.values() if "skor" in g and g.get("yarisma") in kupa_adlari]
+    kupa_tam = [g for g in kupa_biten if "az_veri" in g and not g["az_veri"]]
+    kupa_dahil = len(kupa_tam) >= KUPA_ESIGI
+    biten = [g for g in gecmis.values() if "skor" in g and (g.get("yarisma") not in kupa_adlari or (kupa_dahil and g in kupa_tam))]
     biten.sort(key=lambda g: g["zaman"], reverse=True)
+    kupa_secimler = [x for g in kupa_biten for x in g.get("secimler", []) if x.get("tuttu") is not None]
+    kupa_ozet = {"toplam": len(kupa_biten), "isabet": sum(int(np.argmax(g["p"])) == (0 if g["skor"][0] > g["skor"][1] else 1 if g["skor"][0] == g["skor"][1] else 2) for g in kupa_biten),
+                 "secim_toplam": len(kupa_secimler), "secim_isabet": sum(bool(x["tuttu"]) for x in kupa_secimler),
+                 "veri_tam": len(kupa_tam), "esik": KUPA_ESIGI, "dahil": kupa_dahil}
     isabet = sum(int(np.argmax(g["p"])) == (0 if g["skor"][0] > g["skor"][1] else 1 if g["skor"][0] == g["skor"][1] else 2)
                  for g in biten)
     degerli = [x for g in biten for x in g.get("secimler", []) if x.get("tuttu") is not None]
@@ -935,7 +946,7 @@ def main():
          "sonuclar": sonuclar,
          "sirada": siradaki_maclar(liste), "kuponlar": kupon_kaydi["bugun"], "kupon_tarihi": kupon_kaydi["tarih"],
          "kupon_karne": kupon_kaydi["karne"],
-         "karne": {"toplam": len(biten), "isabet": isabet, "son": biten[:30], "gunluk": gunluk,
+         "karne": {"kupa": kupa_ozet, "toplam": len(biten), "isabet": isabet, "son": biten[:30], "gunluk": gunluk,
                    "secim_toplam": len(degerli), "secim_isabet": sum(x["tuttu"] for x in degerli)}},
         ensure_ascii=False, allow_nan=False), encoding="utf-8")
     gecmis_yolu.write_text(json.dumps(gecmis, ensure_ascii=False), encoding="utf-8")

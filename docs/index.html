@@ -364,6 +364,11 @@ function karne(){
   s.append(kutu("ozet",sayi("Maç sonucu favorisi",k.isabet,k.toplam),sayi("En iyi 3 seçim",k.secim_isabet||0,k.secim_toplam||0)));
   if(!k.toplam){s.append(el("p","Maçlar oynandıkça sonuçlar burada birikecek.","soluk"));return}
   if(k.gunluk&&k.gunluk.length)s.append(trendGrafigi(k.gunluk));
+  if(k.kupa&&k.kupa.toplam){const c=k.kupa,a=el("article");
+    a.append(el("h3","Kupa maçları (genel karneye dahil değil)"),
+      el("p","Ülke kupalarında alt lig takımlarının verisi eksik. Veri yeterli olunca (iki takımın da verisi tam, "+c.esik+" maç) bu maçlar genel karneye katılır. Şu an "+c.veri_tam+"/"+c.esik+" maç hazır"+(c.dahil?" — katıldı.":"."),"soluk"),
+      el("p","Maç sonucu favorisi: "+c.isabet+"/"+c.toplam+" · en iyi 3 seçim: "+c.secim_isabet+"/"+c.secim_toplam,"yorum"));
+    s.append(a)}
   const a=el("article");
   a.append(tablo(["Maç","Skor","Seçimler"],k.son.map(g=>{
     const h=el("div");(g.secimler||[]).forEach(x=>h.append(el("div",(x.tuttu==null?"? ":x.tuttu?"✓ ":"✗ ")+x.ad,x.tuttu==null?"soluk":x.tuttu?"evet":"hayir")));
