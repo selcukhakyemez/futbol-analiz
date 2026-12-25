@@ -875,9 +875,9 @@ def main():
                 mac = tahmin(o, om["yarisma"], "ozel", onceki_modeller, onceki_maclar, adlar, collections.Counter(t for m in onceki_maclar for t in (m["ev"], m["dep"])), oranlar)
                 kayit = {"zaman": om["zaman"], "ev": mac["ev"], "dep": mac["dep"], "secimler": mac["secimler"], "yarisma": YARISMA_ADI[om["yarisma"]],
                          "p": mac["piyasa"] or mac["model"], "ust25": mac["ust25"], "eksikler": None}
-                gecmis[kimlik] = kayit
-                sonradan = True
-            kayit["skor"] = list(skor)
+                sonradan = True  # karneye sayilmaz: gecmise yazilmaz
+            if not sonradan:
+                kayit["skor"] = list(skor)
             for x in kayit["secimler"]:
                 s = tuttu(x["pazar"], x["taraf"], deger)
                 x["tuttu"] = None if s is None else bool(s)
