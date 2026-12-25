@@ -926,8 +926,8 @@ def main():
         ids = {x["id"] for x in girdiler}
         g["maclar"] = sorted([m for m in g["maclar"] if m.get("id") not in ids] + girdiler, key=lambda m: m["zaman"])
         g["favori"] = [sum(bool(m["favori_tuttu"]) for m in g["maclar"]), len(g["maclar"])]
-        degerli = [x for m in g["maclar"] for x in m["secimler"] if x.get("tuttu") is not None]
-        g["secim"] = [sum(bool(x["tuttu"]) for x in degerli), len(degerli)]
+        gun_secimleri = [x for m in g["maclar"] for x in m["secimler"] if x.get("tuttu") is not None]
+        g["secim"] = [sum(bool(x["tuttu"]) for x in gun_secimleri), len(gun_secimleri)]
     (KOK / "docs").mkdir(exist_ok=True)
     (KOK / "docs" / "veri.json").write_text(json.dumps(
         {"guncelleme": SIMDI.isoformat(timespec="minutes"), "maclar": liste,
