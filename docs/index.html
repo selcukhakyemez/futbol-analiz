@@ -169,7 +169,7 @@ function kart(m,tam){
   d.append(eksikler(m));
   a.append(d);return a;
 }
-const IST={possessionPct:"Topla oynama %",totalShots:"Toplam şut",shotsOnTarget:"İsabetli şut",shotPct:"Şut isabet oranı",blockedShots:"Engellenen şut",wonCorners:"Korner",foulsCommitted:"Faul",offsides:"Ofsayt",yellowCards:"Sarı kart",redCards:"Kırmızı kart",saves:"Kurtarış",totalPasses:"Toplam pas",accuratePasses:"İsabetli pas",passPct:"Pas isabet oranı",totalCrosses:"Toplam orta",accurateCrosses:"İsabetli orta",crossPct:"Orta isabet oranı",totalLongBalls:"Uzun top",accurateLongBalls:"İsabetli uzun top",longballPct:"Uzun top isabet oranı",totalTackles:"Top kapma girişimi",effectiveTackles:"Başarılı top kapma",tacklePct:"Top kapma başarı oranı",interceptions:"Pas arası",totalClearance:"Uzaklaştırma",effectiveClearance:"Başarılı uzaklaştırma",penaltyKickGoals:"Penaltı golü",penaltyKickShots:"Penaltı atışı",throwIns:"Taç"};
+const IST={possessionPct:"Topla oynama %",totalShots:"Toplam şut",shotsOnTarget:"İsabetli şut",shotPct:"Şut isabet oranı",blockedShots:"Engellenen şut",wonCorners:"Korner",foulsCommitted:"Faul",offsides:"Ofsayt",yellowCards:"Sarı kart",redCards:"Kırmızı kart",saves:"Kurtarış",totalPasses:"Toplam pas",accuratePasses:"İsabetli pas",passPct:"Pas isabet oranı",totalCrosses:"Toplam orta",accurateCrosses:"İsabetli orta",crossPct:"Orta isabet oranı",totalLongBalls:"Uzun top",accurateLongBalls:"İsabetli uzun top",longballPct:"Uzun top isabet oranı",totalTackles:"Top kapma girişimi",effectiveTackles:"Başarılı top kapma",tacklePct:"Top kapma başarı oranı",interceptions:"Pas arası",totalClearance:"Uzaklaştırma",effectiveClearance:"Başarılı uzaklaştırma",penaltyKickGoals:"Penaltı golü",penaltyKickShots:"Penaltı atışı",throwIns:"Taç",freeKicks:"Serbest vuruş"};
 const ORAN=["shotPct","passPct","crossPct","longballPct","tacklePct"];
 function istatistikTablo(m){
   const satir=Object.entries(IST).filter(([k])=>m.ist&&m.ist[k]&&!(["crossPct","longballPct"].includes(k)&&m.ist[k].every(v=>!Number(v)))).map(([k,ad])=>[ad,...m.ist[k].map(v=>ORAN.includes(k)&&v<=1?Math.round(v*100)+"%":v)]);
@@ -249,6 +249,7 @@ function dun(){
       k.append(el("div","Sistemin maç öncesi tahmini ("+(m.sonradan?"sonradan":"maç öncesi")+")","baslik"));
       k.append(el("div","1: "+yuzde(m.p[0])+"  ·  X: "+yuzde(m.p[1])+"  ·  2: "+yuzde(m.p[2])+"  ·  favori "+(m.favori_tuttu?"tuttu":"tutmadı"),"yorum"));
       m.secimler.forEach(x=>k.append(el("div",(x.tuttu==null?"? ":x.tuttu?"✓ ":"✗ ")+x.ad+" ("+yuzde(x.p)+")",x.tuttu==null?"soluk":x.tuttu?"evet":"hayir")));
+      if(m.not)k.append(el("div","Not: "+m.not,"yorum"));
       k.append(el("div","Maç istatistikleri","baslik"),istatistikTablo(m));
       s.append(k);
     });

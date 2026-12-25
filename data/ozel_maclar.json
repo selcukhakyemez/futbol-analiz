@@ -6,7 +6,115 @@
   "dep": "Balıkesirspor",
   "yarisma": "tr.cup",
   "tarafsiz": false,
-  "skor": null
+  "skor": [
+   5,
+   0
+  ],
+  "iy": [
+   3,
+   0
+  ],
+  "uzatma": false,
+  "ist": {
+   "possessionPct": [
+    "43",
+    "57"
+   ],
+   "totalShots": [
+    "15",
+    "4"
+   ],
+   "shotsOnTarget": [
+    "12",
+    "1"
+   ],
+   "wonCorners": [
+    "1",
+    "4"
+   ],
+   "offsides": [
+    "5",
+    "1"
+   ],
+   "freeKicks": [
+    "13",
+    "20"
+   ],
+   "throwIns": [
+    "14",
+    "10"
+   ],
+   "foulsCommitted": [
+    "13",
+    "12"
+   ],
+   "yellowCards": [
+    "2",
+    "1"
+   ],
+   "redCards": [
+    "0",
+    "0"
+   ]
+  },
+  "olaylar": [
+   {
+    "dk": "8'",
+    "tur": "sari",
+    "oyuncu": "Uzun A.",
+    "takim": "dep",
+    "ek": ""
+   },
+   {
+    "dk": "12'",
+    "tur": "sari",
+    "oyuncu": "Hansen S.",
+    "takim": "ev",
+    "ek": ""
+   },
+   {
+    "dk": "16'",
+    "tur": "gol",
+    "oyuncu": "Bacuna J.",
+    "takim": "ev",
+    "ek": ""
+   },
+   {
+    "dk": "19'",
+    "tur": "gol",
+    "oyuncu": "Hansen S.",
+    "takim": "ev",
+    "ek": ""
+   },
+   {
+    "dk": "38'",
+    "tur": "gol",
+    "oyuncu": "Ozcicek O.",
+    "takim": "ev",
+    "ek": ""
+   },
+   {
+    "dk": "47'",
+    "tur": "gol",
+    "oyuncu": "Gassama K.",
+    "takim": "ev",
+    "ek": ""
+   },
+   {
+    "dk": "58'",
+    "tur": "gol",
+    "oyuncu": "Dervisoglu H.",
+    "takim": "ev",
+    "ek": ""
+   },
+   {
+    "dk": "76'",
+    "tur": "sari",
+    "oyuncu": "Bacuna J.",
+    "takim": "ev",
+    "ek": ""
+   }
+  ]
  },
  {
   "id": "tk-keciorengucu-kocaeli",
@@ -15,7 +123,129 @@
   "dep": "Kocaelispor",
   "yarisma": "tr.cup",
   "tarafsiz": false,
-  "skor": null
+  "skor": [
+   2,
+   4
+  ],
+  "iy": [
+   1,
+   3
+  ],
+  "uzatma": false,
+  "ist": {
+   "possessionPct": [
+    "47",
+    "53"
+   ],
+   "totalShots": [
+    "4",
+    "12"
+   ],
+   "shotsOnTarget": [
+    "4",
+    "6"
+   ],
+   "wonCorners": [
+    "3",
+    "6"
+   ],
+   "offsides": [
+    "0",
+    "1"
+   ],
+   "freeKicks": [
+    "13",
+    "9"
+   ],
+   "throwIns": [
+    "17",
+    "14"
+   ],
+   "foulsCommitted": [
+    "9",
+    "12"
+   ],
+   "yellowCards": [
+    "1",
+    "2"
+   ],
+   "redCards": [
+    "1",
+    "0"
+   ]
+  },
+  "olaylar": [
+   {
+    "dk": "2'",
+    "tur": "gol",
+    "oyuncu": "Kutlu B.",
+    "takim": "dep",
+    "ek": ""
+   },
+   {
+    "dk": "7'",
+    "tur": "gol",
+    "oyuncu": "Kutlu B.",
+    "takim": "dep",
+    "ek": "pen"
+   },
+   {
+    "dk": "23'",
+    "tur": "sari",
+    "oyuncu": "Cinan M.",
+    "takim": "dep",
+    "ek": ""
+   },
+   {
+    "dk": "30'",
+    "tur": "gol",
+    "oyuncu": "Altunbas M.",
+    "takim": "dep",
+    "ek": ""
+   },
+   {
+    "dk": "45'",
+    "tur": "gol",
+    "oyuncu": "Demirel O.",
+    "takim": "ev",
+    "ek": ""
+   },
+   {
+    "dk": "54'",
+    "tur": "kirmizi",
+    "oyuncu": "Ezeh F.",
+    "takim": "ev",
+    "ek": ""
+   },
+   {
+    "dk": "57'",
+    "tur": "sari",
+    "oyuncu": "Ayaydin O.",
+    "takim": "ev",
+    "ek": ""
+   },
+   {
+    "dk": "78'",
+    "tur": "sari",
+    "oyuncu": "Ortakaya E.",
+    "takim": "dep",
+    "ek": ""
+   },
+   {
+    "dk": "84'",
+    "tur": "gol",
+    "oyuncu": "Altunbas M.",
+    "takim": "dep",
+    "ek": ""
+   },
+   {
+    "dk": "90+2'",
+    "tur": "gol",
+    "oyuncu": "Caliskan O.",
+    "takim": "ev",
+    "ek": ""
+   }
+  ]
  },
  {
   "id": "tk-goztepe-corum",
@@ -24,7 +254,106 @@
   "dep": "Corum",
   "yarisma": "tr.cup",
   "tarafsiz": false,
-  "skor": null
+  "skor": [
+   0,
+   0
+  ],
+  "son_skor": [
+   0,
+   1
+  ],
+  "iy": [
+   0,
+   0
+  ],
+  "uzatma": true,
+  "not": "90 dakika 0-0 bitti; uzatmada Çorum 1-0 öne geçip kazandı. İstatistikler uzatma dahil, olaylarda uzatmadaki gol ve bir sarı kart eksik.",
+  "ist": {
+   "possessionPct": [
+    "60",
+    "40"
+   ],
+   "totalShots": [
+    "22",
+    "12"
+   ],
+   "shotsOnTarget": [
+    "9",
+    "9"
+   ],
+   "wonCorners": [
+    "9",
+    "4"
+   ],
+   "offsides": [
+    "3",
+    "4"
+   ],
+   "freeKicks": [
+    "18",
+    "23"
+   ],
+   "throwIns": [
+    "38",
+    "35"
+   ],
+   "foulsCommitted": [
+    "20",
+    "13"
+   ],
+   "yellowCards": [
+    "5",
+    "2"
+   ],
+   "redCards": [
+    "0",
+    "0"
+   ]
+  },
+  "olaylar": [
+   {
+    "dk": "1'",
+    "tur": "sari",
+    "oyuncu": "Matos A.",
+    "takim": "ev",
+    "ek": ""
+   },
+   {
+    "dk": "57'",
+    "tur": "sari",
+    "oyuncu": "Bokele M.",
+    "takim": "ev",
+    "ek": ""
+   },
+   {
+    "dk": "60'",
+    "tur": "sari",
+    "oyuncu": "Sazdagi G.",
+    "takim": "dep",
+    "ek": ""
+   },
+   {
+    "dk": "74'",
+    "tur": "sari",
+    "oyuncu": "Andre Henrique",
+    "takim": "ev",
+    "ek": ""
+   },
+   {
+    "dk": "77'",
+    "tur": "sari",
+    "oyuncu": "Alexandre Penetra",
+    "takim": "dep",
+    "ek": ""
+   },
+   {
+    "dk": "90+5'",
+    "tur": "sari",
+    "oyuncu": "Sonko Sundberg N.",
+    "takim": "ev",
+    "ek": ""
+   }
+  ]
  },
  {
   "id": "tk-trabzonspor-sebat",

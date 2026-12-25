@@ -780,6 +780,21 @@ def main():
         if m["yarisma"] in KUPALAR:
             m["ev"], m["dep"] = adlar.get(m["ev"], m["ev"]), adlar.get(m["dep"], m["dep"])
     print("ESPN'den tamamlanan mac:", eksikleri_tamamla(maclar, adlar))
+    onceki_maclar = list(maclar)  # elle girilen kupa sonuclarindan once (mac oncesi tahmin icin)
+    ozel_yolu = KOK / "data" / "ozel_maclar.json"
+    ozel_liste = json.loads(ozel_yolu.read_text(encoding="utf-8")) if ozel_yolu.exists() else []
+    yok = (np.nan, np.nan)
+    for om in ozel_liste:
+        if om.get("skor"):
+            e = om.get("ist") or {}
+            tam = not om.get("uzatma")
+            sayilar = lambda ad: tuple(sayi(x) for x in e[ad]) if tam and ad in e else yok
+            maclar.append({"yarisma": "T1", "tarih": dt.date.fromisoformat(om["zaman"][:10]), "ev": om["ev"], "dep": om["dep"], "tarafsiz": om.get("tarafsiz", False),
+                           "gol": (float(om["skor"][0]), float(om["skor"][1])), "korner": sayilar("wonCorners"), "sut": sayilar("totalShots"),
+                           "isabet": sayilar("shotsOnTarget"), "sari": sayilar("yellowCards"), "faul": sayilar("foulsCommitted"),
+                           "iy": tuple(float(x) for x in om["iy"]) if om.get("iy") else yok,
+                           "oran": (np.nan,) * 3, "kapanis": (np.nan,) * 3, "oran25": yok})
+    maclar.sort(key=lambda m: m["tarih"])
     modeller = {o: Model(maclar, BUGUN + dt.timedelta(1), o, yariomur=365, ceza=5.0) for o in OLCUTLER}
     sayac = collections.Counter(t for m in maclar for t in (m["ev"], m["dep"]))
     oranlar = lig_oranlari()
@@ -832,8 +847,9 @@ def main():
                               "p": mac["piyasa"] or mac["model"], "ust25": mac["ust25"],
                               "eksikler": mac.get("eksikler")}
 
-    ozel_yolu = KOK / "data" / "ozel_maclar.json"
-    for om in (json.loads(ozel_yolu.read_text(encoding="utf-8")) if ozel_yolu.exists() else []):
+    ozel_sonuclar = {}
+    onceki_modeller = {}
+    for om in ozel_liste:
         kimlik, baslama = om["id"], dt.datetime.fromisoformat(om["zaman"].replace("Z", "+00:00"))
         skor = om.get("skor")
         o = {"id": kimlik, "date": om["zaman"],
@@ -842,12 +858,35 @@ def main():
                  {"homeAway": "home", "team": {"displayName": om["ev"]}, "score": skor[0] if skor else 0},
                  {"homeAway": "away", "team": {"displayName": om["dep"]}, "score": skor[1] if skor else 0}]}]}
         ev_t, dep_t = takimlar(o)
-        if skor and kimlik in gecmis and "skor" not in gecmis[kimlik]:
-            kayit = gecmis[kimlik]
+        if skor:
+            e = om.get("ist") or {}
+            deger = {"gol": skor}
+            if not om.get("uzatma"):  # uzatmali macta istatistikler 90 dakikayi asar: yalniz gole bagli secimler degerlendirilir
+                for ad, alan in (("totalShots", "sut"), ("shotsOnTarget", "isabet"), ("yellowCards", "sari"), ("wonCorners", "korner"), ("foulsCommitted", "faul")):
+                    if ad in e:
+                        deger[alan] = [sayi(x) for x in e[ad]]
+            if om.get("iy"):
+                deger["iy"] = om["iy"]
+            kayit = gecmis.get(kimlik)
+            sonradan = False
+            if not kayit or not kayit.get("secimler"):  # mac oncesi tahmin kaydi yok: mac oncesi verilerle hesaplanir
+                if not onceki_modeller:
+                    onceki_modeller = {k: Model(onceki_maclar, BUGUN, k, yariomur=365, ceza=5.0) for k in OLCUTLER}
+                mac = tahmin(o, om["yarisma"], "ozel", onceki_modeller, onceki_maclar, adlar, collections.Counter(t for m in onceki_maclar for t in (m["ev"], m["dep"])), oranlar)
+                kayit = {"zaman": om["zaman"], "ev": mac["ev"], "dep": mac["dep"], "secimler": mac["secimler"], "yarisma": YARISMA_ADI[om["yarisma"]],
+                         "p": mac["piyasa"] or mac["model"], "ust25": mac["ust25"], "eksikler": None}
+                gecmis[kimlik] = kayit
+                sonradan = True
             kayit["skor"] = list(skor)
-            for x in kayit.get("secimler", []):
-                s = tuttu(x["pazar"], x["taraf"], {"gol": kayit["skor"]})
+            for x in kayit["secimler"]:
+                s = tuttu(x["pazar"], x["taraf"], deger)
                 x["tuttu"] = None if s is None else bool(s)
+            gercek = 0 if skor[0] > skor[1] else 1 if skor[0] == skor[1] else 2
+            gun = baslama.astimezone(TR).date().isoformat()
+            ozel_sonuclar.setdefault(gun, []).append({
+                "id": kimlik, "iy": om.get("iy"), "olaylar": om.get("olaylar", []), "surum": 3, "zaman": om["zaman"], "yarisma": YARISMA_ADI[om["yarisma"]],
+                "ev": TURKCE.get(om["ev"], om["ev"]), "dep": TURKCE.get(om["dep"], om["dep"]), "skor": list(skor), "p": kayit["p"], "secimler": kayit["secimler"],
+                "favori_tuttu": int(np.argmax(kayit["p"])) == gercek, "sonradan": sonradan, "ist": om.get("ist") or {}, **({"not": om["not"]} if om.get("not") else {})})
         if baslama.astimezone(TR).date() < BUGUN_TR or baslama > SIMDI + dt.timedelta(8):
             continue
         if baslama <= SIMDI or skor:  # basladi ya da bitti: kilitli (mac oncesi) tahmin gosterilir
@@ -882,6 +921,13 @@ def main():
     liste.sort(key=lambda m: (m["zaman"], m["yarisma"]))
     kupon_kaydi = kuponlari_kaydet(liste)
     sonuclar = sonuclari_guncelle(maclar, adlar, oranlar, gecmis, arsiv)
+    for gun, girdiler in ozel_sonuclar.items():  # elle girilen kupa maclari Sonuclar sekmesine eklenir
+        g = sonuclar.setdefault(gun, {"tarih": gun, "maclar": [], "favori": [0, 0], "secim": [0, 0]})
+        ids = {x["id"] for x in girdiler}
+        g["maclar"] = sorted([m for m in g["maclar"] if m.get("id") not in ids] + girdiler, key=lambda m: m["zaman"])
+        g["favori"] = [sum(bool(m["favori_tuttu"]) for m in g["maclar"]), len(g["maclar"])]
+        degerli = [x for m in g["maclar"] for x in m["secimler"] if x.get("tuttu") is not None]
+        g["secim"] = [sum(bool(x["tuttu"]) for x in degerli), len(degerli)]
     (KOK / "docs").mkdir(exist_ok=True)
     (KOK / "docs" / "veri.json").write_text(json.dumps(
         {"guncelleme": SIMDI.isoformat(timespec="minutes"), "maclar": liste,
