@@ -362,7 +362,95 @@
   "dep": "Sebat Spor",
   "yarisma": "tr.cup",
   "tarafsiz": false,
-  "skor": null
+  "skor": [
+   4,
+   1
+  ],
+  "iy": null,
+  "uzatma": false,
+  "ist": {
+   "possessionPct": [
+    "52",
+    "48"
+   ],
+   "totalShots": [
+    "15",
+    "12"
+   ],
+   "shotsOnTarget": [
+    "9",
+    "6"
+   ],
+   "wonCorners": [
+    "3",
+    "5"
+   ],
+   "offsides": [
+    "6",
+    "3"
+   ],
+   "freeKicks": [
+    "14",
+    "19"
+   ],
+   "throwIns": [
+    "17",
+    "8"
+   ],
+   "foulsCommitted": [
+    "13",
+    "11"
+   ],
+   "yellowCards": [
+    "3",
+    "2"
+   ]
+  },
+  "not": "İlk yarı skoru ve maçın ilk 72 dakikası ekran görüntüsünde yoktu: ilk iki gol ile bir Trabzonspor ve bir Sebat sarı kartı olaylarda eksik.",
+  "olaylar": [
+   {
+    "dk": "72'",
+    "tur": "sari",
+    "oyuncu": "Saviolo N.",
+    "takim": "ev",
+    "ek": ""
+   },
+   {
+    "dk": "76'",
+    "tur": "gol",
+    "oyuncu": "Jabol-Folcarelli T.",
+    "takim": "ev",
+    "ek": ""
+   },
+   {
+    "dk": "86'",
+    "tur": "sari",
+    "oyuncu": "Ozkacar C.",
+    "takim": "ev",
+    "ek": ""
+   },
+   {
+    "dk": "88'",
+    "tur": "gol",
+    "oyuncu": "Ozcan H.",
+    "takim": "dep",
+    "ek": ""
+   },
+   {
+    "dk": "90+3'",
+    "tur": "sari",
+    "oyuncu": "Yildiz M.",
+    "takim": "dep",
+    "ek": ""
+   },
+   {
+    "dk": "90+5'",
+    "tur": "gol",
+    "oyuncu": "Nayır U.",
+    "takim": "ev",
+    "ek": "pen"
+   }
+  ]
  },
  {
   "id": "tk-besiktas-eskisehirspor",
