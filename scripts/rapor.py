@@ -483,7 +483,7 @@ def mac_ayrintisi(espn, kimlik, olay):
                 kisi = next((v for (dk, tp), v in adlar_dk.items() if dk == dk0), "")
             takim = "ev" if str(d.get("team", {}).get("id")) == ev_id else "dep"
             ek = "pen" if d.get("penaltyKick") else "kk" if d.get("ownGoal") else ""
-            cikti["olaylar"].append({"dk": (d.get("clock") or {}).get("displayValue", ""), "tur": tur, "oyuncu": kisi, "takim": takim, "ek": ek})
+            cikti["olaylar"].append({"dk": (d.get("clock") or {}).get("displayValue", ""), "tur": tur, "oyuncu": kisi, "takim": takim, "ek": ek, "tip": (d.get("type") or {}).get("text", "") if tur != "gol" else ""})
     except Exception as hata:
         print(f"mac ayrintisi alinamadi {kimlik}: {hata}")
     return cikti
