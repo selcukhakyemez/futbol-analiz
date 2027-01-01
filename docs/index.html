@@ -355,7 +355,11 @@ function trendGrafigi(G){
   a.append(svg);
   const lg=el("div","","soluk");lg.style.cssText="display:flex;gap:18px;flex-wrap:wrap;margin:4px 0 10px";
   [["#38d39f","Maç sonucu favorisi"],["#f0b429","En iyi 3 seçim"]].forEach(([c,t])=>{const s=el("span","● "+t);s.style.color=c;lg.append(s)});a.append(lg);
-  a.append(tablo(["Gün","Maç","Favori (o gün)","Seçim (o gün)","Birikimli favori","Birikimli seçim"],N.map(x=>[x.gun.slice(8)+"."+x.gun.slice(5,7),x.gm,x.gm?x.gf+"/"+x.gm+" · "+yuzde(x.gf/x.gm):"–",x.gs?x.gst+"/"+x.gs+" · "+yuzde(x.gst/x.gs):"–",yuzde(x.fp),x.sp==null?"–":yuzde(x.sp)])));
+  const tk=el("div"),satir=x=>[x.gun.slice(8)+"."+x.gun.slice(5,7),x.gm,x.gm?x.gf+"/"+x.gm+" · "+yuzde(x.gf/x.gm):"–",x.gs?x.gst+"/"+x.gs+" · "+yuzde(x.gst/x.gs):"–",yuzde(x.fp),x.sp==null?"–":yuzde(x.sp)];
+  const yeni=[...N].reverse();let hepsi=false;
+  const cizT=()=>{tk.replaceChildren(tablo(["Gün","Maç","Favori (o gün)","Seçim (o gün)","Birikimli favori","Birikimli seçim"],(hepsi?yeni:yeni.slice(0,10)).map(satir)));db.hidden=yeni.length<=10||hepsi};
+  const db=el("button","Eski günleri göster");db.style.margin="12px 0";db.onclick=()=>{hepsi=true;cizT()};
+  a.append(tk,db);cizT();
   return a;
 }
 function karne(){
