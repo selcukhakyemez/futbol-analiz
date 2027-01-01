@@ -1006,7 +1006,7 @@ def main():
          "sonuclar": sonuclar,
          "sirada": siradaki_maclar(liste), "kuponlar": kupon_kaydi["bugun"], "kupon_tarihi": kupon_kaydi["tarih"],
          "kupon_karne": kupon_kaydi["karne"],
-         "karne": {"kupa": kupa_ozet, "toplam": len(biten), "isabet": isabet, "son": biten[:30], "gunluk": gunluk,
+         "karne": {"kupa": kupa_ozet, "toplam": len(biten), "isabet": isabet, "son": [{"zaman": g["zaman"], "ev": g["ev"], "dep": g["dep"], "skor": g["skor"], "yarisma": g.get("yarisma"), "secimler": [{"ad": x["ad"], "tuttu": x.get("tuttu")} for x in g.get("secimler", [])]} for g in biten], "gunluk": gunluk,
                    "secim_toplam": len(degerli), "secim_isabet": sum(x["tuttu"] for x in degerli)}},
         ensure_ascii=False, allow_nan=False), encoding="utf-8")
     gecmis_yolu.write_text(json.dumps(gecmis, ensure_ascii=False), encoding="utf-8")

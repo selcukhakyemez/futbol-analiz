@@ -369,11 +369,27 @@ function karne(){
       el("p","Ülke kupalarında alt lig takımlarının verisi eksik. Veri yeterli olunca (iki takımın da verisi tam, "+c.esik+" maç) bu maçlar genel karneye katılır. Şu an "+c.veri_tam+"/"+c.esik+" maç hazır"+(c.dahil?" — katıldı.":"."),"soluk"),
       el("p","Maç sonucu favorisi: "+c.isabet+"/"+c.toplam+" · en iyi 3 seçim: "+c.secim_isabet+"/"+c.secim_toplam,"yorum"));
     s.append(a)}
-  const a=el("article");
-  a.append(tablo(["Maç","Skor","Seçimler"],k.son.map(g=>{
-    const h=el("div");(g.secimler||[]).forEach(x=>h.append(el("div",(x.tuttu==null?"? ":x.tuttu?"✓ ":"✗ ")+x.ad,x.tuttu==null?"soluk":x.tuttu?"evet":"hayir")));
-    return[g.ev+" – "+g.dep,g.skor.join("-"),h]})));
-  s.append(a);
+  const tumu=[...k.son].sort((x,y)=>y.zaman.localeCompare(x.zaman));
+  const gunu=g=>new Date(g.zaman).toLocaleDateString("sv-SE",{timeZone:TZ});
+  const gunler=[...new Set(tumu.map(gunu))],ligler=[...new Set(tumu.map(g=>g.yarisma).filter(Boolean))].sort();
+  const sec=(ad,liste,bas)=>{const e=el("select");e.setAttribute("aria-label",ad);[["",bas],...liste].forEach(([d,m])=>{const o=el("option",m);o.value=d;e.append(o)});return e};
+  const gunSec=sec("Tarih seç",gunler.map(d=>[d,new Date(d+"T12:00:00").toLocaleDateString("tr-TR",{day:"numeric",month:"long",weekday:"short"})]),"Tüm tarihler");
+  const ligSec=sec("Yarışma seç",ligler.map(x=>[x,x]),"Tüm yarışmalar");
+  const sayac=el("p","","soluk"),kap=el("article"),daha=el("button","Daha fazla göster");
+  let adet=20;
+  const ciz=()=>{
+    const f=tumu.filter(g=>(!gunSec.value||gunu(g)===gunSec.value)&&(!ligSec.value||g.yarisma===ligSec.value));
+    const gor=f.slice(0,adet);
+    let dd=0,tt=0;f.forEach(g=>(g.secimler||[]).forEach(x=>{if(x.tuttu!=null){tt++;if(x.tuttu)dd++}}));
+    sayac.textContent=f.length+" maç"+(tt?" · seçimlerin "+yuzde(dd/tt)+" tuttu ("+dd+"/"+tt+")":"")+(f.length>gor.length?" · ilk "+gor.length+" gösteriliyor":"");
+    kap.replaceChildren(f.length?tablo(["Maç","Skor","Seçimler"],gor.map(g=>{
+      const h=el("div");(g.secimler||[]).forEach(x=>h.append(el("div",(x.tuttu==null?"? ":x.tuttu?"✓ ":"✗ ")+x.ad,x.tuttu==null?"soluk":x.tuttu?"evet":"hayir")));
+      return[g.ev+" – "+g.dep+" · "+new Date(g.zaman).toLocaleDateString("tr-TR",{timeZone:TZ,day:"numeric",month:"short"}),g.skor.join("-"),h]})):el("p","Bu seçimde maç yok.","soluk"));
+    daha.hidden=f.length<=gor.length;
+  };
+  gunSec.onchange=ligSec.onchange=()=>{adet=20;ciz()};
+  daha.onclick=()=>{adet+=20;ciz()};
+  const fs=kutu("",gunSec,ligSec);fs.style.cssText="display:flex;gap:8px;flex-wrap:wrap;margin:12px 0";daha.style.margin="12px 0";s.append(fs,sayac,kap,daha);ciz();
 }
 let sekme="maclar";
 function goster(){
