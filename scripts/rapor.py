@@ -203,10 +203,54 @@ def eksikleri_tamamla(maclar, adlar):
             maclar.append({"yarisma": lig, "tarih": tarih, "ev": ev, "dep": dep, "tarafsiz": False,
                            "gol": (float(ev_t["score"]), float(dep_t["score"])),
                            **{k: tuple(ist.get(k, yok)) for k in ("korner", "sut", "isabet", "sari", "faul")},
-                           "oran": (np.nan,) * 3, "kapanis": (np.nan,) * 3, "oran25": yok})
+                           "oran": (np.nan,) * 3, "kapanis": (np.nan,) * 3, "oran25": yok, "kaynak": "espn"})
             eklenen += 1
     maclar.sort(key=lambda m: m["tarih"])
     return eklenen
+
+
+def csv_ile_duzelt(maclar, arsiv, adlar):
+    """ESPN ikinci sariyla atilan oyuncunun sarilarini saymiyor; football-data sayiyor (sinamada 31 macta tam 2 sari fark).
+    CSV'de mac varsa sari kart sayisi ondan alinir; iki kaynak baska turlu ayrisirsa mac 'tutarsiz' isaretlenir.
+    Dondurur: {mac_id: "duzeltildi" | "tutarsiz"}"""
+    idx = collections.defaultdict(list)
+    for m in maclar:
+        if m["yarisma"] in LIG_ESPN and m.get("kaynak") != "espn":
+            idx[(m["yarisma"], m["ev"], m["dep"])].append(m)
+    sonuc = {}
+    for kimlik, x in arsiv.items():
+        if x.get("lig") not in LIG_ESPN or "yellowCards" not in x.get("ist", {}):
+            continue
+        ev, dep = adlar.get(x["ev"], x["ev"]), adlar.get(x["dep"], x["dep"])
+        t = dt.date.fromisoformat(x["zaman"][:10])
+        aday = [m for m in idx.get((x["lig"], ev, dep), []) if abs((m["tarih"] - t).days) <= 2 and not np.isnan(m["sari"]).any()]
+        if not aday:
+            continue
+        csv_s = [float(v) for v in aday[0]["sari"]]
+        espn_s = [float(v) for v in x["ist"]["yellowCards"]]
+        fark = [c - e for c, e in zip(csv_s, espn_s)]
+        if fark == [0, 0]:
+            continue
+        if all(0 <= f <= 2 for f in fark):
+            x["ist"]["yellowCards"] = [str(int(v)) for v in csv_s]
+            x["duzeltme"] = "sari"
+            sonuc[kimlik] = "duzeltildi"
+        else:
+            x["duzeltme"] = "tutarsiz"
+            sonuc[kimlik] = "tutarsiz"
+    return sonuc
+
+
+def sari_yenile(secimler, skor, ist, durum):
+    """Sari kart seciminin tuttu degerini duzeltilmis sayilarla yeniden hesaplar."""
+    for x in secimler:
+        if x.get("pazar") != "sari":
+            continue
+        if durum == "tutarsiz":
+            x["tuttu"] = None
+        else:
+            r = tuttu("sari", x["taraf"], {"gol": skor, "sari": [sayi(v) for v in ist["yellowCards"]]})
+            x["tuttu"] = None if r is None else bool(r)
 
 
 def tam_istatistik(espn, kimlik):
@@ -806,6 +850,10 @@ def main():
 
     sakatlar = eksik_oyuncular()
     arsiv = istatistik_arsivi()
+    duzeltilen = csv_ile_duzelt(maclar, arsiv, adlar)
+    if duzeltilen:
+        (KOK / "data" / "istatistik.json").write_text(json.dumps(arsiv, ensure_ascii=False), encoding="utf-8")
+    print("sari kart kontrolu (football-data):", collections.Counter(duzeltilen.values()))
     tarzlar = takim_tarzlari(arsiv)
     kilitli_yolu = KOK / "data" / "kilitli.json"
     kilitli = json.loads(kilitli_yolu.read_text(encoding="utf-8")) if kilitli_yolu.exists() else {}
@@ -904,6 +952,10 @@ def main():
         gecmis[kimlik] = {"zaman": om["zaman"], "ev": mac["ev"], "dep": mac["dep"], "secimler": mac["secimler"], "yarisma": YARISMA_ADI[om["yarisma"]],
                           "p": mac["piyasa"] or mac["model"], "ust25": mac["ust25"], "az_veri": mac["az_veri"], "eksikler": None}
 
+    for kimlik, durum in duzeltilen.items():
+        if kimlik in gecmis and "skor" in gecmis[kimlik]:
+            sari_yenile(gecmis[kimlik].get("secimler", []), gecmis[kimlik]["skor"], arsiv[kimlik]["ist"], durum)
+
     # Kupa maclari (verisi eksik) ayri izlenir; yeterli veriyle sonuclanan kupa maci KUPA_ESIGI'ne ulasinca genel karneye katilir
     kupa_adlari = {*DIS_KUPA.values(), *OZEL_KUPA.values()}
     kupa_biten = [g for g in gecmis.values() if "skor" in g and g.get("yarisma") in kupa_adlari]
@@ -932,6 +984,14 @@ def main():
     liste.sort(key=lambda m: (m["zaman"], m["yarisma"]))
     kupon_kaydi = kuponlari_kaydet(liste)
     sonuclar = sonuclari_guncelle(maclar, adlar, oranlar, gecmis, arsiv)
+    for g in sonuclar.values():
+        for m in g["maclar"]:
+            durum = duzeltilen.get(m.get("id"))
+            if durum:
+                m["ist"] = {**m.get("ist", {}), "yellowCards": arsiv[m["id"]]["ist"]["yellowCards"]}
+                sari_yenile(m["secimler"], m["skor"], arsiv[m["id"]]["ist"], durum)
+                if durum == "tutarsiz":
+                    m["not"] = "Sarı kart sayısı kaynaklar arasında tutarsız; sarı kart seçimi değerlendirmeye alınmadı."
     for gun, girdiler in ozel_sonuclar.items():  # elle girilen kupa maclari Sonuclar sekmesine eklenir
         g = sonuclar.setdefault(gun, {"tarih": gun, "maclar": [], "favori": [0, 0], "secim": [0, 0]})
         ids = {x["id"] for x in girdiler}
